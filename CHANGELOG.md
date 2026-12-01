@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+- Pixel art como complemento opcional interno de `video`: core y tres efectos
+  MIT de pixelfx fijados a commit, con avisos e inventario SHA-256. Exportador
+  local acotado (PNG; MP4/GIF si existe FFmpeg), sin red, npm, instalación de
+  plugins o publicación. Rechaza salidas existentes o dentro del canon; incluye
+  pruebas de píxeles, determinismo, límites y rutas. No incorpora LifeOS, no crea
+  otra skill pública ni cambia perfiles. Codificación real pendiente sin FFmpeg.
+
 - `engineering` como única incorporación pública (`core`: 13; `all`: 17): TDD,
   depuración, implementación incremental y revisión adaptados selectivamente de
   Addy Osmani; verificación y evaluación inspiradas en ECC, con commits y avisos

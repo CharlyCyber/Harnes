@@ -2,6 +2,21 @@
 
 Estado: **17 skills públicas**; `core` activa 13, `all`, 17. Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 15 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## Pixel art — selección interna de vídeo (2026-12-01)
+
+Se amplía `video` sin otra skill pública ni cambios de perfiles. Selección MIT
+verbatim de `patch-gg/pixelfx` @ `5294518ce7c72e48b6100a744596e0acf57f2826`:
+core local, tres efectos (`fire/campfire`, `weather/snow`,
+`transitions/pixel-dissolve`), helpers y PNG writer. Licencia/avisos consultados
+el 2026-12-01 en `video/scripts/pixelfx/vendor/{LICENSE,NOTICE.md}`;
+inventario y hashes SHA-256 en `video/scripts/pixelfx/upstream.json`.
+Exportador propio limitado a esos efectos: secuencias PNG sin dependencias npm;
+MP4/GIF opt-in con FFmpeg ya instalado. Guía `video/references/pixel-art.md` y
+procedencia detallada en `video/references/provenance.md`. Sin galería, fuente
+Patch Pixel, instaladores, publicación, LifeOS ni configuración del HOME.
+Pruebas PNG deterministas y validación de parámetros/rutas; MP4/GIF pendientes
+de comprobación real en entornos sin FFmpeg. No equivale a generar un film completo.
+
 ## Ingeniería — integración selectiva candidata (2026-12-01)
 
 `engineering` es una única skill pública en `core` y `all`, con referencias bajo
