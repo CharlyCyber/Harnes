@@ -34,9 +34,11 @@ Skill única de diseño del canon. Nació de la fusión de dos fuentes (proceden
 |---|---|
 | Empezar un diseño desde cero o re-dirigir uno | `references/taste-core.md` (flujo completo) |
 | Elegir paleta / tipografía / dirección visual | `library/palettes.json`, `library/type.json`, `library/directions.json`, `library/motions.json` |
-| Auditoría de pulido o refactor de UI existente | `references/polish.md` (leyes + prohibiciones) |
+| Auditoría de pulido o refactor de UI existente | Primero `../web/references/polish-existing.md` (modo y alcance); después `references/polish.md` solo para los hallazgos pertinentes |
 | Verificar una página ya construida | `scripts/` (inspector) + criterios de esta skill |
 | CSS base / escenas de referencia | `assets/` |
+
+Para pantallas existentes, el modo de `../web/references/polish-existing.md` manda sobre las sugerencias de creación y el test estético siguiente: no fuerces una nueva dirección, imágenes o cambios de marca para «pasar» la revisión. Una UI correcta puede conservarse sin ediciones; la petición y los contratos funcionales delimitan los cambios.
 
 ## El test final (inherente a toda entrega)
 

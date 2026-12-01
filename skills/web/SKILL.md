@@ -3,7 +3,8 @@ name: web
 description: >
   Universal entry point for designing, building, styling, animating and verifying
   web pages, sites and web apps: landing pages, marketing sites, storefronts,
-  product UIs, dashboards, design systems, interactive product or portfolio demos,
+  product UIs, dashboards, design systems, scoped UI polish without redesign,
+  interactive product or portfolio demos,
   web animation, 3D/WebGL scenes and scroll-driven cinematic sites. Route by deliverable and existing project, then
   load only needed internal workflows. Use for any web design or frontend build
   request, including explicit /web.
@@ -23,6 +24,7 @@ Conserva el stack, la identidad y las convenciones del proyecto: **no migres fra
 
 | Caso | Acción y módulos bajo demanda (rutas relativas a `CANON`) |
 |---|---|
+| Pulir una UI existente, «unslop», mejorar sin rediseñar o auditar su aspecto | Lee primero `web/references/polish-existing.md`: distingue diagnóstico, conservar, retoque y rediseño; ficha breve de dirección y revisión por capas. No cambia marca ni alcance por gusto. Complementa `charli-design`, sin cargar todo su flujo de creación para un fix. |
 | Dirección de arte, identidad visual, paletas, tipografía, layout, rediseño o auditoría anti-slop | Lee `charli-design/SKILL.md` (+ `references/` bajo demanda: taste-core, layout, type, polish, critique, motion…). Es la fuente del canon de marca CHARLI (`charli-design/references/brand.md`). |
 | Demo de producto o portafolio integrada en una web: UI simulada, ventana animada o tour interactivo | Lee `html-demo/SKILL.md`; la simulación no es la página real ni una grabación. Si piden grabar la web real o exportar vídeo, consulta `video/references/website-demo.md`; si piden una sesión en directo, comprueba que el cliente pueda compartirla. |
 | Animación web: Framer Motion, GSAP, scroll-driven, View Transitions, parallax, stagger, micro-interacciones | Lee `web-animation/SKILL.md`; para plataforma nativa (Baseline) consulta `web-animation/references/platform/` (guías vendorizadas, Apache-2.0). Regla: nativa primero si el proyecto no pide librería y el soporte lo permite. |
@@ -33,6 +35,8 @@ Conserva el stack, la identidad y las convenciones del proyecto: **no migres fra
 | Auditoría de accesibilidad/visual antes de publicar | `charli-design` critique/polish + guías de `web-animation/references/platform/`; contraste, foco, teclado y `prefers-reduced-motion` obligatorios. |
 
 Material que **no** entra aquí: backend, APIs, base de datos, infra/CI/Docker, scraping (`advanced-scraping`), móvil nativo (`mobile-design`), vídeo (`video`), git. Para esos casos, di que están fuera y sugiere la herramienta adecuada.
+
+En mejoras de pantallas existentes, el modo y los límites de `references/polish-existing.md` prevalecen sobre sugerencias estéticas o de reconstrucción de los módulos. Una auditoría no autoriza editar; un retoque no autoriza rediseñar. Si no hay defectos demostrables, conserva la pantalla. No impongas prohibiciones universales a recursos justificados por la marca.
 
 ## 3. Test previo (cuando sea aconsejable)
 

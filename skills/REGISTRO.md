@@ -2,6 +2,19 @@
 
 Estado: **17 skills públicas**; `core` activa 13, `all`, 17. Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 15 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## Unslop — integración selectiva en web (2026-12-01)
+
+`web/references/polish-existing.md` adapta decisión de alcance, ficha de dirección
+y revisión por capas de **Unslop**, por **Damir Sokolovsky (@heydamir)**,
+`heydamir/unslop` @ `620163eedb3529d9cd23a3994ed8d287d06f760d` (CC BY 4.0,
+licencia consultada el 2026-12-01). Crédito y cambios en la propia guía; licencia
+en `web/licenses/unslop-CC-BY-4.0.txt`; hashes fuente/locales en
+`web/references/unslop-provenance.json`. Procedencia detallada en
+`web/references/provenance.md`. Modos diagnóstico, conservar, retoque y rediseño;
+marca y alcance prevalecen sobre preferencias estéticas. No se incorpora otra
+skill, plugin, script, imagen, servicio o motor de vídeo; sin cambios de perfiles.
+Pruebas locales de distribución/integridad, no evidencia de mejora de agentes.
+
 ## Pixel art — selección interna de vídeo (2026-12-01)
 
 Se amplía `video` sin otra skill pública ni cambios de perfiles. Selección MIT

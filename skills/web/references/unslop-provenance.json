@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/heydamir/unslop",
+  "commit": "620163eedb3529d9cd23a3994ed8d287d06f760d",
+  "author": "Damir Sokolovsky (@heydamir)",
+  "license": "CC-BY-4.0",
+  "consulted": "2026-12-01",
+  "sources": {
+    "skills/unslop/SKILL.md": "54e74d73afedb70dd556495f03a13ab7a5724b948cad20c3c7452684f3cb65e9",
+    "LICENSE": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+  },
+  "local_files": {
+    "references/polish-existing.md": "c1faede0393e06d791c3028ed9ece1172acdf2f5540ee620cac9b34a4856b1e1",
+    "licenses/unslop-CC-BY-4.0.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+  }
+}
