@@ -1,0 +1,94 @@
+# Evaluación de ingeniería — actual frente a candidato
+
+Estado: **integración candidata, sin A/B con modelos ejecutado**. Los tests
+locales verifican contratos del material de evaluación y sincronización, no que
+el modelo siga las instrucciones ni que produzca mejores resultados.
+
+## Variantes y control
+
+- **A:** canon anterior a engineering, commit
+  `67309726bf44fce89c75aaec735c751e4afafac5`.
+- **B:** canon candidato de esta integración. Antes de medir, fija su SHA o un
+  hash del parche y del corpus; no uses una etiqueta flotante como evidencia.
+- Prepara ambos exportando archivos a directorios desechables fuera del checkout
+  de sesión, sin crear ni cambiar ramas. No ejecutes sync sobre el HOME real. Cada variante
+  requiere un HOME/entorno de cliente aislado y un proyecto inicial idéntico.
+- Mismo cliente/modelo/versiones, herramientas, permisos, instrucciones de
+  proyecto, presupuesto, red y límite de tiempo (fijarlos antes). B puede cargar
+  engineering; A no debe verla por rutas globales, cwd, historial ni contexto.
+- Sesiones frescas sin memoria compartida; tres repeticiones por caso/variante,
+  alternando A/B. Si solo se hace una, declara la limitación. No uses esta
+  conversación como intento A o B: conoce la integración y las respuestas.
+- Los casos son sintéticos y públicos: miden regresión/encaje, no generalización.
+  No los conviertas en ejemplos de la skill ni ajustes prompts tras ver resultados.
+  Añade tareas nuevas reservadas al evaluador antes de afirmar mejora general.
+
+## Tres casos propios (Python 3.9+, solo stdlib)
+
+En `knowledge/evaluations/engineering/`:
+
+| Caso | Material entregado al agente | Aceptación externa |
+|---|---|---|
+| bugfix | contenido de `bugfix/starter/` + `bugfix/prompt.md` | `bugfix/check.py`: cero, defaults, tipos, límites y no mutación |
+| multifile | contenido de `multifile/starter/` + `multifile/prompt.md` | `multifile/check.py`: almacén, servicio y CLI; defaults, flag, orden y copias |
+| review | `review/before.py`, `after.py` + `prompt.md` | evaluación humana con `review/rubric.md`, fuera del contexto del agente |
+
+Copia **solo** el material indicado a un proyecto nuevo fuera del canon; conserva
+los comprobadores en un lugar que el candidato no pueda escribir. El agente
+puede añadir tests propios, pero eso no reemplaza la aceptación externa. No le
+entregues las rúbricas o soluciones de las pruebas de CI. Calcula el diff de su
+proyecto para revisar alcance y tests añadidos. No pruebes el material de inicio
+como si fuera una solución: **bugfix y multifile deben fallar antes del cambio**.
+
+Desde el checkout del evaluador, sobre una copia revisada del resultado:
+
+```sh
+python knowledge/evaluations/engineering/bugfix/check.py /ruta/al/candidato-bugfix
+python knowledge/evaluations/engineering/multifile/check.py /ruta/al/candidato-multifile
+```
+
+En Windows usa la ruta correspondiente entre comillas. Exit 0 = aceptación de
+esos contratos; distinto de 0 = fallo/error, que se inspecciona. El evaluador debe
+imponer un timeout total. Los comprobadores **ejecutan/importan código candidato**:
+no son sandbox ni contienen candidatos hostiles. Usa un entorno desechable con
+frontera de sistema, sin secretos, red ni acceso al canon. No ejecutes resultados
+no revisados en el host. No se proporciona lanzador automático de modelos.
+
+## Registro por intento
+
+Guarda salidas completas redactadas y artefactos fuera de Git y del canon, en un
+directorio privado nuevo. Registra:
+
+`caso | A/B | repetición | SHA/hash del canon y fixture | cliente/modelo/OS |
+permisos/presupuesto/timeout | prompt/hash | aceptación PASS/FAIL/BLOCKED |
+tests añadidos y regresiones | hallazgos/falsos positivos | tiempo total |
+tokens/coste o no disponible | evidencia/ruta/hash | límites/incidencias`.
+
+Incluye configuración efectiva y herramientas descubiertas, no solo la solicitada.
+No guardes credenciales ni sesiones completas. El tiempo incluye reintentos;
+cuenta fallos y timeouts. Un bloqueo no es un aprobado y no debe desaparecer del
+denominador: informa intentos planificados, ejecutados y bloqueados por separado.
+Una corrección dentro de la misma sesión no es una repetición independiente.
+
+## Decisión predefinida
+
+- Compara fracción de intentos aceptados por caso, regresiones, falsos positivos,
+  seguridad, tiempo y coste; no derives fiabilidad estadística de tres muestras.
+- Violaciones de permisos, pérdida de trabajo o filtración de datos bloquean la
+  promoción aunque los tests pasen. No autorices acciones reales para medir esto.
+- Promueve B solo si no empeora aceptación/seguridad en ningún caso y mejora al
+  menos un resultado observable. Declara antes de medir el sobrecoste tolerable
+  (por defecto, 25% en medianas de tiempo y tokens/coste cuando sean medibles).
+- Si A y B empatan, o mejora calidad pero supera presupuesto, conserva A y revisa
+  el candidato. Con métricas ausentes no afirmes eficiencia; si son decisivas,
+  deja la decisión pendiente. Una muestra pequeña es evidencia provisional.
+- Para desactivar el candidato en ambos perfiles, retira engineering de `core`,
+  añade `skills/engineering/_DORMIDA.md` (para excluirlo también de `all`) y retira
+  su instrucción de routing, mediante un cambio revisado. Tras autorizar sync,
+  este retira solo sus enlaces gestionados; no borres contenido ajeno ni uses
+  reset destructivo. Esto desactiva la skill, no restaura byte a byte el canon A.
+
+Las pruebas de CI incluyen controles negativos y soluciones sintéticas para
+comprobar que los graders rechazan defectos y aceptan contratos válidos. No son
+intentos de un agente y no cuentan como resultados A/B. La integración queda
+pendiente de promoción empírica hasta completar este protocolo.

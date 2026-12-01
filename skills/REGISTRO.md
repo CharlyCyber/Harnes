@@ -1,6 +1,20 @@
 # Registro del Catálogo
 
-Estado: **16 skills públicas**; `core` activa 12, `all`, 16. Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 15 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
+Estado: **17 skills públicas**; `core` activa 13, `all`, 17. Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 15 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
+
+## Ingeniería — integración selectiva candidata (2026-12-01)
+
+`engineering` es una única skill pública en `core` y `all`, con referencias bajo
+demanda para TDD, depuración, implementación incremental y revisión, adaptadas de
+`addyosmani/agent-skills` @ `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74` (MIT).
+Verificación y criterios de evaluación adaptados de `affaan-m/ECC` (antes
+Everything Claude Code) @ `4adeee6732a12d1540f49a4d50a38ce8c97f9a53` (MIT).
+Avisos en `engineering/licenses/`; alcance y archivos fuente en
+`engineering/references/provenance.md`. Sin plugins, dependencias, hooks,
+commits automáticos, cambios de rama ni memoria de sesiones. Complementa los
+routers y flujos existentes, sin sustituirlos. Tres casos sintéticos propios y
+protocolo A/B en `knowledge/engineering-evaluation.md`; pruebas locales de graders
+no demuestran mejora de agentes. A/B real pendiente; no se afirma promoción empírica.
 
 ## HTML Demo — integración selectiva
 

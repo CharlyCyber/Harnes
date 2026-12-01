@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+- `engineering` como única incorporación pública (`core`: 13; `all`: 17): TDD,
+  depuración, implementación incremental y revisión adaptados selectivamente de
+  Addy Osmani; verificación y evaluación inspiradas en ECC, con commits y avisos
+  MIT registrados. Sin instalaciones, hooks, memoria automática ni commits
+  automáticos. Protocolo A/B de tres casos propios (bugfix, multifichero, review),
+  comprobadores de comportamiento y controles de los graders en CI. Integración
+  candidata: comparación con modelos reales y promoción empírica pendientes.
+
 - `html-demo` integrado selectivamente como módulo interno MIT de `web`: plantillas React/vanilla para demos simuladas y ruta de `video` para recorridos reales de portafolios, distinguiendo simulación, captura, sesión en vivo y exportación. No se instalan dependencias ni se crea una skill pública.
 - Comando `refresh` para agentes: valida el canon, hace fast-forward solo desde
   `main` con checkout limpio y sincroniza únicamente enlaces/instrucciones
