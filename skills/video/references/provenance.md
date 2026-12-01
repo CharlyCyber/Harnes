@@ -18,4 +18,34 @@ El 2026-11-22 se integró selectivamente el módulo de reconstrucción de movimi
 
 **Revisión y límites:** lectura estática del contenido upstream (incluidos scripts y dependencias declaradas), no auditoría de seguridad formal ni ejecución end-to-end. La integración no ejecuta el instalador, no instala Bun/Playwright/Chromium/FFmpeg y no descarga activos. Los scripts pueden escribir y limpiar archivos en sus rutas de salida dedicadas; `capture --assets` guarda recursos de la web y `--pre-js` ejecuta código dentro de la página, por lo que el router exige autorización/revisión y limita su uso. La página capturada sigue siendo contenido remoto no confiable; las licencias de capturas y activos se verifican antes de reutilizar. No se incorpora una habilidad externa ni sus instrucciones de instalación.
 
-Los repositorios fueron revisados estáticamente de forma parcial, no auditados ni probados visualmente de extremo a extremo. Ningún servicio, dependencia o audio de ellos queda instalado por esta integración.
+## Pixelfx — selección opcional (2026-12-01)
+
+Fuente: [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826)
+@ `5294518ce7c72e48b6100a744596e0acf57f2826` (package.json: 0.3.1).
+`LICENSE` y `NOTICE.md` consultados el 2026-12-01: MIT (Patch, Hugo Duprez;
+atribución adicional Hollow Crown/rehan-remade). Los avisos se conservan junto
+al código en `scripts/pixelfx/vendor/` y se copian a cada exportación.
+
+Selección verbatim: los 15 archivos `src/core/*.js` (incluyen las dependencias
+internas de sus exports), `src/fx/fire/{campfire,_lib}.js`,
+`src/fx/weather/{snow,_lib}.js`, `src/fx/transitions/{pixel-dissolve,_lib}.js`,
+`tools/lib/png.mjs`, `LICENSE` y `NOTICE.md`. Inventario, fecha y hashes SHA-256
+por archivo en `scripts/pixelfx/upstream.json`; el `package.json` local solo fija
+ESM y private, sin scripts ni dependencias. Adaptador propio y acotado:
+`scripts/pixelfx/export.mjs`; guía y límites: `pixel-art.md`.
+
+No se incluyen galería, fuentes Patch Pixel (no MIT), instaladores, skills,
+CLI de publicación, `tools/render.mjs`, `tools/lib/fxlib.mjs`, assets ni el resto
+del catálogo. `src/core/font.js` es el dibujado bitmap MIT, no la fuente excluida
+de la galería. El exportador usa solo la selección vendorizada; no descubre ni
+carga módulos arbitrarios, no accede a red ni instala software. Node 18+ requerido;
+FFmpeg opcional ya instalado para MP4/GIF. Ningún cambio en perfiles o MCPs.
+
+Revisión estática parcial de imports, metadatos, rutas y código relevante, no
+auditoría formal. Los tests de integración comprueban PNG decodificable, semilla,
+alpha, parámetros y rechazo de salidas existentes o dentro del canon; no equivalen
+a aprobación visual de todas las escenas ni del catálogo upstream. El MP4/GIF y
+los agentes reales solo se consideran verificados si se ejecutan en un entorno
+con las herramientas correspondientes; la ausencia de FFmpeg se informa.
+
+Los repositorios fueron revisados estáticamente de forma parcial, no auditados ni probados visualmente de extremo a extremo. Ningún servicio, dependencia de sistema o audio de ellos queda instalado por esta integración.

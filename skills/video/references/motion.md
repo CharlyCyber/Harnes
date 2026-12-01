@@ -13,4 +13,6 @@ Aplicar según el brief; no son efectos obligatorios. Mantener la composición d
 
 9. **3D/WebGL**: HyperFrames lo soporta con el adapter `three` en runtime (contrato `hf-seek`/`__hfThreeTime`; `data-duration` obligatorio en la raíz — ver `hyperframes-animation/adapters/three.md`). Para renders reproducibles/offline prefiere una copia local fijada de `three` (MIT; conserva el aviso de licencia) frente a traerla por CDN; el adapter pinea `three@0.181.2` y upstream ya va por 0.187.0. React Three Fiber solo dentro de proyectos Remotion; en HyperFrames porta la escena a three vanilla. `three` es dependencia, no una skill: no vendorices el repo en el canon.
 
+10. **Pixel art:** si se pide estética retro, efectos o transiciones pixeladas, consulta `pixel-art.md`. La selección local de pixelfx exporta capas PNG deterministas; conserva la rejilla y el escalado entero con vecino más cercano. No sustituye storyboard, escenarios, personajes propios ni composición, y no instala otra skill.
+
 Adaptación original de ideas generales de Bang Motion (cámara, continuidad y anti-PPT) y Huashu Design (storyboard y revisión); fuentes y licencias en `provenance.md`. No incluye sus starters ni scripts.
