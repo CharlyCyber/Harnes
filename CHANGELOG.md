@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+- Retoque acotado de UI dentro de `web`, adaptado selectivamente de Unslop
+  (Damir Sokolovsky, CC BY 4.0): diagnóstico/conservar/retoque/rediseño, ficha breve
+  de dirección y revisión por capas. Marca y alcance prevalecen; sin prohibiciones
+  estéticas universales, nueva skill, instaladores o motor de vídeo. Atribución,
+  licencia, commit y hashes registrados; verificación de entrega/integridad en
+  HOME aislado. Interpretación y mejora de agentes reales no medidas.
+
 - Pixel art como complemento opcional interno de `video`: core y tres efectos
   MIT de pixelfx fijados a commit, con avisos e inventario SHA-256. Exportador
   local acotado (PNG; MP4/GIF si existe FFmpeg), sin red, npm, instalación de

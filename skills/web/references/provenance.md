@@ -10,6 +10,35 @@ como skills públicas), como en `video`. Contenido propio sin reescritura.
 - `scroll-film-studio`: fuente y licencia **no verificadas**; se conserva como módulo interno y no se expone como skill pública. Verificar antes de cualquier distribución externa.
 - `html-demo`: `MengTo/Skills` @ `05043c3b37d20a6943762fc219a7797c214b8bb0`, licencia MIT (`html-demo/LICENSE-upstream`). Se copian verbatim los motores React y vanilla, CSS, captura de fotogramas y referencias `contract.md`/`film.md`; el `SKILL.md` es una adaptación propia y manda sobre las referencias upstream. No se incorporan demo, imágenes, plugin de Vite, brief de subagentes ni instalador. El script opcional de capturas necesita Playwright y Chromium. Inspección estática parcial, sin auditoría de seguridad ni prueba visual extremo a extremo; no se instalaron dependencias ni se ejecutaron recursos remotos. `innerHTML` de la variante vanilla exige plantillas de confianza. El proyecto que copie código debe conservar la licencia MIT.
 
+## Unslop — retoque acotado y dirección breve (2026-12-01)
+
+Adaptación parcial de `skills/unslop/SKILL.md` de
+[heydamir/unslop](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d)
+@ `620163eedb3529d9cd23a3994ed8d287d06f760d`, creado por **Damir Sokolovsky
+([@heydamir](https://x.com/heydamir))**, bajo **CC BY 4.0**. Licencia consultada el
+2026-12-01; texto íntegro conservado en `../licenses/unslop-CC-BY-4.0.txt`.
+
+Se adaptan las secciones de decisión de alcance, ficha de dirección y secuencia
+de nueve pasadas en `polish-existing.md`. Cambios: resumen en español, modalidad
+de diagnóstico sin ediciones, preservación de UI correcta y marca existente,
+proceso proporcional y verificación según el proyecto. No se adoptan prohibiciones
+estéticas universales, bloqueo de aprobación para cada fix, máximo de tres renders,
+reconstrucción automática desde URL/captura, instalaciones, servicios de imágenes,
+watermark ni motor de vídeo. Los routers `web` y `charli-design` solo enlazan la
+referencia y explicitan su precedencia para pantallas existentes.
+
+Hashes SHA-256 del material fuente, licencia y guía adaptada:
+`unslop-provenance.json`. No se copian `SKILL.md` completo, referencias de tokens,
+RTL, imágenes, ejemplos, plugins, scripts `snapshot/story` ni tests upstream.
+La guía adaptada conserva crédito, enlace fuente, licencia y aviso de cambios;
+no cambia la licencia de los demás módulos ni exige una firma visible en cada UI.
+Al redistribuir material adaptado, conserva la atribución según CC BY 4.0.
+
+Revisión estática de las secciones relevantes, sin ejecutar herramientas upstream.
+Los tests locales de sync e integridad no prueban interpretación del agente ni
+mejora estética. Evaluación de agentes reales pendiente; escenarios manuales al
+final de `polish-existing.md`. Sin skill nueva, cambios de perfiles ni dependencias.
+
 Los módulos fueron revisados estáticamente de forma parcial, no auditados ni
 probados de extremo a extremo. Ningún servicio, MCP, dependencia ni binario se
 instala por esta integración. `npx`/`pnpx` y red quedan fuera del flujo salvo
