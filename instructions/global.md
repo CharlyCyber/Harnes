@@ -10,3 +10,4 @@
 
 - Para cualquier solicitud de creación, edición, motion o análisis de vídeo, usa `video` como entrada única; carga sus módulos internos solo bajo demanda.
 - Para cualquier solicitud de diseño o desarrollo web, usa `web` como entrada única; carga sus módulos internos solo bajo demanda.
+- Para cambios de comportamiento en código, depuración o revisión, usa `engineering` con sus referencias bajo demanda; en trabajo web complementa a `web`, no lo sustituye. Ajusta el proceso al alcance y separa pruebas ejecutadas de comprobaciones pendientes.
