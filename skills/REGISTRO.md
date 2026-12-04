@@ -20,11 +20,15 @@ humano; (3) cada envío a HeyGen/cloud requiere autorización por caso con
 coste y privacidad informados; (4) sin auto-actualización del CLI
 (`--cli-version latest` queda bloqueado por la política del módulo).
 
-Límites: **sin ejecución real verificada** — la familia hyperframes del canon
-está fijada en `79e43a3` y no conoce esos comandos (fase 2 = actualización
-por PR revisado, como la del 2026-11-22); Pro, HeyGen, cloud render y costes
-no comprobados. Popularidad no implica seguridad; el `npx skills add` de
-upstream no se usa nunca.
+Límites: sin ejecución real del flujo completo. **Corrección (mismo día,
+2026-12-04):** el binario no está vendorizado — el launcher standalone
+resuelve npm `hyperframes@>=0.9.68`; verificado con tarball y `--help` en
+vivo que `0.10.13` (publicado ese día) **sí incluye** `reverse start`,
+`measure *` y `diff`, así que actualizar la familia no es prerrequisito de
+los comandos (la documentación vendorizada `79e43a3` no los documenta; el
+router autorizado es este módulo). Quedan sin verificar: Pro/HeyGen, sesión,
+cloud render y costes. Popularidad no implica seguridad; el `npx skills add`
+de upstream no se usa nunca.
 
 ## Unslop — integración selectiva en web (2026-12-01)
 

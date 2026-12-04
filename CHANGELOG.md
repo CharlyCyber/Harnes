@@ -11,9 +11,13 @@
   (CLI vendorizado sin `reverse` → detener; Pro/billing solo humano; sesión
   por el humano), envíos HeyGen/cloud por autorización de caso y sin
   auto-actualización del CLI. Fila nueva en el router `video`, entrada en
-  `REGISTRO.md` (16 módulos de vídeo) y límite honesto: sin ejecución real
-  verificada hasta la fase 2 (actualización de la familia hyperframes por PR
-  revisado + Pro/HeyGen por el operador).
+  `REGISTRO.md` (16 módulos de vídeo). Límite honesto corregido el mismo
+  día con evidencia: el binario no está vendorizado — el launcher standalone
+  resuelve npm `hyperframes@0.10.13`, verificado con tarball y `--help` en
+  vivo con `reverse start`, `measure *` y `diff`, así que la actualización de
+  la familia no es prerrequisito (su documentación `79e43a3` no los
+  documenta; delta docs↔runtime anotado en `decisions.md`). Sin ejecución
+  real del flujo hasta Pro/HeyGen por el operador.
 
 - Subagente revisor `charli-review` sincronizable: clave `agents` en
   `targets.json` y soporte en `harnes.py` — frontmatter obligatorio,

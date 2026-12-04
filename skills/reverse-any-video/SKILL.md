@@ -19,11 +19,13 @@ este archivo y sobre `references/`.
 
 ## Puertas antes de empezar (en este orden)
 
-1. **CLI vendorizado:** la familia hyperframes del canon está fijada en
-   `79e43a3` y **no conoce `measure`, `diff` ni `reverse start`** (verificado
-   el 2026-12-04). Si el plugin local no sabe ejecutarlos, **detente y
-   informa**: hace falta una actualización de la familia por PR revisado.
-   Nunca autoactives el CLI (`--cli-version latest`), nunca actualices con
+1. **CLI (sonda una vez):** el binario no está vendorizado; el launcher
+   standalone resuelve `hyperframes@>=0.9.68` desde npm. Verificado el
+   2026-12-04: `0.10.13` incluye `reverse start`, `measure *` y `diff`
+   (tarball + `--help` en vivo con este launcher). Si la resolución actual
+   (pin de proyecto antiguo, versión baja, red caída) no conoce esos
+   comandos, **detente e informa**. Nunca autoactives el CLI
+   (`--cli-version latest` en plugin), nunca actualices con
    `skills update`/`skills add` y nunca instales nada desde este módulo.
 2. **Plan:** Reverse es una feature **Pro**. Si el plan es `free`, entrega al
    humano el enlace de upgrade y el comando tal como lo imprime la CLI;
@@ -79,8 +81,12 @@ no» de upstream no aplica aquí.
 
 ## Estado (honestidad de evaluación)
 
-Conocimiento vendorizado y adaptado; **sin ejecución real verificada en este
-harnés**: la familia CLI carece de `measure`/`diff`/`reverse` (fase 2 =
-actualización por PR revisado), y Pro, HeyGen, cloud render y costes no están
-comprobados. No prometas el resultado de 20–50 minutos como garantizado: es
-la estimación upstream para clips de menos de un minuto.
+Conocimiento vendorizado y adaptado. **CLI verificado** el 2026-12-04:
+launcher standalone → `hyperframes@0.10.13` con `reverse start`, `measure *`
+y `diff` disponibles (tarball + `--help` en vivo; **sin invocar** `reverse
+start` contra servicios). **Sin ejecución real del flujo completo**: plan
+Pro/HeyGen, sesión, cloud render y costes no comprobados — la puerta de plan
+sigue mandando. La documentación de la familia vendorizada sigue fijada en
+`79e43a3` (no documenta estos comandos); la ruta autorizada es este módulo.
+No prometas los 20–50 minutos como garantía: es la estimación upstream para
+clips de menos de un minuto.
