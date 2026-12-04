@@ -2,6 +2,42 @@
 
 ## Sin publicar
 
+- Subagente revisor `charli-review` sincronizable: clave `agents` en
+  `targets.json` y soporte en `harnes.py` — frontmatter obligatorio,
+  marcadores `charli-harness` como posesión, destino ajeno conservado y
+  respaldado solo con `--adopt`, salto si falta `requires`, drift en `verify`;
+  sin poda de agentes retirados (solo se gestiona lo declarado). Instala en
+  `~/.claude/agents/` cuando `~/.claude` existe. Plantilla de permisos Claude
+  Code en `config/claude-settings.example.json` (allow/ask/deny; no se
+  instala) y mapeo regla→capa en `knowledge/permissions.md`; sin ejemplo Codex
+  sin verificar su sintaxis. Instrucciones globales: cierre con comando y
+  salida, revisión sobre el diff real y regla de dos errores → enforcement
+  concreto o retirada.
+
+- Subcomando `harnes.py audit`: validación estructural de solo lectura, stdlib
+  y sin HOME — fuentes/destinos y marcadores de `targets.json`, clasificación
+  completa de skills (activa, interna, dormida, sin `SKILL.md`), exposición de
+  internas en perfiles, conteos de `skills/REGISTRO.md`, material del
+  protocolo de evaluación y enlaces relativos de markdown (rotos o fuera del
+  canon). Rutina de deriva en `knowledge/gardening.md`: parte determinista
+  (audit/doctor/tests), parte semántica con evidencia y ritual de revisión
+  tras actualizaciones mayores de modelo. Tests propios en
+  `sync/tests/test_audit.py` y `AgentSyncTests`.
+
+- Kit del A/B de `engineering` listo para ejecutar con modelos reales:
+  `export_variants.py` exporta A (git archive del commit fijado, traído de
+  origin si falta) y B (árbol de trabajo sin `knowledge/evaluations/`, para
+  que el candidato no lea sus graders) a un directorio desechable fuera del
+  checkout, con manifest e identificadores (`git_sha` / `tree_sha256`);
+  `record-template.md` y `summarize.py` agregan registros CSV y sugieren la
+  decisión predefinida. La ejecución y el registro de intentos quedan en el
+  operador; esta sesión no cuenta como intento.
+
+- `engineering` gana `references/parallel-worktrees.md`: sesiones en paralelo
+  con git worktrees aislados (práctica del equipo de Claude Code, atribuida,
+  advisory sin A/B propio), fila en la tabla de la skill y entrada en
+  `provenance.md`; sin cambios de perfiles ni nuevas skills públicas.
+
 - Retoque acotado de UI dentro de `web`, adaptado selectivamente de Unslop
   (Damir Sokolovsky, CC BY 4.0): diagnóstico/conservar/retoque/rediseño, ficha breve
   de dirección y revisión por capas. Marca y alcance prevalecen; sin prohibiciones

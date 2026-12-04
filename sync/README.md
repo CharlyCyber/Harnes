@@ -16,6 +16,7 @@ python sync/harnes.py verify               # solo lectura; exit 1 con drift
 python sync/harnes.py update               # fast-forward limpio en main + verify solo lectura
 python sync/harnes.py refresh              # validar + fast-forward + sync seguro + verify
 python sync/harnes.py doctor --skip-sync   # valida canon sin instalación
+python sync/harnes.py audit                # estructura del canon, sin HOME ni dependencias
 ```
 
 `--home RUTA` antes del subcomando permite pruebas aisladas. `HARNES_HOME` es
@@ -35,8 +36,15 @@ que `refresh` usa, necesita `skills-ref`: instálalo una vez con
 
 ## Modelo y custodia
 
-`targets.json` declara perfiles, rutas, fuentes de instrucciones y rutas antiguas que el doctor revisa por posibles duplicados (sin modificarlas). El directorio
+`targets.json` declara perfiles, rutas, fuentes de instrucciones, subagentes
+(`agents`: fichero completo con frontmatter obligatorio y marcadores
+`charli-harness` como prueba de posesión; `requires` debe existir para
+instalarlo; un destino sin nuestros marcadores se conserva y solo `--adopt`
+lo respalda; el drift entra en `verify`) y rutas antiguas que el doctor revisa
+por posibles duplicados (sin modificarlas). El directorio
 padre debe existir para detectar un cliente; la ruta universal se crea siempre.
+Como con las instrucciones, no se poda un agente retirado de la configuración:
+solo se gestiona lo declarado.
 El inventario `~/.harnes/state.json` registra **solo enlaces creados por el
 harnés**. Al cambiar de perfil, se quitan solo enlaces inventariados que siguen
 apuntando al destino registrado. Contenido ajeno, enlaces cambiados y enlaces
@@ -61,7 +69,8 @@ paralelo. El inventario y los backups deben ser privados y fiables.
 Comprueba su documentación, ubicación global, descubrimiento de enlaces,
 precedencia, versión y permisos. Si lee `~/.agents/skills`, no añadas otro
 puente; si no, declara su ruta nativa en `clients`. Añade instrucciones solo
-cuando el cliente las cargue realmente. Prueba con HOME desechable y con el
+cuando el cliente las cargue realmente; lo mismo aplica a `agents`: un destino
+por cliente que cargue subagentes markdown. Prueba con HOME desechable y con el
 cliente real. Algunos productos solo aceptan configuraciones remotas o no pueden
 seguir enlaces: necesitan un adaptador distinto, no una promesa de soporte.
 No se instala ni modifica el servidor de Codebuff/Freebuff.

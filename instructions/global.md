@@ -4,7 +4,9 @@
 - Si el proyecto indica que pertenece a un cliente, manda su identidad. Si es de CHARLI, usa `web` (módulo `design/`) y su referencia de marca. Pregunta solo si la distinción importa y no se conoce.
 - No expongas credenciales ni las incluyas en archivos versionados. Utiliza variables de entorno o un gestor de secretos.
 - No destruyas trabajo ajeno ni ejecutes acciones irreversibles sin autorización. Confirma antes de publicar o modificar recursos remotos.
-- Antes de declarar terminado un cambio, ejecuta las comprobaciones pertinentes e informa de los resultados y de lo que no se pudo verificar.
+- Antes de declarar terminado un cambio, ejecuta las comprobaciones pertinentes e informa del comando y su salida resumida, y de lo que no se pudo verificar; una comprobación no ejecutada es pendiente, no verificada.
+- En una revisión, examina el diff real —incluidos cambios hechos por shell—, no el resumen del agente; cada hallazgo lleva evidencia (archivo:línea o comando y salida).
+- Si un mismo error se repite dos veces, propón antes de continuar una regla concreta con su enforcement (hook, CI o etiqueta `advisory`) o la retirada de la regla que no funciona.
 - Si el usuario pide actualizar o refrescar Harnés, ejecuta `python sync/harnes.py refresh` desde el checkout persistente, limpio y en `main`. No cambies de rama ni uses `--adopt`; si faltan requisitos o hay conflictos, detente y explica cómo resolverlo sin sobrescribir contenido ajeno. Al terminar, indica qué agentes deben recargarse.
 - Sigue las instrucciones específicas del proyecto y no hagas commit ni push sin autorización.
 

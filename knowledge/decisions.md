@@ -1,5 +1,49 @@
 # Registro de Decisiones
 
+## 2026-12-04 — Alineación con prácticas de harnés de sector (tres fases)
+
+- **Investigación previa:** comparación con la práctica publicada por OpenAI
+  (AGENTS.md como mapa ~100 líneas, enforcement mecánico, doc-gardening
+  periódico) y Anthropic/equipo Claude Code (instrucciones <200 líneas,
+  advisory vs hooks, revisor con contexto fresco, 3-5 sesiones en worktrees,
+  retirar capas cuando el modelo mejora). El canon ya superaba varios puntos:
+  entrada de 13 líneas, ADRs, postmortems, ratchet de adopción y progressive
+  disclosure. Fuentes citadas en la investigación del operador.
+- **Instrucciones globales: una reformulada y dos nuevas** — cierre con
+  comando y salida (una comprobación no ejecutada es pendiente), revisión
+  sobre el diff real con evidencia, y regla de dos errores → propuesta de
+  enforcement (hook, CI, `advisory`) o retirada. Razón: las tres carecían de
+  capa de cumplimiento; falsables y baratas de cumplir.
+- **Sync de agentes:** clave `agents` en `targets.json` (decisión del
+  operador: extender el motor, no plantilla manual). Frontmatter obligatorio,
+  marcadores `charli-harness` como posesión del fichero completo, destino
+  ajeno conservado y `--adopt` con respaldo, salto si falta `requires`, drift
+  en `verify`. Sin poda de agentes retirados de la configuración: coherente
+  con las instrucciones, solo se gestiona lo declarado. Revisor
+  `charli-review` sin Write/Edit; otros clientes se añadan cuando carguen
+  subagentes markdown.
+- **Permisos:** `config/claude-settings.example.json` (no instalado) y
+  `knowledge/permissions.md` con la capa de cada regla de `global.md`. Sin
+  ejemplo Codex: su sintaxis de permisos es beta y no se versiona algo sin
+  verificar. Decisión del operador: ambos documentos, mapeo completo.
+- **`harnes.py audit`:** validación estructural determinista del canon, stdlib
+  y sin HOME (decisión del operador: script + rutina, no solo una de las
+  dos). Distinto de `doctor`: este no necesita skills-ref ni valida
+  secretos; cubre enlaces markdown, clasificación, conteos del REGISTRO y
+  fuentes. La parte semántica vive en `knowledge/gardening.md`, junto al
+  ritual de retirar supuestos tras actualizaciones mayores de modelo.
+- **Kit A/B de `engineering` (decisión del operador: kit para ejecutar por
+  el operador):** `export_variants.py` (A = commit fijado `67309726…`, traido
+  de origin si falta; B = árbol actual sin `knowledge/evaluations/` para que
+  el candidato no lea graders; manifests con `git_sha`/`tree_sha256`),
+  `record-template.md` y `summarize.py`. La ejecución con modelos reales
+  queda pendiente del operador; esta sesión no cuenta como intento (lo
+  prohíbe el propio protocolo).
+- **`parallel-worktrees` como módulo interno de `engineering` (decisión del
+  operador):** sin cambio de perfiles (core 13 / all 17), advisory y con
+  atribución al equipo de Claude Code en `provenance.md`; no se crea skill
+  pública para no inflar el catálogo.
+
 ## 2026-11-10 — Retirada de `cavecrew` y controles de init
 
 - **Retirada de `cavecrew`:** solapaba parcialmente con `caveman` (salida comprimida) y delegaba en tres subagentes inexistentes; estaba dormida. No eran idénticas: `cavecrew` apuntaba a investigación/edición/revisión y `caveman` al modo de respuesta principal. Se conserva `caveman`; la retirada fue autorizada por el operador. Evidencia: comparación de sus `SKILL.md` y ausencia de los subagentes.

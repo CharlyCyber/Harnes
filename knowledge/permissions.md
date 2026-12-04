@@ -1,0 +1,44 @@
+# Permisos y capas de enforcement
+
+Mapeo de las reglas de `instructions/global.md` a la capa que las hace cumplir.
+Principio: el Markdown **aconseja**; los permisos, hooks y CI **enforcementan**.
+Una regla solo en instrucciones es una petición, no una garantía.
+
+## Mapeo regla → capa
+
+| Regla (global.md, abreviada) | Capa | Enforcement hoy | Límite |
+|---|---|---|---|
+| Verdad útil, evidencia, incertidumbres | advisory | — (estilo) | Sin enforcement por diseño |
+| Identidad de cliente vs marca (`web`) | advisory | — (routing) | — |
+| Sin credenciales en ficheros versionados | enforcement | `hooks/check_secrets.py` en pre-commit y CI; MCP con `${VAR}`/`{env:VAR}` | Los patrones de lectura no bloquean `cat` vía Bash; el sandbox del cliente manda |
+| No destruir trabajo ajeno ni irreversible sin autorización | enforcement + advisory | Sync conservado (`conservado`, `--adopt` con respaldo); `ask`/`deny` en settings | Acciones fuera del alcance de permisos quedan en advisory |
+| Evidencia antes de dar por terminado (comando + salida) | advisory | Estructurado en `engineering/references/verification.md` | Candidato futuro: Stop hook; no instalado |
+| Revisar el diff real, no el resumen | advisory | Subagente `charli-review` (sin Write/Edit) da estructura y contexto fresco | No bloquea el flujo principal |
+| Error repetido dos veces → regla con enforcement o retirada | advisory | Rutina en `knowledge/gardening.md` | — |
+| `refresh` solo bajo petición del usuario | advisory + enforcement | Flujo documentado; `ask` en settings para `sync`/`refresh`/`update` | — |
+| Sin commit ni push sin autorización | enforcement + advisory | `ask` en `git commit`/`git push`; `deny` en force-push y `reset --hard` | Patrones de texto no cubren todas las variantes (`git -C . push`); sandbox/agentes del cliente complementan |
+| Entradas únicas `video` / `web` / `engineering` | advisory | — (routing en instrucciones) | — |
+
+## Plantillas versionadas (ejemplos, no se instalan)
+
+- `config/opencode.example.json` — permisos `allow`/`ask`/`deny` de Bash y MCP
+  con credenciales por entorno.
+- `config/claude-settings.example.json` — `permissions.allow/ask/deny` de
+  Claude Code (sintaxis `ToolName(pat *)`; evaluación deny → ask → allow, la
+  primera coincidencia manda). Úsalo como `~/.claude/settings.json` o
+  `.claude/settings.json` **tras revisarlo**: copia manual, el sync no lo aplica.
+- Sin ejemplo versionado para Codex: su capa de ejecución vive en `config.toml`
+  (aprobación/sandbox), con sintaxis propia por versión; verificarla contra la
+  documentación oficial antes de fijarla aquí.
+
+## Al probarlas
+
+- Las reglas de texto no cubren todas las variantes de comando y **no son una
+  barrera de seguridad**: pruébalas con `/permissions` (Claude) o el mecanismo
+  del cliente antes de operar en datos reales.
+- Comandos que deban correr siempre en un intérprete concreto necesitan su
+  propia regla por variante (`python`, `python3`, `py -3`).
+- `deny` gana sobre `allow`: una excepción no se abre con una regla más
+  específica.
+- Fuentes: documentación oficial de permisos de Claude Code y de AGENTS.md de
+  Codex; el resto es diseño propio del harnés.

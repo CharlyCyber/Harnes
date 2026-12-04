@@ -31,6 +31,7 @@ symlink del sync. Procedencia y límites: `references/provenance.md`.
 | Cambio grande o multifichero | `references/incremental.md` |
 | Revisión de diff o PR, sin implementar por defecto | `references/review.md` |
 | Cerrar una implementación o informar de checks | `references/verification.md` |
+| Varias tareas independientes en paralelo (worktrees) | `references/parallel-worktrees.md` |
 
 Para una corrección local basta reproducir → test → cambio mínimo → verificar.
 No fuerces especificaciones extensas, planes ceremoniales o TDD en documentación
@@ -47,7 +48,9 @@ comprobación pendiente; inspección estática no es ejecución.
   auditorías especializadas. No dupliques pipelines ni inicies `no-mistakes`
   sin petición, requisitos y autorización.
 - En una revisión entrega hallazgos con evidencia; no modifiques ni apruebes,
-  publiques o fusiones recursos remotos por inferencia.
+  publiques o fusiones recursos remotos por inferencia. Si el cliente dispone
+  del subagente `charli-review` del harnés, úsalo para revisar con contexto
+  fresco antes de dar el cambio por bueno.
 
 ## Límites
 

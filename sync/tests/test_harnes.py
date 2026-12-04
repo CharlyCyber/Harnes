@@ -497,5 +497,86 @@ class SecretTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
 
+class AgentSyncTests(unittest.TestCase):
+    AGENT = ('---\nname: reviewer\ndescription: test\n---\n'
+             + h.BEGIN + '\nbody v1\n' + h.END + '\n')
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.repo = base / 'repo'
+        self.home = base / 'home'
+        (self.repo / 'sync').mkdir(parents=True)
+        (self.repo / 'skills/alpha').mkdir(parents=True)
+        (self.repo / 'skills/alpha/SKILL.md').write_text('alpha', encoding='utf-8')
+        (self.repo / 'agents').mkdir()
+        (self.repo / 'agents/reviewer.md').write_text(self.AGENT, encoding='utf-8')
+        (self.repo / 'global.md').write_text('RULES', encoding='utf-8')
+        cfg = {'universal': {'skills': '~/.agents/skills'},
+               'instructions': [{'source': 'global.md', 'dest': '~/.agents/AGENTS.md', 'always': True}],
+               'agents': [{'source': 'agents/reviewer.md', 'dest': '~/.claude/agents/reviewer.md',
+                           'requires': '~/.claude'}],
+               'clients': [],
+               'profiles': {'core': ['alpha'], 'all': 'all'}}
+        (self.repo / 'sync/targets.json').write_text(json.dumps(cfg), encoding='utf-8')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def sync(self, **kw):
+        h.sync(self.repo, self.home, **kw)
+
+    def test_install_idempotent_drift_and_source_update(self):
+        (self.home / '.claude').mkdir(parents=True)
+        self.sync()
+        agent = self.home / '.claude/agents/reviewer.md'
+        self.assertEqual(agent.read_text(encoding='utf-8'), self.AGENT)
+        self.assertTrue(agent.read_text(encoding='utf-8').startswith('---'))
+        self.sync(check=True)
+        (self.repo / 'agents/reviewer.md').write_text(
+            self.AGENT.replace('body v1', 'body v2'), encoding='utf-8')
+        with self.assertRaises(RuntimeError):
+            self.sync(check=True)
+        self.sync()
+        self.assertIn('body v2', agent.read_text(encoding='utf-8'))
+        self.sync(check=True)
+
+    def test_foreign_agent_is_conservado_and_adopt_backs_up(self):
+        (self.home / '.claude/agents').mkdir(parents=True)
+        agent = self.home / '.claude/agents/reviewer.md'
+        agent.write_text('mio\n', encoding='utf-8')
+        with self.assertRaises(RuntimeError):
+            self.sync()
+        self.assertEqual(agent.read_text(encoding='utf-8'), 'mio\n')
+        self.assertFalse((self.home / '.harnes/state.json').exists())
+        self.sync(adopt=True)
+        self.assertEqual(agent.read_text(encoding='utf-8'), self.AGENT)
+        backups = list((self.home / '.harnes/backups').rglob('reviewer.md'))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(backups[0].read_text(encoding='utf-8'), 'mio\n')
+        self.sync(check=True)
+
+    def test_skipped_when_requires_missing(self):
+        self.sync()
+        self.assertFalse((self.home / '.claude').exists())
+        self.assertTrue((self.home / '.agents/AGENTS.md').is_file())
+        self.sync(check=True)
+
+    def test_source_without_frontmatter_or_markers_fails_before_mutation(self):
+        (self.home / '.claude').mkdir(parents=True)
+        for bad in ('sin frontmatter\n' + h.BEGIN + '\nx\n' + h.END,
+                    '---\nname: x\n---\nsin marcadores\n'):
+            (self.repo / 'agents/reviewer.md').write_text(bad, encoding='utf-8')
+            with self.assertRaises(ValueError):
+                self.sync()
+            self.assertFalse((self.home / '.claude/agents/reviewer.md').exists())
+
+    def test_directory_destination_is_conservado(self):
+        (self.home / '.claude/agents/reviewer.md').mkdir(parents=True)
+        with self.assertRaises(RuntimeError):
+            self.sync()
+        self.assertTrue((self.home / '.claude/agents/reviewer.md').is_dir())
+
+
 if __name__ == '__main__':
     unittest.main()
