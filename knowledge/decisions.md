@@ -1,5 +1,30 @@
 # Registro de Decisiones
 
+## 2026-12-04 — `reverse-any-video` como módulo interno de video
+
+- **Solicitud del operador:** tener la capacidad de reconstruir un vídeo como
+  proyecto editable «sin duplicados ni conflictos con menos es más». Evidencia
+  de la inspección: upstream `heygen-com/hyperframes` @ `748d125` (Apache-2.0),
+  skill de 5 ficheros/32 KB; verificado que la familia vendorizada en
+  `79e43a3` no conoce `measure`, `diff` ni `reverse start`.
+- **Forma elegida: módulo interno, no skill pública** (patrón `html-demo` /
+  familia hyperframes): `core` 13 y `all` 17 intactos, entrada única `video`
+  intacta, cero duplicados (frente a `reverse-animation`, que replica *motion*
+  de referencias, no ficheros completos). Rechazado el `npx skills add`
+  (prohibido por el propio router) y la instalación cruda con su telemetría
+  por defecto.
+- **Cuatro adaptaciones:** telemetría `events` opt-in explícito; puertas en
+  orden (CLI sin comandos → detener e informar, upgrade/billing solo humano,
+  sesión por el humano); autorización por caso para HeyGen/cloud (metraje,
+  rostros, voces); sin auto-actualización del CLI (`--cli-version latest`
+  bloqueado). Las referencias upstream se conservan con banner de
+  procedencia; la licencia va en `LICENSE-upstream`.
+- **Límite declarado (fase 2 pendiente):** no se ejecuta de verdad hasta
+  actualizar la familia hyperframes por archivo vía PR revisado (como
+  2026-11-22) y tener Pro/HeyGen verificados por el operador. Hasta entonces
+  el módulo es conocimiento listo que se detiene limpiamente en la primera
+  puerta; ninguna promesa de resultado sin verificación.
+
 ## 2026-12-04 — Alineación con prácticas de harnés de sector (tres fases)
 
 - **Investigación previa:** comparación con la práctica publicada por OpenAI

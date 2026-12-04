@@ -1,6 +1,30 @@
 # Registro del Catálogo
 
-Estado: **17 skills públicas**; `core` activa 13, `all`, 17. Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 15 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
+Estado: **17 skills públicas**; `core` activa 13, `all`, 17. Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
+
+## reverse-any-video — módulo interno de video (2026-12-04)
+
+Reconstrucción de un fichero de vídeo como proyecto HyperFrames editable con
+verificación fotograma a fotograma. Vendido de **`heygen-com/hyperframes`** @
+`748d1251be1655de174b655a0508ebba77a26461` (inspeccionado también `f1d0353`
+el mismo día; Apache-2.0, `LICENSE-upstream` copiado del `LICENSE` del repo en
+ese commit). Archivos: `SKILL.md` (adaptado) y `references/{start,match,people,animated}.md`
+(con banner de procedencia). Sin cambios de perfiles: no es skill pública
+(17/13 intactos) y el router `video` sigue siendo la entrada única.
+
+Adaptaciones respecto a upstream: (1) telemetría `events`/usage notes
+**opt-in explícito** (por defecto no se envía); (2) puertas en orden — CLI
+vendorizado sin `measure`/`diff`/`reverse` → detener e informar, plan Pro con
+upgrade solo humano y `billing` jamás ejecutado, sesión iniciada por el
+humano; (3) cada envío a HeyGen/cloud requiere autorización por caso con
+coste y privacidad informados; (4) sin auto-actualización del CLI
+(`--cli-version latest` queda bloqueado por la política del módulo).
+
+Límites: **sin ejecución real verificada** — la familia hyperframes del canon
+está fijada en `79e43a3` y no conoce esos comandos (fase 2 = actualización
+por PR revisado, como la del 2026-11-22); Pro, HeyGen, cloud render y costes
+no comprobados. Popularidad no implica seguridad; el `npx skills add` de
+upstream no se usa nunca.
 
 ## Unslop — integración selectiva en web (2026-12-01)
 
