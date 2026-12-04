@@ -1,5 +1,26 @@
 # Registro de Decisiones
 
+## 2026-12-04 — Corrección: los comandos `reverse`/`measure`/`diff` ya resolvían
+
+- **Evidencia que falsifica la premisa de la «fase 2»:** el binario de la
+  familia no está vendorizado; el launcher standalone corre
+  `hyperframes@>=0.9.68` contra npm. Tarball `hyperframes@0.10.13`
+  (2026-12-04T06:16Z): presentes los chunks de `commands/reverse`,
+  `measure cuts/frames/face/events` y `diff`. Sonda en vivo con el launcher
+  local del harnés: `--version` → `0.10.13`; `reverse --help`,
+  `measure --help` y `diff --help` operativos. La documentación vendorizada
+  (`79e43a3`) no los documenta, pero el runtime sí los tiene: actualizar la
+  familia **no es prerrequisito** para ejecutar el flujo.
+- **Cambios:** puerta 1 y Estado de `reverse-any-video/SKILL.md` reescritas
+  sobre la sonda (no sobre la ausencia en docs); `REGISTRO.md` y la fila de
+  `video` corregidos con la misma evidencia; la «fase 2» queda reencuadrada
+  como delta docs↔runtime opcional (solo si se quiere documentar la familia).
+  Pendiente únicamente lo humano: Pro, HeyGen, sesión, cloud render y costes.
+- **Método:** corrección explícita y fechada, no reescritura silenciosa de la
+  entrada anterior. No se invocó `reverse start` contra servicios (requiere
+  cuenta y autorización) y no se instaló nada: solo lectura de tarball y
+  ayudas del CLI ya resuelto.
+
 ## 2026-12-04 — `reverse-any-video` como módulo interno de video
 
 - **Solicitud del operador:** tener la capacidad de reconstruir un vídeo como
