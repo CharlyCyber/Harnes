@@ -92,15 +92,20 @@ manual, previa revisión. El respaldo de una junction antigua sigue siendo un
   [knowledge/compatibility.md](knowledge/compatibility.md).
 
 Las instrucciones se actualizan dentro de un bloque delimitado en archivos
-compatibles, preservando el contenido externo. No se cambia ninguna configuración
-MCP ni permiso automáticamente. Las rutas, detección y migración se explican en
-[sync/README.md](sync/README.md).
+compatibles, preservando el contenido externo. Los subagentes versionados en
+`agents/` se escriben como fichero completo con frontmatter: la posesión la
+marcan los marcadores del harnés, un destino ajeno se conserva y solo
+`--adopt` lo respalda antes de instalar (hoy `charli-review` va a
+`~/.claude/agents/` cuando `~/.claude` existe). No se cambia ninguna
+configuración MCP ni permiso automáticamente. Las rutas, detección y migración
+se explican en [sync/README.md](sync/README.md).
 
 ## Verificación y seguridad
 
 ```sh
 python -m pip install -r sync/requirements.txt
 python sync/harnes.py doctor             # validación + sync + secretos
+python sync/harnes.py audit              # canon sin HOME: enlaces, clasificación, registro
 python -m unittest discover -s sync/tests -p 'test_*.py'
 python hooks/install_hook.py              # opcional, solo para este repo
 ```
@@ -126,6 +131,7 @@ skills y ejecutar pruebas. No garantiza el comportamiento de cada agente.
 
 ## Organización
 
-`AGENTS.md`: guía del repo · `instructions/`: preferencias globales · `skills/`:
-capacidades · `knowledge/`: decisiones y fallos · `sync/`: motor y tests ·
-`hooks/`: comprobaciones opcionales · `config/`: ejemplos, no configuración aplicada.
+`AGENTS.md`: guía del repo · `instructions/`: preferencias globales · `agents/`:
+subagentes versionados · `skills/`: capacidades · `knowledge/`: decisiones y
+fallos · `sync/`: motor y tests · `hooks/`: comprobaciones opcionales ·
+`config/`: ejemplos, no configuración aplicada.

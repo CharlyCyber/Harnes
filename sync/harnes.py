@@ -4,10 +4,12 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import uuid
 
 REPO = Path(__file__).resolve().parent.parent
@@ -205,6 +207,35 @@ def sync(repo, home, profile=None, check=False, adopt=False):
         instructions.append((dst, previous, desired, legacy))
         if check and previous != desired:
             errors.append(f'DRIFT: instrucciones {dst}')
+    agents = []
+    for item in cfg.get('agents', []):
+        dst = home_path(home, item['dest'])
+        ensure_safe_parent(dst, home)
+        if item.get('requires') and not home_path(home, item['requires']).is_dir():
+            continue
+        src = source_path(repo, item['source'])
+        desired = src.read_text(encoding='utf-8-sig')
+        if not desired.startswith('---'):
+            raise ValueError(f'Agente sin frontmatter inicial: {item["source"]}')
+        if desired.count(BEGIN) != 1 or desired.count(END) != 1 or desired.index(END) < desired.index(BEGIN):
+            raise ValueError(f'Marcadores de agente malformados: {item["source"]}')
+        previous = None
+        foreign = False
+        if exists(dst):
+            if dst.is_dir():
+                errors.append(f'agente: destino es un directorio, conservado: {dst}')
+                continue
+            with dst.open('r', encoding='utf-8', newline='') as f:
+                previous = f.read()
+            # Ownership: the whole file carries our markers, exactly once each.
+            if previous.count(BEGIN) != 1 or previous.count(END) != 1:
+                foreign = True
+                if not adopt:
+                    errors.append(f'agente ajeno, conservado: {dst} (usa --adopt para respaldarlo)')
+                    continue
+        agents.append((dst, previous, desired, foreign))
+        if check and previous != desired:
+            errors.append(f'DRIFT: agente {dst}')
     if check and state.get('profile') != profile:
         errors.append(f'DRIFT: perfil {profile} no instalado')
     for rel, oldtarget in state['links'].items():
@@ -261,6 +292,12 @@ def sync(repo, home, profile=None, check=False, adopt=False):
             if legacy and dst.exists():
                 backup_path(dst)
             atomic_text(dst, desired)
+    for dst, previous, desired, foreign in agents:
+        if previous == desired:
+            continue
+        if foreign:
+            backup_path(dst)
+        atomic_text(dst, desired)
     print(f'Listo: perfil {profile}, {len(active)} skills enlazadas al canon. Reinicia el agente.')
 
 
@@ -392,6 +429,120 @@ def doctor(repo, home, skip_sync=False):
     print(f'Doctor: {len(skills)} entradas del canon válidas (incluidos módulos internos); sin errores detectados.')
 
 
+def audit(repo):
+    """Read-only structural validation of the canon. Stdlib only; never touches HOME."""
+    errors = []
+    try:
+        cfg = json.loads((repo / 'sync/targets.json').read_text(encoding='utf-8-sig'))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f'targets.json inválido: {exc}')
+    if not isinstance(cfg.get('version'), int):
+        errors.append('targets.json: falta la clave version entera')
+    # Fuentes, destinos y marcadores declarados.
+    dest_seen = {}
+    for kind in ('instructions', 'agents'):
+        for item in cfg.get(kind, []):
+            label = f'{kind} {item.get("source", "?")} -> {item.get("dest", "?")}'
+            try:
+                src = source_path(repo, item['source'])
+                home_path(Path('/'), item['dest'])
+                if item.get('requires'):
+                    home_path(Path('/'), item['requires'])
+            except (KeyError, ValueError) as exc:
+                errors.append(f'{label}: {exc}')
+                continue
+            if not src.is_file():
+                errors.append(f'{label}: fuente ausente')
+            else:
+                if kind == 'agents':
+                    text = src.read_text(encoding='utf-8-sig')
+                    if (not text.startswith('---') or text.count(BEGIN) != 1
+                            or text.count(END) != 1 or text.index(END) < text.index(BEGIN)):
+                        errors.append(f'{label}: frontmatter o marcadores inválidos')
+            if item['dest'] in dest_seen:
+                errors.append(f'{label}: destino duplicado con {dest_seen[item["dest"]]}')
+            dest_seen[item['dest']] = kind
+    # Clasificación de skills: toda carpeta es skill válida, interna o dormida.
+    skills_dir = repo / 'skills'
+    dirs = {p.name: p for p in sorted(skills_dir.iterdir()) if p.is_dir()}
+    internal = set(cfg.get('internal_skills', []))
+    active = set()
+    for name, path in dirs.items():
+        if not (path / 'SKILL.md').is_file():
+            errors.append(f'skills/{name}: carpeta sin SKILL.md')
+        elif not (path / '_DORMIDA.md').exists():
+            active.add(name)
+    missing_internal = internal - active
+    if missing_internal:
+        errors.append('Módulos internos ausentes o dormidos: ' + ', '.join(sorted(missing_internal)))
+    profiles = cfg.get('profiles', {})
+    for required in ('core', 'all'):
+        if required not in profiles:
+            errors.append(f'profiles: falta el perfil obligatorio {required}')
+    for profile, names in profiles.items():
+        if names == 'all':
+            continue
+        if not isinstance(names, list):
+            errors.append(f'perfil {profile}: debe ser lista o "all"')
+            continue
+        exposed = sorted(set(names) & internal)
+        if exposed:
+            errors.append(f'perfil {profile} expone módulos internos: ' + ', '.join(exposed))
+        unknown = sorted(set(names) - active)
+        if unknown:
+            errors.append(f'perfil {profile}: skills ausentes o dormidas: ' + ', '.join(unknown))
+    # El registro de catálogo debe reflejar el canon.
+    registro = skills_dir / 'REGISTRO.md'
+    if registro.is_file():
+        text = registro.read_text(encoding='utf-8')
+        public = len(active - internal)
+        match = re.search(r'(\d+)\s+skills públicas', text)
+        if match and int(match.group(1)) != public:
+            errors.append(f'REGISTRO.md declara {match.group(1)} skills públicas; el canon tiene {public}')
+        match = re.search(r'`core` activa\s+(\d+)', text)
+        if match and isinstance(profiles.get('core'), list) and int(match.group(1)) != len(profiles['core']):
+            errors.append(f'REGISTRO.md declara {match.group(1)} en core; el perfil tiene {len(profiles["core"])}')
+    # Material del protocolo de evaluación referenciado.
+    eval_dir = repo / 'knowledge/evaluations/engineering'
+    if eval_dir.is_dir():
+        for rel in ('bugfix/check.py', 'bugfix/prompt.md', 'multifile/check.py',
+                    'multifile/prompt.md', 'review/rubric.md', 'review/prompt.md'):
+            if not (eval_dir / rel).is_file():
+                errors.append(f'evaluación engineering: falta {rel}')
+    # Enlaces relativos en markdown: deben resolver dentro del canon.
+    repo_root = repo.resolve()
+    link_re = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
+    ref_re = re.compile(r'^\[[^\]]+\]:\s*(\S+)', re.MULTILINE)
+    md_files = [p for p in repo.rglob('*.md') if '.git' not in p.parts]
+    for md in md_files:
+        text = md.read_text(encoding='utf-8', errors='replace')
+        targets = [m.group(1) for m in link_re.finditer(text)] + [m.group(1) for m in ref_re.finditer(text)]
+        for target in targets:
+            target = target.strip().strip('<>')
+            if ' "' in target:
+                target = target.split(' "', 1)[0]
+            if not target or target.startswith(('http://', 'https://', 'mailto:', '//', '#', '<')):
+                continue
+            path_part = target.partition('#')[0]
+            if not path_part:
+                continue
+            path_part = urllib.parse.unquote(path_part)
+            candidate = (repo / path_part.lstrip('/')) if path_part.startswith('/') else (md.parent / path_part)
+            try:
+                resolved = candidate.resolve()
+            except OSError:
+                errors.append(f'{md.relative_to(repo)}: enlace ilegible: {target}')
+                continue
+            if not resolved.is_relative_to(repo_root):
+                errors.append(f'{md.relative_to(repo)}: enlace fuera del canon: {target}')
+            elif not candidate.exists():
+                errors.append(f'{md.relative_to(repo)}: enlace roto: {target}')
+    if errors:
+        raise RuntimeError('\n'.join(errors))
+    print(f'Audit: {len(md_files)} documentos, {len(dirs)} skills, '
+          f'{len(profiles)} perfiles; sin errores detectados.')
+
+
 def main():
     parser = argparse.ArgumentParser(description='Instala o verifica el harnés sin destruir contenido ajeno.')
     parser.add_argument('--home', type=Path, default=Path(os.environ.get('HARNES_HOME', str(Path.home()))))
@@ -403,6 +554,8 @@ def main():
             p.add_argument('--adopt', action='store_true', help='respaldar colisiones antes de instalar')
     p = sub.add_parser('doctor')
     p.add_argument('--skip-sync', action='store_true')
+    sub.add_parser('audit', help='valida el canon sin tocar el HOME: fuentes, clasificación, enlaces y registro',
+                   description='Comprobaciones estructurales de solo lectura sobre el checkout: fuentes y destinos de targets.json, clasificación de skills, conteos del REGISTRO y enlaces relativos de markdown. No necesita skills-ref ni modifica el HOME.')
     sub.add_parser('update', help='fast-forward a clean main checkout and verify installed links read-only')
     sub.add_parser('refresh', help='fast-forward, validate, and safely sync managed links/instructions',
                    description='Fast-forwards a clean main checkout, validates the catalog, and safely syncs only Harnes-managed links/instructions without --adopt.')
@@ -411,6 +564,8 @@ def main():
     try:
         if args.command == 'doctor':
             doctor(REPO, home, args.skip_sync)
+        elif args.command == 'audit':
+            audit(REPO)
         elif args.command == 'update':
             return update(REPO, home)
         elif args.command == 'refresh':

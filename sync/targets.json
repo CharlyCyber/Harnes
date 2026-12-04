@@ -34,6 +34,13 @@
       "dest": "~/.config/opencode/AGENTS.md"
     }
   ],
+  "agents": [
+    {
+      "source": "agents/charli-review.md",
+      "dest": "~/.claude/agents/charli-review.md",
+      "requires": "~/.claude"
+    }
+  ],
   "clients": [
     {
       "id": "claude",

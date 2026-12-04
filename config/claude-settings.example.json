@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)",
+      "Bash(python -m unittest *)",
+      "Bash(python sync/harnes.py audit:*)",
+      "Bash(python sync/harnes.py verify:*)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(python sync/harnes.py sync:*)",
+      "Bash(python sync/harnes.py refresh:*)",
+      "Bash(python sync/harnes.py update:*)",
+      "Bash(rm *)",
+      "Bash(pip install *)",
+      "Bash(npm install *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.ssh/*)"
+    ]
+  }
+}

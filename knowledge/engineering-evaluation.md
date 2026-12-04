@@ -10,6 +10,8 @@ el modelo siga las instrucciones ni que produzca mejores resultados.
   `67309726bf44fce89c75aaec735c751e4afafac5`.
 - **B:** canon candidato de esta integración. Antes de medir, fija su SHA o un
   hash del parche y del corpus; no uses una etiqueta flotante como evidencia.
+  Tras el export, el `manifest.json` de B aporta ese `tree_sha256`; registra
+  también el `git_sha` del merge cuando exista.
 - Prepara ambos exportando archivos a directorios desechables fuera del checkout
   de sesión, sin crear ni cambiar ramas. No ejecutes sync sobre el HOME real. Cada variante
   requiere un HOME/entorno de cliente aislado y un proyecto inicial idéntico.
@@ -53,6 +55,32 @@ imponer un timeout total. Los comprobadores **ejecutan/importan código candidat
 no son sandbox ni contienen candidatos hostiles. Usa un entorno desechable con
 frontera de sistema, sin secretos, red ni acceso al canon. No ejecutes resultados
 no revisados en el host. No se proporciona lanzador automático de modelos.
+
+## Kit de ejecución
+
+Tres piezas versionadas preparan el protocolo sin ejecutar modelos:
+
+- **Exportación:** desde el checkout del evaluador,
+  `python knowledge/evaluations/engineering/export_variants.py --out
+  /ruta/desechable/fuera/del/checkout` crea `A/` (git archive del commit fijado
+  de antemano, se trae de origin si falta; sin cambiar de rama) y `B/` (árbol
+  de trabajo actual **sin `knowledge/evaluations/`**, para que el candidato no
+  lea sus propios graders). Cada variante lleva su `manifest.json` con
+  identificador (`git_sha` / `tree_sha256`) y recuento de ficheros; el
+  identificador va en cada registro de intento. Usa `--only A|B` para
+  reexportar por separado; nunca exporta dentro del checkout y no sobrescribe
+  un directorio existente.
+- **Registro:** copia `record-template.md` a un directorio privado fuera de
+  Git por intento (formato completo arriba, en «Registro por intento»).
+- **Resumen:** `python .../summarize.py registros.csv --planned 3` agregua
+  aceptación, bloqueos y medianas de tiempo/tokens por caso y variante, y
+  imprime sugerencias según la decisión predefinida. Columnas del CSV:
+  `case,variant,repeat,acceptance,time_s,tokens,notes` con
+  `acceptance` ∈ PASS/FAIL/BLOCKED. El resumen es una sugerencia calculada:
+  la promoción y la revisión de seguridad siguen siendo del operador.
+
+El export no instala nada en el HOME; el sync de cada variante contra su HOME
+aislado lo realiza el operador siguiendo las instrucciones generales.
 
 ## Registro por intento
 
