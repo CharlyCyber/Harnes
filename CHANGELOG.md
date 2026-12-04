@@ -2,6 +2,19 @@
 
 ## Sin publicar
 
+- `reverse-any-video` como **módulo interno de `video`** (sin skill pública;
+  perfiles intactos 17/13): reconstrucción de un fichero de vídeo como
+  proyecto HyperFrames editable con verificación fotograma a fotograma.
+  Vendido de `heygen-com/hyperframes` @ `748d1251be1655de174b655a0508ebba77a26461`
+  (Apache-2.0, `LICENSE-upstream`); `SKILL.md` adaptado y `references/` con
+  banner de procedencia. Adaptaciones: telemetría opt-in, puertas en orden
+  (CLI vendorizado sin `reverse` → detener; Pro/billing solo humano; sesión
+  por el humano), envíos HeyGen/cloud por autorización de caso y sin
+  auto-actualización del CLI. Fila nueva en el router `video`, entrada en
+  `REGISTRO.md` (16 módulos de vídeo) y límite honesto: sin ejecución real
+  verificada hasta la fase 2 (actualización de la familia hyperframes por PR
+  revisado + Pro/HeyGen por el operador).
+
 - Subagente revisor `charli-review` sincronizable: clave `agents` en
   `targets.json` y soporte en `harnes.py` — frontmatter obligatorio,
   marcadores `charli-harness` como posesión, destino ajeno conservado y
