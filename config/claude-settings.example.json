@@ -25,6 +25,8 @@
       "Bash(python ~/.harnes/repo/sync/harnes.py refresh:*)",
       "Bash(python ~/.harnes/repo/sync/harnes.py update:*)",
       "Bash(claude mcp add *)",
+      "Bash(codex mcp add *)",
+      "Bash(gemini mcp add *)",
       "Bash(rm *)",
       "Bash(pip install *)",
       "Bash(npm install *)"

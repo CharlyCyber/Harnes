@@ -45,9 +45,10 @@ detectado y verifica. Tarda unos segundos. Después, reinicia el agente.
    propone. No cambies de rama, no uses `--adopt` ni borres nada por tu cuenta.
 5. Al terminar, di qué agentes deben reiniciarse para recargar skills e
    instrucciones (incluido el que ejecutó el comando).
-6. MCP (opcional): `python ~/.harnes/repo/sync/harnes.py mcp --client claude|codex|gemini|opencode`
-   imprime los comandos de registro de tu cliente; ejecuta solo los que el
-   usuario apruebe. Ninguna configuración MCP se modifica automáticamente.
+6. MCP (opcional): `python ~/.harnes/repo/sync/harnes.py mcp --client codex`
+   (o `claude`, `gemini`, `opencode`) imprime los comandos de registro de tu
+   cliente; ejecuta solo los que el usuario apruebe. Ninguna configuración MCP
+   se modifica automáticamente.
 7. Perfiles: `core` (13 skills) por defecto; `refresh --profile all` activa las 17.
 
 ## Qué queda instalado
@@ -74,7 +75,7 @@ cliente está en [knowledge/compatibility.md](knowledge/compatibility.md).
 
 | Comando | Para qué |
 |---|---|
-| `refresh [--profile core\|all]` | Instalar o actualizar: fast-forward limpio en `main`, `audit`, sync sin `--adopt` y verify. Solo biblioteca estándar. |
+| `refresh [--profile core\|all]` | Instalar o actualizar: fast-forward limpio en `main`, `audit`, escaneo de secretos (árbol y remotes), sync sin `--adopt` y verify. Solo biblioteca estándar. |
 | `verify` | Solo lectura; exit 1 si hay drift. |
 | `sync [--profile …] [--adopt]` | Enlazar desde **este** checkout sin tocar Git: checkouts de desarrollo, ramas o migraciones con respaldo. |
 | `update` | Fast-forward + verify, sin escribir en el HOME. |
@@ -84,8 +85,9 @@ cliente está en [knowledge/compatibility.md](knowledge/compatibility.md).
 
 Todos se invocan como `python <checkout>/sync/harnes.py <comando>`; `--home RUTA`
 antes del subcomando permite pruebas aisladas. No uses `curl | bash` ni
-`irm | iex`: el motor no descarga ni ejecuta código remoto. Custodia, migración
-y detalles del modelo en [sync/README.md](sync/README.md).
+`irm | iex`: el motor solo obtiene código mediante Git desde el remoto
+configurado (`fetch` + fast-forward) y nunca ejecuta nada descargado por otra
+vía. Custodia, migración y detalles del modelo en [sync/README.md](sync/README.md).
 
 ### Desarrollar el canon y migrar instalaciones antiguas
 

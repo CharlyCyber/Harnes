@@ -372,6 +372,17 @@ def assert_persistent_checkout(repo):
     return repo
 
 
+def check_secrets(repo):
+    """Run the heuristic secret scan over the checkout's tracked files and Git remotes.
+
+    Standard library only. Values are never printed; the remote check catches a token
+    embedded in a clone URL, which CI cannot see because it is machine-local.
+    """
+    result = subprocess.run([sys.executable, str(Path(repo) / 'hooks/check_secrets.py'), '--repo', str(repo)], check=False)
+    if result.returncode:
+        raise RuntimeError('Posibles secretos en el checkout o en sus remotes de Git; revisa el aviso anterior y rota lo expuesto.')
+
+
 def refresh(repo, home, branch='main', profile=None):
     """Fast-forward a clean main checkout, audit it, then sync without adopting conflicts.
 
@@ -381,8 +392,9 @@ def refresh(repo, home, branch='main', profile=None):
     try:
         repo = assert_clean_checkout(repo, branch)
         changed, commit = update_checkout(repo, branch)
-        # Validate the canon that is about to be linked; audit needs no dependencies.
+        # Validate the canon that is about to be linked; neither step needs dependencies.
         audit(repo)
+        check_secrets(repo)
         # Never use adopt here: sync preflights all destinations and refuses foreign conflicts.
         sync(repo, home, profile)
         sync(repo, home, profile, check=True)
@@ -441,10 +453,8 @@ def doctor(repo, home, skip_sync=False):
         except (RuntimeError, ValueError, OSError) as exc:
             errors.append(str(exc))
     try:
-        result = subprocess.run([sys.executable, str(repo / 'hooks/check_secrets.py'), '--repo', str(repo)], check=False)
-        if result.returncode:
-            errors.append('Posibles secretos; revisa el aviso anterior.')
-    except OSError as exc:
+        check_secrets(repo)
+    except (RuntimeError, OSError) as exc:
         errors.append(str(exc))
     if errors:
         raise RuntimeError('\n'.join(errors))

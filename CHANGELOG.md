@@ -3,8 +3,8 @@
 ## Sin publicar
 
 - **Equipar en dos líneas, un solo comando para instalar y actualizar.**
-  `refresh` ya no depende de `skills-ref`/pip: valida con `audit` (biblioteca
-  estándar) después del fast-forward, no antes —una corrección publicada en
+  `refresh` ya no depende de `skills-ref`/pip: valida con `audit` y el escaneo
+  de secretos (biblioteca estándar) después del fast-forward, no antes —una corrección publicada en
   `main` siempre puede descargarse—, acepta `--profile core|all` y su mensaje
   de parada separa el motivo de la política («No se usó --adopt»). Ubicación
   canónica `~/.harnes/repo` (recomendada, no obligatoria); `state.json` guarda

@@ -1,5 +1,5 @@
 {
-  "description": "Inventario portable de servidores MCP. No se instala solo: `python sync/harnes.py mcp --client claude|codex|gemini|opencode` imprime los comandos de registro del cliente; revísalos y ejecuta solo los aprobados. Las credenciales nunca viven aquí: `env` declara variables que deben existir en el entorno del usuario. Evidencia y límites en knowledge/mcps.md.",
+  "description": "Inventario portable de servidores MCP. No se instala solo: `python sync/harnes.py mcp --client codex` (o claude, gemini, opencode) imprime los comandos de registro del cliente; revísalos y ejecuta solo los aprobados. Las credenciales nunca viven aquí: `env` declara variables que deben existir en el entorno del usuario. Evidencia y límites en knowledge/mcps.md.",
   "servers": {
     "chrome-devtools": {
       "command": "npx",

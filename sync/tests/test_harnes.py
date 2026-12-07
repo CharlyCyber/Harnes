@@ -189,6 +189,8 @@ class RefreshTests(unittest.TestCase):
             'internal_skills': [],
         }), encoding='utf-8')
         (seed / 'global.md').write_text('managed rules v1', encoding='utf-8')
+        (seed / 'hooks').mkdir()
+        shutil.copy2(ROOT / 'hooks/check_secrets.py', seed / 'hooks/check_secrets.py')
         self._git(seed, 'add', '.')
         self._git(seed, 'commit', '-m', 'initial')
         self._git(seed, 'remote', 'add', 'origin', str(remote))
@@ -251,26 +253,30 @@ class RefreshTests(unittest.TestCase):
             self.assertIn('No se usó --adopt', stderr.getvalue())
             self.assertIn('conservado', stderr.getvalue())
 
-    def test_refresh_updates_audits_syncs_and_verifies_without_adopt(self):
+    def test_refresh_updates_audits_scans_syncs_and_verifies_without_adopt(self):
+        order = []
         with patch.object(h, 'assert_clean_checkout', return_value=self.repo) as preflight, \
-             patch.object(h, 'update_checkout', return_value=(True, '0123456789abcdef')) as update, \
-             patch.object(h, 'audit') as audit, \
+             patch.object(h, 'update_checkout', side_effect=lambda *a: order.append('update') or (True, '0123456789abcdef')) as update, \
+             patch.object(h, 'audit', side_effect=lambda *a: order.append('audit')) as audit, \
+             patch.object(h, 'check_secrets', side_effect=lambda *a: order.append('secrets')) as secrets, \
              patch.object(h, 'doctor') as doctor, \
-             patch.object(h, 'sync') as sync:
+             patch.object(h, 'sync', side_effect=lambda *a, **k: order.append('verify' if k.get('check') else 'sync')) as sync:
             with redirect_stdout(io.StringIO()):
                 result = h.refresh(self.repo, self.home)
         self.assertEqual(result, 0)
         preflight.assert_called_once_with(self.repo, 'main')
         update.assert_called_once_with(self.repo, 'main')
         audit.assert_called_once_with(self.repo)
+        secrets.assert_called_once_with(self.repo)
         doctor.assert_not_called()
         sync.assert_has_calls([call(self.repo, self.home, None),
                                call(self.repo, self.home, None, check=True)])
+        self.assertEqual(order, ['update', 'audit', 'secrets', 'sync', 'verify'])
 
     def test_refresh_passes_profile_to_sync_and_verify(self):
         with patch.object(h, 'assert_clean_checkout', return_value=self.repo), \
              patch.object(h, 'update_checkout', return_value=(False, '0123456789abcdef')), \
-             patch.object(h, 'audit'), \
+             patch.object(h, 'audit'), patch.object(h, 'check_secrets'), \
              patch.object(h, 'sync') as sync:
             with redirect_stdout(io.StringIO()):
                 result = h.refresh(self.repo, self.home, profile='all')
@@ -282,7 +288,7 @@ class RefreshTests(unittest.TestCase):
         conflict = RuntimeError('conflicto, conservado: ~/.agents/skills/video')
         with patch.object(h, 'assert_clean_checkout', return_value=self.repo), \
              patch.object(h, 'update_checkout', return_value=(True, '0123456789abcdef')), \
-             patch.object(h, 'audit'), \
+             patch.object(h, 'audit'), patch.object(h, 'check_secrets'), \
              patch.object(h, 'sync', side_effect=conflict) as sync:
             stderr = io.StringIO()
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
@@ -296,6 +302,7 @@ class RefreshTests(unittest.TestCase):
         with patch.object(h, 'assert_clean_checkout', return_value=self.repo), \
              patch.object(h, 'update_checkout', return_value=(True, '0123456789abcdef')) as update, \
              patch.object(h, 'audit', side_effect=RuntimeError('enlace roto')) as audit, \
+             patch.object(h, 'check_secrets') as secrets, \
              patch.object(h, 'sync') as sync:
             stderr = io.StringIO()
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
@@ -303,8 +310,34 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(result, 1)
         update.assert_called_once_with(self.repo, 'main')
         audit.assert_called_once_with(self.repo)
+        secrets.assert_not_called()
         sync.assert_not_called()
         self.assertIn('enlace roto', stderr.getvalue())
+
+    def test_refresh_stops_before_sync_when_a_remote_url_embeds_a_credential(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            remote, seed, checkout, home = self._git_fixture(Path(tmp))
+            token = 'ghp_' + 'Q' * 30
+            # A second remote keeps origin fetchable; the scan covers every configured URL.
+            self._git(checkout, 'remote', 'add', 'leak', f'https://alice:{token}@example.invalid/repo.git')
+            # The hook writes to the real stderr fd from a subprocess: capture it to prove no value leaks.
+            captured = Path(tmp) / 'stderr.txt'
+            saved = os.dup(2)
+            try:
+                with captured.open('wb') as sink:
+                    os.dup2(sink.fileno(), 2)
+                    stderr = io.StringIO()
+                    with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+                        result = h.refresh(checkout, home)
+            finally:
+                os.dup2(saved, 2)
+                os.close(saved)
+            output = stderr.getvalue() + captured.read_text(encoding='utf-8', errors='replace')
+            self.assertEqual(result, 1)
+            self.assertIn('secretos', output)
+            self.assertNotIn(token, output)
+            self.assertFalse((home / '.harnes/state.json').exists())
+            self.assertFalse(h.exists(home / '.agents/skills/alpha'))
 
     def test_refresh_does_not_fetch_when_checkout_is_dirty_or_off_main(self):
         with patch.object(h, 'assert_clean_checkout', side_effect=RuntimeError('cambios locales')), \
@@ -322,11 +355,13 @@ class RefreshTests(unittest.TestCase):
 class PersistentCheckoutTests(unittest.TestCase):
     def test_temp_checkout_is_refused_unless_overridden(self):
         temp_repo = Path(tempfile.gettempdir()) / 'harnes-temp-checkout'
-        with self.assertRaisesRegex(RuntimeError, 'temporal'):
-            h.assert_persistent_checkout(temp_repo)
+        clean = {k: v for k, v in os.environ.items() if k != 'HARNES_ALLOW_TEMP_CHECKOUT'}
+        with patch.dict(os.environ, clean, clear=True):
+            with self.assertRaisesRegex(RuntimeError, 'temporal'):
+                h.assert_persistent_checkout(temp_repo)
+            self.assertEqual(h.assert_persistent_checkout(ROOT), ROOT.resolve())
         with patch.dict(os.environ, {'HARNES_ALLOW_TEMP_CHECKOUT': '1'}):
             self.assertEqual(h.assert_persistent_checkout(temp_repo), temp_repo.resolve())
-        self.assertEqual(h.assert_persistent_checkout(ROOT), ROOT.resolve())
 
     def test_cli_refuses_to_sync_from_temp_checkout_before_touching_home(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -27,8 +27,10 @@ lectura y no ejecuta `sync`.
 
 `refresh` es la única entrada que un agente necesita: comprueba que el checkout
 esté limpio y en `main`, hace fast-forward, ejecuta `audit` sobre el canon
-actualizado y aplica `sync` sin `--adopt`; por último verifica los
-enlaces/instrucciones gestionados. Solo usa la biblioteca estándar, así que un
+actualizado y el escaneo heurístico de secretos (`hooks/check_secrets.py`:
+ficheros rastreados y URL de los remotes, sin imprimir valores; detecta un token
+incrustado al clonar, algo que el CI no puede ver), y aplica `sync` sin
+`--adopt`; por último verifica los enlaces/instrucciones gestionados. Solo usa la biblioteca estándar, así que un
 clon recién hecho lo ejecuta sin `pip`; `doctor` y `skills-ref` quedan para el
 desarrollo del canon y el CI. No hay validación previa al fetch: una corrección
 publicada en `main` siempre puede descargarse. Si `audit` falla tras el
