@@ -8,15 +8,15 @@ enlace apunta a la carpeta del canon, no a una copia. Los wrappers `sync.ps1` y
 ## Comandos
 
 ```sh
-python sync/harnes.py sync                 # instala el último perfil elegido, core al principio
-python sync/harnes.py sync --profile all   # catálogo completo
-python sync/harnes.py sync --profile core  # vuelve al mínimo
-python sync/harnes.py sync --adopt         # respalda colisiones y migra enlaces antiguos
+python sync/harnes.py refresh              # instalar o actualizar: fast-forward + audit + sync seguro + verify
+python sync/harnes.py refresh --profile all   # lo mismo con el catálogo completo; --profile core vuelve al mínimo
 python sync/harnes.py verify               # solo lectura; exit 1 con drift
+python sync/harnes.py sync                 # enlaza desde este checkout sin Git; último perfil elegido, core al principio
+python sync/harnes.py sync --adopt         # respalda colisiones y migra enlaces antiguos
 python sync/harnes.py update               # fast-forward limpio en main + verify solo lectura
-python sync/harnes.py refresh              # validar + fast-forward + sync seguro + verify
-python sync/harnes.py doctor --skip-sync   # valida canon sin instalación
+python sync/harnes.py mcp --client codex   # imprime comandos de registro MCP (claude|codex|gemini|opencode)
 python sync/harnes.py audit                # estructura del canon, sin HOME ni dependencias
+python sync/harnes.py doctor --skip-sync   # validación completa con skills-ref, sin instalación
 ```
 
 `--home RUTA` antes del subcomando permite pruebas aisladas. `HARNES_HOME` es
@@ -25,14 +25,35 @@ rama local `main`, mediante `fetch` y `merge --ff-only` de `origin/main`; nunca
 cambia de rama ni hace stash. Después verifica enlaces/instrucciones en modo
 lectura y no ejecuta `sync`.
 
-`refresh` comprueba que el checkout esté limpio y en `main`, valida el canon,
-actualiza mediante fast-forward, vuelve a validar y aplica `sync` sin `--adopt`;
-por último verifica los enlaces/instrucciones gestionados. No instala software
-ni cambia de rama. Un conflicto detiene la sincronización sin adoptar o
-sobrescribir la ruta conflictiva. Si ocurre después del fast-forward, el checkout
-puede quedar actualizado aunque el HOME siga pendiente de sincronizar. `doctor`,
-que `refresh` usa, necesita `skills-ref`: instálalo una vez con
-`python -m pip install -r sync/requirements.txt`.
+`refresh` es la única entrada que un agente necesita: comprueba que el checkout
+esté limpio y en `main`, hace fast-forward, ejecuta `audit` sobre el canon
+actualizado y el escaneo heurístico de secretos (`hooks/check_secrets.py`:
+ficheros rastreados y URL de los remotes, sin imprimir valores; detecta un token
+incrustado al clonar, algo que el CI no puede ver), y aplica `sync` sin
+`--adopt`; por último verifica los enlaces/instrucciones gestionados. Solo usa la biblioteca estándar, así que un
+clon recién hecho lo ejecuta sin `pip`; `doctor` y `skills-ref` quedan para el
+desarrollo del canon y el CI. No hay validación previa al fetch: una corrección
+publicada en `main` siempre puede descargarse. Si `audit` falla tras el
+fast-forward, el checkout queda actualizado y el HOME intacto. Un conflicto
+detiene la sincronización sin adoptar ni sobrescribir la ruta conflictiva. No
+instala software ni cambia de rama.
+
+Ubicación canónica: `~/.harnes/repo`. No es obligatoria —cualquier checkout
+persistente sirve y `sync` desde un checkout de trabajo reapunta los enlaces
+inventariados sin conflicto—, pero `sync` y `refresh` rechazan un checkout dentro
+del directorio temporal del sistema porque los enlaces se romperían
+(`HARNES_ALLOW_TEMP_CHECKOUT=1` lo permite solo para pruebas). La ruta del
+checkout enlazado se guarda en `~/.harnes/state.json` (clave `repo`) y la
+imprimen `sync`, `verify` y `refresh`.
+
+`mcp` es de solo lectura: toma `config/mcp.json` (`command`, `args`, `env`,
+`optional`) y escribe los comandos de registro del cliente (`claude mcp add
+--scope user`, `codex mcp add`, `gemini mcp add --scope user`) o el bloque JSON
+V2 de OpenCode. No ejecuta nada ni modifica configuraciones; las variables de
+`env` se toman del entorno del usuario al registrar y el valor queda en la
+configuración local del cliente, nunca en el canon. Sintaxis de Codex y Gemini
+verificada en su código fuente el 2026-12-07; la de Claude Code, según su
+documentación oficial, no ejecutada desde este repo.
 
 ## Modelo y custodia
 
@@ -46,7 +67,7 @@ padre debe existir para detectar un cliente; la ruta universal se crea siempre.
 Como con las instrucciones, no se poda un agente retirado de la configuración:
 solo se gestiona lo declarado.
 El inventario `~/.harnes/state.json` registra **solo enlaces creados por el
-harnés**. Al cambiar de perfil, se quitan solo enlaces inventariados que siguen
+harnés**, el perfil activo y la ruta del checkout enlazado (`repo`). Al cambiar de perfil, se quitan solo enlaces inventariados que siguen
 apuntando al destino registrado. Contenido ajeno, enlaces cambiados y enlaces
 idénticos de otro gestor no se borran. El sync se detiene si encuentra conflictos,
 ancestros enlazados, marcadores malformados o un inventario inválido.

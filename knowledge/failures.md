@@ -2,6 +2,14 @@
 
 Cada fallo del agente (del Agente Universal o de este harnés) queda registrado aquí y, si procede, se convierte en una regla en AGENTS.md, un hook o una skill. Sin evidencia no se añade regla.
 
+## 2026-12-07 — «Haz refresh de Harnés» con el enlace del repo: Codex se demora y no sabe qué hacer
+
+| Fallo observado | Causa raíz | Mitigación adoptada |
+|---|---|---|
+| Con la orden «haz refresh de Harnés» y el enlace del repo, Codex tardó y no supo qué ejecutar. Reproducido en sandbox: clon limpio + `python sync/harnes.py refresh` → exit 1 en 0,8 s con «Falta el validador: python -m pip install -r sync/requirements.txt» bajo el encabezado «No se usó --adopt; revisa el conflicto». | `refresh` llamaba a `doctor`, que exige `skills-ref` (pip), **antes** de hacer fetch: un clon nuevo no podía instalar, y una instalación rota no podía descargar su corrección. El mensaje hablaba de conflicto cuando faltaba una dependencia. No existía ubicación canónica del checkout ni quedaba registrada: con el agente en otro proyecto, «refresh» exigía primero adivinar dónde estaba el canon. El README anteponía ~100 líneas de advertencias al comando, y `AGENTS.md` pedía «autorización» para `sync` sin aclarar que la orden del usuario ya lo es. | `refresh` solo con biblioteca estándar: `audit` tras el fast-forward, sin pre-check que bloquee la corrección, con `--profile` y mensaje de parada que separa motivo y política. Ubicación canónica `~/.harnes/repo`, ruta registrada en `state.json` (`repo`) e impresa por `sync`/`verify`/`refresh`. Rechazo de checkouts dentro del directorio temporal (los enlaces se romperían). Bloque «dos líneas» más reglas para el agente al inicio del README y en `AGENTS.md`; regla de `global.md` con la ruta y la autorización explícita. `mcp --client` imprime los comandos de registro desde `config/mcp.json`. Tests: fixture git con `skills_ref` oculto, guarda de temporales por CLI y render MCP; flujo completo reproducido con origen local en HOME aislado (clon → refresh → idempotente → cambio de perfil → actualización upstream → checkout sucio rechazado). |
+
+**Regla derivada:** la ruta crítica de instalación no depende de nada que no venga con Python y Git; cualquier paso extra (pip, leer documentación larga, localizar el checkout, pedir permiso ya concedido) es un fallo de diseño del harnés, no del agente.
+
 ## 2026-11-05 — Segunda fuente de verdad en OpenCode y bugs que solo aparecen en una máquina limpia
 
 | Fallo observado | Causa raíz | Mitigación adoptada |

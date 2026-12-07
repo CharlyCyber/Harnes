@@ -15,7 +15,7 @@ Una regla solo en instrucciones es una petición, no una garantía.
 | Evidencia antes de dar por terminado (comando + salida) | advisory | Estructurado en `engineering/references/verification.md` | Candidato futuro: Stop hook; no instalado |
 | Revisar el diff real, no el resumen | advisory | Subagente `charli-review` (sin Write/Edit) da estructura y contexto fresco | No bloquea el flujo principal |
 | Error repetido dos veces → regla con enforcement o retirada | advisory | Rutina en `knowledge/gardening.md` | — |
-| `refresh` solo bajo petición del usuario | advisory + enforcement | Flujo documentado; `ask` en settings para `sync`/`refresh`/`update` | — |
+| `refresh` solo bajo petición del usuario (la petición es la autorización; el agente no añade otra confirmación en chat) | advisory + enforcement condicional | Flujo de dos líneas documentado; la plantilla `claude-settings.example.json` pone en `ask` `sync`/`refresh`/`update`, `git clone` y `claude|codex|gemini mcp add` (ruta relativa y canónica `~/.harnes/repo`) | El `ask` solo existe si el usuario copia la plantilla; los patrones cubren la forma POSIX que usa la herramienta Bash de Claude, no `$HOME\.harnes\repo` de PowerShell ni `py -3`/`python3` (cada variante necesita su regla). `mcp` solo imprime |
 | Sin commit ni push sin autorización | enforcement + advisory | `ask` en `git commit`/`git push`; `deny` en force-push y `reset --hard` | Patrones de texto no cubren todas las variantes (`git -C . push`); sandbox/agentes del cliente complementan |
 | Entradas únicas `video` / `web` / `engineering` | advisory | — (routing en instrucciones) | — |
 

@@ -8,14 +8,25 @@
       "Bash(git branch *)",
       "Bash(python -m unittest *)",
       "Bash(python sync/harnes.py audit:*)",
-      "Bash(python sync/harnes.py verify:*)"
+      "Bash(python sync/harnes.py verify:*)",
+      "Bash(python sync/harnes.py mcp:*)",
+      "Bash(python ~/.harnes/repo/sync/harnes.py audit:*)",
+      "Bash(python ~/.harnes/repo/sync/harnes.py verify:*)",
+      "Bash(python ~/.harnes/repo/sync/harnes.py mcp:*)"
     ],
     "ask": [
       "Bash(git commit *)",
       "Bash(git push *)",
+      "Bash(git clone *)",
       "Bash(python sync/harnes.py sync:*)",
       "Bash(python sync/harnes.py refresh:*)",
       "Bash(python sync/harnes.py update:*)",
+      "Bash(python ~/.harnes/repo/sync/harnes.py sync:*)",
+      "Bash(python ~/.harnes/repo/sync/harnes.py refresh:*)",
+      "Bash(python ~/.harnes/repo/sync/harnes.py update:*)",
+      "Bash(claude mcp add *)",
+      "Bash(codex mcp add *)",
+      "Bash(gemini mcp add *)",
       "Bash(rm *)",
       "Bash(pip install *)",
       "Bash(npm install *)"

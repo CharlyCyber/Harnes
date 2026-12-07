@@ -180,6 +180,7 @@ class RefreshTests(unittest.TestCase):
         (seed / 'skills/alpha/SKILL.md').write_text('alpha', encoding='utf-8')
         (seed / 'sync').mkdir()
         (seed / 'sync/targets.json').write_text(json.dumps({
+            'version': 1,
             'universal': {'skills': '~/.agents/skills'},
             'instructions': [{'source': 'global.md', 'dest': '~/.agents/AGENTS.md', 'always': True},
                              {'source': 'global.md', 'dest': '~/.claude/CLAUDE.md'}],
@@ -188,6 +189,8 @@ class RefreshTests(unittest.TestCase):
             'internal_skills': [],
         }), encoding='utf-8')
         (seed / 'global.md').write_text('managed rules v1', encoding='utf-8')
+        (seed / 'hooks').mkdir()
+        shutil.copy2(ROOT / 'hooks/check_secrets.py', seed / 'hooks/check_secrets.py')
         self._git(seed, 'add', '.')
         self._git(seed, 'commit', '-m', 'initial')
         self._git(seed, 'remote', 'add', 'origin', str(remote))
@@ -200,7 +203,7 @@ class RefreshTests(unittest.TestCase):
         (home / '.agents/AGENTS.md').write_text('my personal rules\n', encoding='utf-8')
         return remote, seed, checkout, home
 
-    def test_refresh_fast_forwards_and_syncs_while_preserving_personal_rules(self):
+    def test_refresh_fast_forwards_and_syncs_without_dependencies(self):
         with tempfile.TemporaryDirectory() as tmp:
             remote, seed, checkout, home = self._git_fixture(Path(tmp))
             (seed / 'global.md').write_text('managed rules v2', encoding='utf-8')
@@ -208,16 +211,26 @@ class RefreshTests(unittest.TestCase):
             self._git(seed, 'commit', '-m', 'update managed rules')
             expected = self._git(seed, 'rev-parse', 'HEAD')
             self._git(seed, 'push', 'origin', 'main')
-            with patch.object(h, 'doctor'):
-                with redirect_stdout(io.StringIO()):
+            # A fresh clone must install without pip: hide skills-ref even where CI has it.
+            with patch.dict(sys.modules, {'skills_ref': None, 'skills_ref.validator': None, 'skills_ref.parser': None}), \
+                 patch.object(h, 'doctor') as doctor:
+                out = io.StringIO()
+                with redirect_stdout(out):
                     result = h.refresh(checkout, home)
             self.assertEqual(result, 0)
+            doctor.assert_not_called()
             self.assertEqual(self._git(checkout, 'rev-parse', 'HEAD'), expected)
             self.assertTrue(h.same_link(home / '.agents/skills/alpha', checkout / 'skills/alpha'))
             managed = (home / '.agents/AGENTS.md').read_text(encoding='utf-8')
             self.assertIn('my personal rules', managed)
             self.assertIn('managed rules v2', managed)
+            state = json.loads((home / '.harnes/state.json').read_text(encoding='utf-8'))
+            self.assertEqual(Path(state['repo']), checkout.resolve())
+            self.assertIn(str(checkout.resolve()), out.getvalue())
             h.sync(checkout, home, check=True)
+            # Second run: same command, nothing to do, still green (install == update).
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(h.refresh(checkout, home), 0)
 
     def test_refresh_conflict_leaves_foreign_files_intact_without_adopt(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -230,57 +243,178 @@ class RefreshTests(unittest.TestCase):
             foreign = home / '.agents/skills/alpha'
             foreign.mkdir(parents=True)
             (foreign / 'valuable.txt').write_text('keep this', encoding='utf-8')
-            with patch.object(h, 'doctor'):
-                stderr = io.StringIO()
-                with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
-                    result = h.refresh(checkout, home)
+            stderr = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+                result = h.refresh(checkout, home)
             self.assertEqual(result, 1)
             self.assertEqual(self._git(checkout, 'rev-parse', 'HEAD'), expected)
             self.assertEqual((foreign / 'valuable.txt').read_text(encoding='utf-8'), 'keep this')
             self.assertFalse((home / '.harnes/state.json').exists())
             self.assertIn('No se usó --adopt', stderr.getvalue())
+            self.assertIn('conservado', stderr.getvalue())
 
-    def test_refresh_validates_then_updates_syncs_and_verifies_without_adopt(self):
+    def test_refresh_updates_audits_scans_syncs_and_verifies_without_adopt(self):
+        order = []
         with patch.object(h, 'assert_clean_checkout', return_value=self.repo) as preflight, \
+             patch.object(h, 'update_checkout', side_effect=lambda *a: order.append('update') or (True, '0123456789abcdef')) as update, \
+             patch.object(h, 'audit', side_effect=lambda *a: order.append('audit')) as audit, \
+             patch.object(h, 'check_secrets', side_effect=lambda *a: order.append('secrets')) as secrets, \
              patch.object(h, 'doctor') as doctor, \
-             patch.object(h, 'update_checkout', return_value=(True, '0123456789abcdef')) as update, \
-             patch.object(h, 'sync') as sync:
+             patch.object(h, 'sync', side_effect=lambda *a, **k: order.append('verify' if k.get('check') else 'sync')) as sync:
             with redirect_stdout(io.StringIO()):
                 result = h.refresh(self.repo, self.home)
         self.assertEqual(result, 0)
         preflight.assert_called_once_with(self.repo, 'main')
-        doctor.assert_has_calls([call(self.repo, self.home, skip_sync=True),
-                                 call(self.repo, self.home, skip_sync=True)])
         update.assert_called_once_with(self.repo, 'main')
-        sync.assert_has_calls([call(self.repo, self.home),
-                               call(self.repo, self.home, check=True)])
+        audit.assert_called_once_with(self.repo)
+        secrets.assert_called_once_with(self.repo)
+        doctor.assert_not_called()
+        sync.assert_has_calls([call(self.repo, self.home, None),
+                               call(self.repo, self.home, None, check=True)])
+        self.assertEqual(order, ['update', 'audit', 'secrets', 'sync', 'verify'])
+
+    def test_refresh_passes_profile_to_sync_and_verify(self):
+        with patch.object(h, 'assert_clean_checkout', return_value=self.repo), \
+             patch.object(h, 'update_checkout', return_value=(False, '0123456789abcdef')), \
+             patch.object(h, 'audit'), patch.object(h, 'check_secrets'), \
+             patch.object(h, 'sync') as sync:
+            with redirect_stdout(io.StringIO()):
+                result = h.refresh(self.repo, self.home, profile='all')
+        self.assertEqual(result, 0)
+        sync.assert_has_calls([call(self.repo, self.home, 'all'),
+                               call(self.repo, self.home, 'all', check=True)])
 
     def test_refresh_stops_on_managed_path_conflict_without_adopting(self):
         conflict = RuntimeError('conflicto, conservado: ~/.agents/skills/video')
         with patch.object(h, 'assert_clean_checkout', return_value=self.repo), \
-             patch.object(h, 'doctor'), \
              patch.object(h, 'update_checkout', return_value=(True, '0123456789abcdef')), \
+             patch.object(h, 'audit'), patch.object(h, 'check_secrets'), \
              patch.object(h, 'sync', side_effect=conflict) as sync:
             stderr = io.StringIO()
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
                 result = h.refresh(self.repo, self.home)
         self.assertEqual(result, 1)
-        sync.assert_called_once_with(self.repo, self.home)
+        sync.assert_called_once_with(self.repo, self.home, None)
         self.assertIn('No se usó --adopt', stderr.getvalue())
         self.assertIn('conservado', stderr.getvalue())
 
-    def test_refresh_does_not_fetch_when_preflight_validation_fails(self):
+    def test_refresh_stops_before_sync_when_updated_canon_fails_audit(self):
         with patch.object(h, 'assert_clean_checkout', return_value=self.repo), \
-             patch.object(h, 'doctor', side_effect=RuntimeError('validador ausente')) as doctor, \
+             patch.object(h, 'update_checkout', return_value=(True, '0123456789abcdef')) as update, \
+             patch.object(h, 'audit', side_effect=RuntimeError('enlace roto')) as audit, \
+             patch.object(h, 'check_secrets') as secrets, \
+             patch.object(h, 'sync') as sync:
+            stderr = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+                result = h.refresh(self.repo, self.home)
+        self.assertEqual(result, 1)
+        update.assert_called_once_with(self.repo, 'main')
+        audit.assert_called_once_with(self.repo)
+        secrets.assert_not_called()
+        sync.assert_not_called()
+        self.assertIn('enlace roto', stderr.getvalue())
+
+    def test_refresh_stops_before_sync_when_a_remote_url_embeds_a_credential(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            remote, seed, checkout, home = self._git_fixture(Path(tmp))
+            token = 'ghp_' + 'Q' * 30
+            # A second remote keeps origin fetchable; the scan covers every configured URL.
+            self._git(checkout, 'remote', 'add', 'leak', f'https://alice:{token}@example.invalid/repo.git')
+            # The hook writes to the real stderr fd from a subprocess: capture it to prove no value leaks.
+            captured = Path(tmp) / 'stderr.txt'
+            saved = os.dup(2)
+            try:
+                with captured.open('wb') as sink:
+                    os.dup2(sink.fileno(), 2)
+                    stderr = io.StringIO()
+                    with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+                        result = h.refresh(checkout, home)
+            finally:
+                os.dup2(saved, 2)
+                os.close(saved)
+            output = stderr.getvalue() + captured.read_text(encoding='utf-8', errors='replace')
+            self.assertEqual(result, 1)
+            self.assertIn('secretos', output)
+            self.assertNotIn(token, output)
+            self.assertFalse((home / '.harnes/state.json').exists())
+            self.assertFalse(h.exists(home / '.agents/skills/alpha'))
+
+    def test_refresh_does_not_fetch_when_checkout_is_dirty_or_off_main(self):
+        with patch.object(h, 'assert_clean_checkout', side_effect=RuntimeError('cambios locales')), \
              patch.object(h, 'update_checkout') as update, \
              patch.object(h, 'sync') as sync:
             stderr = io.StringIO()
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
                 result = h.refresh(self.repo, self.home)
         self.assertEqual(result, 1)
-        doctor.assert_called_once_with(self.repo, self.home, skip_sync=True)
         update.assert_not_called()
         sync.assert_not_called()
+        self.assertIn('cambios locales', stderr.getvalue())
+
+
+class PersistentCheckoutTests(unittest.TestCase):
+    def test_temp_checkout_is_refused_unless_overridden(self):
+        temp_repo = Path(tempfile.gettempdir()) / 'harnes-temp-checkout'
+        clean = {k: v for k, v in os.environ.items() if k != 'HARNES_ALLOW_TEMP_CHECKOUT'}
+        with patch.dict(os.environ, clean, clear=True):
+            with self.assertRaisesRegex(RuntimeError, 'temporal'):
+                h.assert_persistent_checkout(temp_repo)
+            self.assertEqual(h.assert_persistent_checkout(ROOT), ROOT.resolve())
+        with patch.dict(os.environ, {'HARNES_ALLOW_TEMP_CHECKOUT': '1'}):
+            self.assertEqual(h.assert_persistent_checkout(temp_repo), temp_repo.resolve())
+
+    def test_cli_refuses_to_sync_from_temp_checkout_before_touching_home(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / 'clone'
+            (fake / 'sync').mkdir(parents=True)
+            shutil.copy2(ROOT / 'sync/harnes.py', fake / 'sync/harnes.py')
+            home = Path(tmp) / 'home'
+            home.mkdir()
+            env = {k: v for k, v in os.environ.items() if k != 'HARNES_ALLOW_TEMP_CHECKOUT'}
+            for command in (['sync'], ['refresh']):
+                result = subprocess.run([sys.executable, str(fake / 'sync/harnes.py'), '--home', str(home)] + command,
+                                        capture_output=True, text=True, env=env)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn('temporal', result.stderr)
+                self.assertIn(h.CANON, result.stderr)
+            self.assertEqual(list(home.iterdir()), [])
+
+
+class McpCommandTests(unittest.TestCase):
+    def test_renders_registration_commands_without_writing(self):
+        claude = h.mcp_commands(ROOT, 'claude', windows=False)
+        self.assertIn('claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp@3.2.5', claude)
+        self.assertIn('--env APIFY_TOKEN="$APIFY_TOKEN" apify -- npx', claude)
+        codex = h.mcp_commands(ROOT, 'codex', windows=True)
+        self.assertIn('codex mcp add chrome-devtools -- npx -y chrome-devtools-mcp@1.6.0', codex)
+        self.assertIn('--env APIFY_TOKEN="$env:APIFY_TOKEN" apify -- npx', codex)
+        gemini = h.mcp_commands(ROOT, 'gemini', windows=False)
+        self.assertIn('gemini mcp add --scope user context7 npx -y @upstash/context7-mcp@3.2.5', gemini)
+        opencode = h.mcp_commands(ROOT, 'opencode')
+        block = json.loads(opencode.split('\n{', 1)[1].rsplit('}\n#', 1)[0].join(['{', '}']))
+        self.assertEqual(block['mcp']['servers']['apify']['environment'], {'APIFY_TOKEN': '{env:APIFY_TOKEN}'})
+        self.assertTrue(block['mcp']['servers']['apify']['disabled'])
+        self.assertNotIn('disabled', block['mcp']['servers']['context7'])
+        for text in (claude, codex, gemini, opencode):
+            self.assertIn('craft-anything', text)
+            self.assertNotRegex(text, r'(ghp_|sk-|AKIA)[A-Za-z0-9]{8,}')
+        with self.assertRaises(ValueError):
+            h.mcp_commands(ROOT, 'cursor')
+
+    def test_rejects_unsafe_inventory_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / 'config').mkdir()
+            for bad in ({'servers': {'ok; rm -rf': {'command': 'npx'}}},
+                        {'servers': {'x': {'command': 'npx', 'env': {'lower': 'v'}}}},
+                        {'servers': {'x': {'command': ['npx']}}}):
+                (repo / 'config/mcp.json').write_text(json.dumps(bad), encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    h.mcp_commands(repo, 'codex')
+            (repo / 'config/mcp.json').write_text(json.dumps(
+                {'servers': {'x': {'command': 'node', 'args': ['server.js', 'a b', "it's"]}}}), encoding='utf-8')
+            self.assertIn("codex mcp add x -- node server.js 'a b' 'it'\\''s'", h.mcp_commands(repo, 'codex', windows=False))
+            self.assertIn("codex mcp add x -- node server.js 'a b' 'it''s'", h.mcp_commands(repo, 'codex', windows=True))
 
 
 class RepositoryCLITests(unittest.TestCase):
@@ -290,6 +424,28 @@ class RepositoryCLITests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('clean main checkout', result.stdout)
         self.assertIn('safely syncs', result.stdout)
+        self.assertIn('--profile', result.stdout)
+
+    def test_mcp_command_prints_without_touching_home(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = subprocess.run([sys.executable, str(ROOT / 'sync/harnes.py'), '--home', temp, 'mcp', '--client', 'codex'],
+                                    capture_output=True, text=True, encoding='utf-8', errors='replace')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('codex mcp add context7 -- npx -y @upstash/context7-mcp@3.2.5', result.stdout)
+            self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_sync_records_canon_path_in_state(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = subprocess.run([sys.executable, str(ROOT / 'sync/harnes.py'), '--home', temp, 'sync'],
+                                    capture_output=True, text=True, encoding='utf-8', errors='replace')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            state = json.loads((Path(temp) / '.harnes/state.json').read_text(encoding='utf-8'))
+            self.assertEqual(Path(state['repo']), ROOT.resolve())
+            self.assertIn(str(ROOT.resolve()), result.stdout)
+            verify = subprocess.run([sys.executable, str(ROOT / 'sync/harnes.py'), '--home', temp, 'verify'],
+                                    capture_output=True, text=True, encoding='utf-8', errors='replace')
+            self.assertEqual(verify.returncode, 0, verify.stderr)
+            self.assertIn(str(ROOT.resolve()), verify.stdout)
 
     def test_actual_catalog_in_disposable_home(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -1,5 +1,46 @@
 # Registro de Decisiones
 
+## 2026-12-07 — Un comando para equipar cualquier agente: `refresh` sin dependencias y ubicación canónica
+
+- **Problema del operador:** el harnés debe ser potente pero «sencillo y
+  portable»: dar el enlace a Claude Code, Codex o cualquier agente y que adopte
+  skills, reglas, subagentes y MCP sin pasos ni dudas (el personaje sigue siendo
+  el mismo; solo equipa capacidades). La prueba real con Codex falló; evidencia
+  en `failures.md` (2026-12-07).
+- **Decisión 1 — `refresh` es la única entrada y solo usa la biblioteca
+  estándar.** Sustituye `doctor` por `audit` dentro de `refresh`, elimina la
+  validación previa al fetch (impedía auto-repararse) y acepta `--profile`.
+  `doctor`/`skills-ref` quedan para desarrollo del canon y CI. El mismo comando
+  instala la primera vez y actualiza después; medido en sandbox: 0,5 s en un
+  clon limpio sin pip.
+- **Decisión 2 — ubicación canónica `~/.harnes/repo`, no obligatoria pero
+  registrada.** `state.json` guarda `repo`; `sync`/`verify`/`refresh` lo
+  imprimen. Un checkout de trabajo sigue pudiendo enlazarse con `sync` (los
+  enlaces inventariados se reapuntan sin conflicto). Se rechaza un checkout
+  dentro del directorio temporal del sistema: enlaces que morirían con la sesión.
+- **Decisión 3 — la orden del usuario es la autorización.** README (bloque «Si
+  eres el agente que lee esto»), `AGENTS.md` y la regla de `global.md` lo dicen
+  de forma explícita; la capa `ask` del cliente sigue siendo el enforcement
+  humano. Sin esto los agentes añadían una confirmación en chat sobre una
+  petición ya hecha.
+- **Decisión 4 — MCP portable sin instalación automática.** `config/mcp.json`
+  pasa a ser renderizable (`command`, `args`, `env`, `optional`) y
+  `harnes.py mcp --client claude|codex|gemini|opencode` imprime los comandos de
+  registro en la sintaxis de cada cliente. No se escribe ninguna configuración:
+  el agente muestra, el usuario aprueba. Sintaxis de `codex mcp add` y
+  `gemini mcp add` verificada en el código fuente de ambos repos ese día; la de
+  `claude mcp add` según documentación oficial, no ejecutada aquí.
+- **Descartado:** `curl | bash` / `irm | iex` (política vigente), re-ejecución
+  automática de `refresh` con el código recién descargado (complejidad y
+  comportamiento distinto en Windows; si `harnes.py` cambia de forma
+  incompatible, basta repetir el comando) y aplicar MCP o permisos
+  automáticamente (formatos y secretos por cliente; fuera del principio de no
+  tocar configuración ajena).
+- **Migración de instalaciones anteriores:** el `refresh` antiguo exigía
+  `skills-ref` antes de hacer fetch, así que no puede descargar esta corrección
+  por sí mismo. Una vez: `python sync/harnes.py update` (o `git pull --ff-only`
+  en el checkout) y después `refresh` como siempre.
+
 ## 2026-12-04 — Corrección: los comandos `reverse`/`measure`/`diff` ya resolvían
 
 - **Evidencia que falsifica la premisa de la «fase 2»:** el binario de la
