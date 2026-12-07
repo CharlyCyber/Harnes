@@ -1,9 +1,28 @@
 {
-  "description": "Catálogo opcional, no instalado automáticamente; consulta knowledge/mcps.md.",
+  "description": "Inventario portable de servidores MCP. No se instala solo: `python sync/harnes.py mcp --client claude|codex|gemini|opencode` imprime los comandos de registro del cliente; revísalos y ejecuta solo los aprobados. Las credenciales nunca viven aquí: `env` declara variables que deben existir en el entorno del usuario. Evidencia y límites en knowledge/mcps.md.",
   "servers": {
-    "chrome-devtools": {"package": "chrome-devtools-mcp@1.6.0", "requires": []},
-    "context7": {"package": "@upstash/context7-mcp@3.2.5", "requires": []},
-    "apify": {"package": "@apify/actors-mcp-server@0.13.0", "requires": ["APIFY_TOKEN"]},
-    "craft-anything": {"package": "github release o `cargo install --path apps/craft-anything-cli` (Rust 1.97+), v0.6.1", "requires": ["app o CLI instalada", "agente de código con sesión (Claude Code primero)"], "status": "opcional, early alpha, no verificado"}
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@1.6.0"],
+      "purpose": "DevTools real (consola, red, rendimiento, capturas); inspección del loop anti-slop de `web`."
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@3.2.5"],
+      "purpose": "Documentación fresca y versionada de librerías; funciona sin clave."
+    },
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server@0.13.0"],
+      "env": {"APIFY_TOKEN": "variable de entorno del usuario, nunca versionada"},
+      "optional": true,
+      "purpose": "Actores de scraping bajo demanda (login, paginación pesada, redes)."
+    },
+    "craft-anything": {
+      "install": "github release o `cargo install --path apps/craft-anything-cli` (Rust 1.97+), v0.6.1",
+      "requires": ["app o CLI instalada", "agente de código con sesión (Claude Code primero)"],
+      "optional": true,
+      "status": "early alpha, no verificado; sin comando portable"
+    }
   }
 }

@@ -2,6 +2,27 @@
 
 ## Sin publicar
 
+- **Equipar en dos líneas, un solo comando para instalar y actualizar.**
+  `refresh` ya no depende de `skills-ref`/pip: valida con `audit` (biblioteca
+  estándar) después del fast-forward, no antes —una corrección publicada en
+  `main` siempre puede descargarse—, acepta `--profile core|all` y su mensaje
+  de parada separa el motivo de la política («No se usó --adopt»). Ubicación
+  canónica `~/.harnes/repo` (recomendada, no obligatoria); `state.json` guarda
+  la ruta del checkout enlazado (`repo`) y `sync`/`verify`/`refresh` la
+  imprimen. `sync` y `refresh` rechazan un checkout dentro del directorio
+  temporal del sistema (`HARNES_ALLOW_TEMP_CHECKOUT=1` solo para pruebas).
+  README reescrito con el bloque «dos líneas» y reglas para el agente al
+  inicio; `AGENTS.md` y la regla de `instructions/global.md` dicen que la
+  petición del usuario es la autorización y dónde está el canon. Nuevo
+  `harnes.py mcp --client claude|codex|gemini|opencode`: imprime los comandos
+  de registro desde `config/mcp.json` (ahora con `command`/`args`/`env`/
+  `optional`), sin escribir configuración alguna. Origen: fallo real con Codex
+  (`knowledge/failures.md`, 2026-12-07); decisión y descartes en
+  `knowledge/decisions.md`. Instalaciones anteriores: una vez
+  `python sync/harnes.py update` (o `git pull --ff-only`) y después `refresh`.
+  Tests nuevos: fixture git con `skills_ref` oculto, guarda de temporales por
+  CLI, `repo` en el inventario y render MCP por cliente.
+
 - `reverse-any-video` como **módulo interno de `video`** (sin skill pública;
   perfiles intactos 17/13): reconstrucción de un fichero de vídeo como
   proyecto HyperFrames editable con verificación fotograma a fotograma.

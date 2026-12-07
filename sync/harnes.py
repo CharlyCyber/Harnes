@@ -15,6 +15,9 @@ import uuid
 REPO = Path(__file__).resolve().parent.parent
 BEGIN = '<!-- charli-harness:begin -->'
 END = '<!-- charli-harness:end -->'
+# Default persistent checkout; links point at it, so it must outlive the session.
+CANON = '~/.harnes/repo'
+MCP_CLIENTS = ('claude', 'codex', 'gemini', 'opencode')
 
 
 def exists(path):
@@ -251,7 +254,7 @@ def sync(repo, home, profile=None, check=False, adopt=False):
     if errors:
         raise RuntimeError('\n'.join(errors))
     if check:
-        print(f'Sincronizado: perfil {profile}, {len(active)} skills.')
+        print(f'Sincronizado: perfil {profile}, {len(active)} skills. Canon: {Path(repo).resolve()}')
         return
     state_path.parent.mkdir(parents=True, exist_ok=True)
     def backup_path(p):
@@ -265,6 +268,8 @@ def sync(repo, home, profile=None, check=False, adopt=False):
         backup_path(root)
         root.mkdir(parents=True)
     state['profile'] = profile
+    # Record where the canon lives so any agent can find it later (refresh from anywhere).
+    state['repo'] = str(Path(repo).resolve())
     save_state(state_path, state)
     for rel, oldtarget in list(state['links'].items()):
         if rel not in expected:
@@ -298,7 +303,7 @@ def sync(repo, home, profile=None, check=False, adopt=False):
         if foreign:
             backup_path(dst)
         atomic_text(dst, desired)
-    print(f'Listo: perfil {profile}, {len(active)} skills enlazadas al canon. Reinicia el agente.')
+    print(f'Listo: perfil {profile}, {len(active)} skills enlazadas al canon ({state["repo"]}). Reinicia el agente.')
 
 
 def git_output(repo, *args):
@@ -354,21 +359,38 @@ def update(repo, home, branch='main'):
     return 0
 
 
-def refresh(repo, home, branch='main'):
-    """Update a clean main checkout, validate it, then sync without adopting conflicts."""
+def assert_persistent_checkout(repo):
+    """Refuse to link HOME to a checkout inside the temp directory: links would dangle later."""
+    repo = Path(repo).resolve()
+    try:
+        temp = Path(tempfile.gettempdir()).resolve()
+    except OSError:
+        return repo
+    if repo.is_relative_to(temp) and not os.environ.get('HARNES_ALLOW_TEMP_CHECKOUT'):
+        raise RuntimeError(f'El checkout está en un directorio temporal ({repo}) y los enlaces se romperían. '
+                           f'Clónalo en una ruta persistente, por defecto {CANON}, y repite el comando.')
+    return repo
+
+
+def refresh(repo, home, branch='main', profile=None):
+    """Fast-forward a clean main checkout, audit it, then sync without adopting conflicts.
+
+    Standard library only: a fresh clone runs it without installing anything. The same
+    command installs the first time and updates afterwards.
+    """
     try:
         repo = assert_clean_checkout(repo, branch)
-        doctor(repo, home, skip_sync=True)
         changed, commit = update_checkout(repo, branch)
-        doctor(repo, home, skip_sync=True)
+        # Validate the canon that is about to be linked; audit needs no dependencies.
+        audit(repo)
         # Never use adopt here: sync preflights all destinations and refuses foreign conflicts.
-        sync(repo, home)
-        sync(repo, home, check=True)
+        sync(repo, home, profile)
+        sync(repo, home, profile, check=True)
     except (RuntimeError, ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
-        print('Refresh detenido. No se usó --adopt; revisa el conflicto antes de cambiar rutas o respaldar contenido.', file=sys.stderr)
+        print('Refresh detenido sin tocar contenido ajeno. No se usó --adopt. Motivo:', file=sys.stderr)
         print(str(exc), file=sys.stderr)
         return 1
-    print(('Harnés actualizado' if changed else 'Harnés ya estaba al día') + f' ({commit[:12]}).')
+    print(('Harnés actualizado' if changed else 'Harnés ya estaba al día') + f' ({commit[:12]}) en {repo}.')
     print('Refresh completado. Reinicia o recarga los agentes de esta máquina para que lean las skills e instrucciones actualizadas.')
     return 0
 
@@ -543,6 +565,84 @@ def audit(repo):
           f'{len(profiles)} perfiles; sin errores detectados.')
 
 
+def shell_quote(value, windows):
+    """Quote one argument for the shell the user will paste into; env refs stay unquoted."""
+    if re.fullmatch(r'[A-Za-z0-9@%+=:,./_-]+', value):
+        return value
+    if windows:
+        return "'" + value.replace("'", "''") + "'"
+    return "'" + value.replace("'", "'\\''") + "'"
+
+
+def mcp_commands(repo, client, windows=None):
+    """Render MCP registration commands for one client from config/mcp.json. Read-only.
+
+    Nothing is written: the agent shows the lines to the user and runs only the
+    approved ones with the client's own CLI. Secrets never live in the inventory;
+    env values are expanded from the user's environment at registration time and
+    stored by the client in its local (unversioned) configuration.
+    """
+    if client not in MCP_CLIENTS:
+        raise ValueError('Cliente MCP desconocido: ' + client + '; usa uno de ' + ', '.join(MCP_CLIENTS))
+    windows = os.name == 'nt' if windows is None else windows
+    cfg = json.loads((repo / 'config/mcp.json').read_text(encoding='utf-8-sig'))
+    servers = cfg.get('servers', {})
+    if not isinstance(servers, dict):
+        raise ValueError('config/mcp.json: la clave servers debe ser un objeto')
+    for name, server in servers.items():
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', name):
+            raise ValueError(f'config/mcp.json: nombre de servidor inválido: {name}')
+        if server.get('command') is not None and (not isinstance(server['command'], str)
+                                                  or not all(isinstance(a, str) for a in server.get('args', []))
+                                                  or not all(re.fullmatch(r'[A-Z][A-Z0-9_]*', k) for k in server.get('env', {}))):
+            raise ValueError(f'config/mcp.json: definición inválida en {name}')
+    lines = [f'# Harnés · MCP para {client}: imprime, no instala. Revisa cada línea y ejecuta solo lo aprobado por el usuario.']
+    if client == 'opencode':
+        rendered = {}
+        for name, server in servers.items():
+            if not server.get('command'):
+                continue
+            entry = {'type': 'local', 'command': [server['command'], *server.get('args', [])]}
+            if server.get('env'):
+                entry['environment'] = {key: '{env:' + key + '}' for key in server['env']}
+            if server.get('optional'):
+                entry['disabled'] = True
+            rendered[name] = entry
+        lines.append('# Fusiona este bloque en ~/.config/opencode/opencode.json (sintaxis V2; opcionales quedan disabled):')
+        lines.append(json.dumps({'mcp': {'servers': rendered}}, ensure_ascii=False, indent=2))
+    else:
+        for name, server in servers.items():
+            if not server.get('command'):
+                continue
+            env = server.get('env', {})
+            notes = []
+            if server.get('optional'):
+                notes.append('opcional')
+            if env:
+                notes.append('requiere ' + ', '.join(env) + ' en el entorno; el valor se copia a la configuración local del cliente')
+            if server.get('purpose'):
+                notes.append(server['purpose'])
+            lines.append(f'# {name}: ' + ' · '.join(notes) if notes else f'# {name}')
+            env_ref = (lambda k: f'{k}="$env:{k}"') if windows else (lambda k: f'{k}="${k}"')
+            command = [shell_quote(server['command'], windows)] + [shell_quote(a, windows) for a in server.get('args', [])]
+            envs = [f'--env {env_ref(k)}' for k in env]
+            if client == 'claude':
+                # claude mcp add [options] <name> -- <command> [args...]; user scope = all projects.
+                parts = ['claude', 'mcp', 'add', '--scope', 'user'] + envs + [name, '--'] + command
+            elif client == 'codex':
+                # codex mcp add [OPTIONS] <NAME> -- <COMMAND>...; always global (~/.codex/config.toml).
+                parts = ['codex', 'mcp', 'add'] + envs + [name, '--'] + command
+            else:
+                # gemini mcp add [options] <name> <command> [args...]; default scope is project, so force user.
+                parts = ['gemini', 'mcp', 'add', '--scope', 'user'] + envs + [name] + command
+            lines.append(' '.join(parts))
+    manual = [name for name, server in servers.items() if not server.get('command')]
+    if manual:
+        lines.append('# Sin comando portable (instalación manual, ver knowledge/mcps.md): ' + ', '.join(manual))
+    lines.append('# Reinicia el cliente después de registrar servidores.')
+    return '\n'.join(lines) + '\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description='Instala o verifica el harnés sin destruir contenido ajeno.')
     parser.add_argument('--home', type=Path, default=Path(os.environ.get('HARNES_HOME', str(Path.home()))))
@@ -557,19 +657,34 @@ def main():
     sub.add_parser('audit', help='valida el canon sin tocar el HOME: fuentes, clasificación, enlaces y registro',
                    description='Comprobaciones estructurales de solo lectura sobre el checkout: fuentes y destinos de targets.json, clasificación de skills, conteos del REGISTRO y enlaces relativos de markdown. No necesita skills-ref ni modifica el HOME.')
     sub.add_parser('update', help='fast-forward a clean main checkout and verify installed links read-only')
-    sub.add_parser('refresh', help='fast-forward, validate, and safely sync managed links/instructions',
-                   description='Fast-forwards a clean main checkout, validates the catalog, and safely syncs only Harnes-managed links/instructions without --adopt.')
+    p = sub.add_parser('refresh', help='fast-forward, validate, and safely sync managed links/instructions',
+                       description='Fast-forwards a clean main checkout, validates the catalog, and safely syncs only Harnes-managed links/instructions without --adopt. Standard library only: works on a fresh clone and is the single command to install or update.')
+    p.add_argument('--profile', choices=('core', 'all'), default=None)
+    p = sub.add_parser('mcp', help='imprime los comandos para registrar los MCP del inventario en un cliente; no instala nada',
+                       description='Lee config/mcp.json y muestra, sin ejecutarlos, los comandos de registro del cliente indicado.')
+    p.add_argument('--client', choices=MCP_CLIENTS, required=True)
     args = parser.parse_args()
     home = args.home.expanduser().absolute()
+    for stream in (sys.stdout, sys.stderr):
+        # Agents often capture output through a pipe; on Windows that pipe uses the ANSI
+        # code page and an accented character must never turn a success into a crash.
+        try:
+            stream.reconfigure(errors='backslashreplace')
+        except (AttributeError, ValueError):
+            pass
     try:
+        if args.command in ('sync', 'refresh'):
+            assert_persistent_checkout(REPO)
         if args.command == 'doctor':
             doctor(REPO, home, args.skip_sync)
         elif args.command == 'audit':
             audit(REPO)
+        elif args.command == 'mcp':
+            sys.stdout.write(mcp_commands(REPO, args.client))
         elif args.command == 'update':
             return update(REPO, home)
         elif args.command == 'refresh':
-            return refresh(REPO, home)
+            return refresh(REPO, home, profile=args.profile)
         else:
             sync(REPO, home, args.profile, args.command == 'verify', getattr(args, 'adopt', False))
         return 0

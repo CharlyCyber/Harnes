@@ -2,6 +2,28 @@
 
 > Este documento conserva observaciones históricas de una máquina (2026-11-05), no demuestra el estado actual de ninguna instalación. El inventario portable vive en `config/mcp.json` y `config/opencode.example.json` es opt-in; el sync no cambia MCPs. Verifica y rota las claves expuestas manualmente.
 
+## Equipar los MCP en un cliente (2026-12-07)
+
+`python ~/.harnes/repo/sync/harnes.py mcp --client claude|codex|gemini|opencode`
+lee `config/mcp.json` y **imprime** los comandos de registro; no ejecuta nada ni
+toca configuraciones. El agente los muestra y el usuario aprueba cuáles correr.
+
+| Cliente | Forma impresa | Ámbito | Evidencia |
+|---|---|---|---|
+| Claude Code | `claude mcp add --scope user <nombre> -- npx -y <paquete@versión>` | usuario (todos los proyectos) | Documentación oficial de `claude mcp add`; no ejecutado desde este repo |
+| Codex CLI | `codex mcp add <nombre> -- npx -y <paquete@versión>` | global (`~/.codex/config.toml`) | `codex-rs/cli/src/mcp_cmd.rs` en `openai/codex` (`codex mcp add [OPTIONS] <NAME> (--url <URL> \| -- <COMMAND>...)`, `--env KEY=VALUE`), leído el 2026-12-07 |
+| Gemini CLI | `gemini mcp add --scope user <nombre> npx -y <paquete@versión>` | usuario (por defecto sería proyecto) | `packages/cli/src/commands/mcp/add.ts` en `google-gemini/gemini-cli` (`add <name> <commandOrUrl> [args...]`, `--scope`, `--env`), leído el 2026-12-07 |
+| OpenCode | bloque JSON `mcp.servers` V2 para fusionar en `~/.config/opencode/opencode.json` | config del usuario | Sintaxis V2 verificada el 2026-11-15 (abajo) |
+
+Servidores con `env` (hoy `apify`) se imprimen marcados como opcionales y con
+`--env VAR="$VAR"` (`$env:VAR` en PowerShell): el valor se toma del entorno del
+usuario al registrar y queda en la configuración local del cliente, nunca en el
+canon ni en el chat. En OpenCode se usa `{env:VAR}` y el servidor queda
+`disabled: true` hasta que el operador lo active. `craft-anything` no tiene
+comando portable y se lista como instalación manual. Reinicia el cliente tras
+registrar. Sigue vigente el prerrequisito de rendimiento: paquetes instalados en
+la caché global de npm para que `npx -y` arranque antes del timeout del cliente.
+
 Estado de `~\.config\opencode\opencode.json` tras la migración a sintaxis V2 (2026-11-15).
 Cada MCP justifica su existencia con comportamiento observable; los eliminados tienen registro en `decisions.md`.
 
