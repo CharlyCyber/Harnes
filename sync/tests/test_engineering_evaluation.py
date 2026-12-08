@@ -181,7 +181,7 @@ class EngineeringEvaluationTests(unittest.TestCase):
         self.assertIn('`engineering`', (b / 'instructions/global.md').read_text(encoding='utf-8'))
 
         def files(root):
-            return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob('*')
+            return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*')
                     if p.is_file() and p.name != 'manifest.json'}
         fa, fb = files(a), files(b)
         differing = {k for k in fa.keys() | fb.keys() if fa.get(k) != fb.get(k)}
