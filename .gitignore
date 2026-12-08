@@ -15,3 +15,6 @@ skills/video/scripts/reanimate/node_modules/
 
 # backups locales de migracion
 *.bak-*
+
+# entorno virtual local para doctor/skills-ref
+.venv/

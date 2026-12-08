@@ -49,7 +49,7 @@ detectado y verifica. Tarda unos segundos. Después, reinicia el agente.
    (o `claude`, `gemini`, `opencode`) imprime los comandos de registro de tu
    cliente; ejecuta solo los que el usuario apruebe. Ninguna configuración MCP
    se modifica automáticamente.
-7. Perfiles: `core` (13 skills) por defecto; `refresh --profile all` activa las 17.
+7. Perfiles: `core` (10 skills) por defecto; `refresh --profile all` activa las 14.
 
 ## Qué queda instalado
 
@@ -111,9 +111,9 @@ canon mediante cambios versionados y un PR.
 
 ## Skills y perfiles
 
-- `core` activa 13 skills, incluidas `video` y `web`, las entradas únicas para vídeo y diseño/desarrollo web; el protocolo A/B de cuatro tareas está en [knowledge/video-evaluation.md](knowledge/video-evaluation.md). `all` activa las 17 públicas. Los módulos internos de vídeo y web se cargan bajo demanda desde el checkout y no se registran como skills independientes. `web` incorpora guías nativas Baseline vendorizadas de Modern Web Guidance (Apache-2.0) para motion y View Transitions.
+- `core` activa 10 skills, incluidas `video` y `web`, las entradas únicas para vídeo y diseño/desarrollo web; el protocolo A/B de cuatro tareas está en [knowledge/video-evaluation.md](knowledge/video-evaluation.md). `all` activa las 14 públicas. Los módulos internos de vídeo y web se cargan bajo demanda desde el checkout y no se registran como skills independientes. `web` incorpora guías nativas Baseline vendorizadas de Modern Web Guidance (Apache-2.0) para motion y View Transitions.
 - Para mostrar una web o portafolio desde una URL, `video` dispone de un [flujo de recorrido real y captura](skills/video/references/website-demo.md); `web` incluye [demos HTML simuladas](skills/html-demo/SKILL.md) para integrar en páginas. Son entregables distintos: la simulación no es grabación ni transmisión en vivo. Navegador, captura y render dependen de las herramientas disponibles y permisos del entorno.
-- `engineering` añade TDD, depuración por causa raíz, implementación incremental y revisión multidimensional, con referencias MIT adaptadas de Addy Osmani y ECC. Complementa a `web` y no sustituye `ship`, `triage` ni las auditorías. No instala herramientas, hooks ni memoria automática. La integración es candidata: el [protocolo A/B y sus tres casos sintéticos](knowledge/engineering-evaluation.md) están preparados, pero no se ha medido una mejora con modelos reales.
+- El harnés encoge cuando el modelo ya sabe hacer algo solo: el 2026-12-08 quedaron dormidas `engineering` (TDD, depuración, incrementos y revisión adaptados de Addy Osmani y ECC; candidata sin fallo que la justificara ni A/B ejecutado), `git-advanced-workflows` y `github-integration` (tutoriales genéricos de Git y `gh`). Siguen en el canon sin enlazarse; `engineering` se reactiva solo si el [protocolo A/B](knowledge/engineering-evaluation.md) —cuyo export construye la variante con la skill encendida— muestra una mejora. Motivos y evidencia en `knowledge/decisions.md` y `skills/REGISTRO.md`.
 - Para vídeos pixel art, `video` incluye una [selección local opcional de pixelfx](skills/video/references/pixel-art.md): fogata, nieve y transición de píxeles; exporta PNG con Node 18+ sin paquetes npm, o MP4/GIF con FFmpeg ya instalado. Se combina con el montaje existente; no genera por sí sola una película completa.
 - Para mejorar una pantalla sin rehacerla, pide «usa web para pulir esta interfaz conservando su marca». `web` incorpora una [guía de retoque acotado](skills/web/references/polish-existing.md), adaptada de Unslop (Damir Sokolovsky, CC BY 4.0): distingue diagnóstico, conservar, retoque y rediseño; ficha breve y revisión por capas. La mejora con agentes reales sigue pendiente de evaluación.
 - Un cliente nuevo se añade a `sync/targets.json` solo tras comprobar su documentación y comportamiento de descubrimiento. No dejes que otros gestores sin revisar administren los destinos enlazados.

@@ -1,6 +1,6 @@
 # Registro del Catálogo
 
-Estado: **17 skills públicas**; `core` activa 13, `all`, 17. Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
+Estado: **14 skills públicas**; `core` activa 10, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
 
 ## reverse-any-video — módulo interno de video (2026-12-04)
 
@@ -58,9 +58,16 @@ Patch Pixel, instaladores, publicación, LifeOS ni configuración del HOME.
 Pruebas PNG deterministas y validación de parámetros/rutas; MP4/GIF pendientes
 de comprobación real en entornos sin FFmpeg. No equivale a generar un film completo.
 
-## Ingeniería — integración selectiva candidata (2026-12-01)
+## Ingeniería — integración selectiva candidata (2026-12-01; dormida desde 2026-12-08)
 
-`engineering` es una única skill pública en `core` y `all`, con referencias bajo
+**2026-12-08:** dormida (`_DORMIDA.md`), fuera de `core` y `all`, por el ritual de
+actualización de modelo: entró sin fallo registrado, contra el ratchet del
+2026-11-05, y la decisión predefinida de su protocolo conserva el canon sin ella
+mientras no haya mejora medida. Se reactiva solo con el A/B
+(`knowledge/engineering-evaluation.md`); el export construye la variante B
+activándola. Texto original de la integración:
+
+`engineering` fue una única skill pública en `core` y `all`, con referencias bajo
 demanda para TDD, depuración, implementación incremental y revisión, adaptadas de
 `addyosmani/agent-skills` @ `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74` (MIT).
 Verificación y criterios de evaluación adaptados de `affaan-m/ECC` (antes
@@ -169,16 +176,18 @@ Instaladas vía CLI de skills en su adopción histórica (`~/.agents/.skill-lock
 
 `craft-anything` (`storytold/craft-anything` @ `2e7dfa5e`): **documentada, no adoptada ni instalada**. Alternativa opt-in a REA para rebuild+check (webs/apps/juegos, ~320 tools CLI+MCP, MIT OR Apache-2.0, **early alpha**); puntero en `reverse-engineer-anything/SKILL.md`, inventario opcional en `config/mcp.json`, estado `no verificado` en `knowledge/mcps.md`. No se vendoriza; no se modifica ninguna config MCP.
 
-## Stack base heredado (15; cavecrew retirada)
+## Stack base heredado (15; cavecrew retirada; 2 dormidas)
 
-Sin upstream verificado todavía; provienen del stack anterior y se conservan por uso real. **Antes de modificar una, registrar su fuente.** Las entradas `3d-web-designer`, `scroll-film-studio` y `web-animation` se conservan como módulos internos de `web` (ver "Web unificada"); siguen sin upstream verificado.
+Sin upstream verificado todavía; provienen del stack anterior y se conservan por uso real. **Antes de modificar una, registrar su fuente.** `git-advanced-workflows` y `github-integration` están dormidas desde 2026-12-08 (contenido genérico que el modelo ya domina; sin preferencia propia). Las entradas `3d-web-designer`, `scroll-film-studio` y `web-animation` se conservan como módulos internos de `web` (ver "Web unificada"); siguen sin upstream verificado.
 
 `3d-web-designer`, `advanced-scraping`, `analizar-videos`, `caveman`, `chrome-devtools-mcp`, `context7`, `git-advanced-workflows`, `github-integration`, `mobile-design`, `no-mistakes`, `scroll-film-studio`, `ship`, `triage`, `video-use`, `web-animation`.
 
-## Retiradas
+## Retiradas y dormidas
 
 | Fecha | Skill(s) | Razón |
 |---|---|---|
+| 2026-12-08 | `engineering` (dormida, no borrada) | Ritual de actualización de modelo: candidata sin fallo registrado ni A/B ejecutado; su contenido es práctica general que los modelos actuales traen de serie y lo específico del harnés ya está en `global.md` y `charli-review`. Reactivable solo vía A/B. |
+| 2026-12-08 | `git-advanced-workflows`, `github-integration` (dormidas; borrado propuesto en el próximo ciclo de gardening) | Tutorial de Git y chuleta de `gh` genéricos, sin upstream verificado; la primera remite a recursos inexistentes y enseña `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Ninguna codifica una preferencia o límite propios. |
 | 2026-11-10 | `cavecrew` | Retirada a petición del usuario: solapa parcialmente con la compresión de `caveman`; no era idéntica, ya que se centraba en delegar a tres subagentes que faltaban. Estaba dormida. |
 | 2026-11-05 | 47 skills de `.kilocode` (30 exclusivas) | Eliminación completa de Kilocode por decisión del operador. 12 de esas 30 eran junctions colgantes a `~/.agents/skills` (ya inexistentes). Backup: `Documents\Backups\kilocode-backup-20261105.zip` (5,5 MB, 704 entradas). |
 | 2026-10-31 | `ui-ux-pro-max`, `web-design-pipeline`, `web-design-strategist`, `shadcn`, `material-3`, `ui-stack-recipes`, `headroom` | Dormidas sin uso; absorbidas por `charli-design` + docs. |
