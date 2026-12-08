@@ -132,21 +132,23 @@ class EngineeringEvaluationTests(unittest.TestCase):
         after.list_records(rows, 'mine')
         self.assertEqual([r['id'] for r in rows], [1, 2])
 
-    def test_real_profiles_sync_engineering_with_references_and_preserve_foreign(self):
+    def test_real_profiles_keep_engineering_dormant_and_links_portable(self):
         home = self.base / 'isolated home'
         foreign = home / '.agents/skills/foreign/SKILL.md'
         foreign.parent.mkdir(parents=True)
         foreign.write_text('user content', encoding='utf-8')
         (home / '.claude').mkdir()
+        self.assertTrue((ROOT / 'skills/engineering/_DORMIDA.md').is_file())
         for profile in ('core', 'all'):
             harnes.sync(ROOT, home, profile=profile)
             harnes.sync(ROOT, home, check=True)
             for parent in ('.agents/skills', '.claude/skills'):
-                installed = home / parent / 'engineering'
-                self.assertTrue(harnes.same_link(installed, ROOT / 'skills/engineering'))
-                # Follow the actual installed link to verify references are portable.
-                self.assertTrue((installed / 'references/tdd.md').is_file())
-                self.assertTrue((installed / 'licenses/addyosmani-MIT.txt').is_file())
+                # The dormant candidate is never linked, in either profile.
+                self.assertFalse((home / parent / 'engineering').exists())
+                # A live skill keeps its references reachable through the installed link.
+                installed = home / parent / 'web'
+                self.assertTrue(harnes.same_link(installed, ROOT / 'skills/web'))
+                self.assertTrue((installed / 'references/polish-existing.md').is_file())
                 self.assertTrue((installed.resolve() / '../../knowledge/engineering-evaluation.md').is_file())
             cfg = json.loads((ROOT / 'sync/targets.json').read_text(encoding='utf-8'))
             public = {p.name for p in (ROOT / 'skills').iterdir()
@@ -156,6 +158,39 @@ class EngineeringEvaluationTests(unittest.TestCase):
             actual = {p.name for p in (home / '.agents/skills').iterdir()} - {'foreign'}
             self.assertEqual(actual, selected)
             self.assertEqual(foreign.read_text(encoding='utf-8'), 'user content')
+
+    def test_export_variants_differ_only_in_engineering_and_both_pass_audit(self):
+        out = self.base / 'ab'
+        result = subprocess.run([sys.executable, str(CASES / 'export_variants.py'), '--out', str(out)],
+                                capture_output=True, text=True, timeout=300)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        a, b = out / 'A', out / 'B'
+        for variant in (a, b):
+            self.assertFalse((variant / '.git').exists())
+            self.assertFalse((variant / 'knowledge/evaluations').exists())
+            audit = subprocess.run([sys.executable, str(variant / 'sync/harnes.py'), 'audit'],
+                                   capture_output=True, text=True, timeout=300)
+            self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
+        self.assertTrue((a / 'skills/engineering/_DORMIDA.md').is_file())
+        self.assertFalse((b / 'skills/engineering/_DORMIDA.md').exists())
+        core_a = json.loads((a / 'sync/targets.json').read_text(encoding='utf-8'))['profiles']['core']
+        core_b = json.loads((b / 'sync/targets.json').read_text(encoding='utf-8'))['profiles']['core']
+        self.assertNotIn('engineering', core_a)
+        self.assertEqual(sorted(set(core_b) - set(core_a)), ['engineering'])
+        self.assertNotIn('`engineering`', (a / 'instructions/global.md').read_text(encoding='utf-8'))
+        self.assertIn('`engineering`', (b / 'instructions/global.md').read_text(encoding='utf-8'))
+
+        def files(root):
+            return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob('*')
+                    if p.is_file() and p.name != 'manifest.json'}
+        fa, fb = files(a), files(b)
+        differing = {k for k in fa.keys() | fb.keys() if fa.get(k) != fb.get(k)}
+        self.assertEqual(differing, {'skills/engineering/_DORMIDA.md', 'sync/targets.json',
+                                     'instructions/global.md', 'skills/REGISTRO.md'})
+        manifest = json.loads((b / 'manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(manifest['transform']), 4)
+        self.assertNotEqual(manifest['tree_sha256'],
+                            json.loads((a / 'manifest.json').read_text(encoding='utf-8'))['tree_sha256'])
 
 
 if __name__ == '__main__':

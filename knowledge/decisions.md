@@ -1,5 +1,65 @@
 # Registro de Decisiones
 
+## 2026-12-08 — Primer ritual de actualización de modelo: el harnés encoge
+
+- **Detonante:** el operador preguntó qué sentido tiene el esfuerzo del harnés
+  frente a «I deleted 90% of my harness (and it got better)» (Philipp Schmid,
+  Google DeepMind, AI Engineer, 2026-12-07): con modelos post-entrenados en
+  trabajo agéntico, las herramientas y reglas que reenseñan lo que el modelo
+  ya sabe cuestan tokens y turnos sin mejorar resultados; cada modelo nuevo
+  obliga a retestear la capa que lo rodea. Diagnóstico: ese argumento apunta a
+  la parte del canon que reenseña práctica general, no a la distribución
+  (sync, verify, CI, secretos: cero tokens) ni al conocimiento que solo el
+  operador tiene (identidad, marca, MCP, HyperFrames, permisos). Se ejecutó por
+  primera vez el §3 de `knowledge/gardening.md`.
+- **Medición previa:** `core` cargaba por sesión 4 806 caracteres de nombres y
+  descripciones (13 skills) más 2 470 de reglas; `global.md` tenía 12 reglas.
+- **Decisión 1 — `engineering` dormida, no borrada.** Evidencia interna: el
+  2026-11-05 el canon rechazó instalar `addyosmani/agent-skills` y ECC («el
+  ratchet exige un fallo real, no una skill buena»); el 2026-12-01 entró en
+  `core` una adaptación de esas mismas fuentes sin fallo en `failures.md`. La
+  decisión predefinida de su protocolo conserva el canon sin la skill mientras
+  no haya mejora medida, y el A/B nunca se ejecutó. Auditoría de contenido:
+  TDD, depuración por causa raíz, incrementos y revisión multidimensional son
+  práctica general que los modelos actuales traen de serie; lo específico del
+  harnés (sin commit/push sin permiso, checkpoints sin commit, evidencia al
+  cerrar, revisor con contexto fresco) ya está en `global.md` y
+  `agents/charli-review.md`. Reactivación solo vía A/B.
+- **Decisión 2 — `git-advanced-workflows` y `github-integration` dormidas con
+  borrado propuesto.** Tutorial de Git y chuleta de `gh` sin upstream
+  verificado ni preferencia propia; la primera remite a `resources/`,
+  `references/`, `assets/` y `scripts/` inexistentes y enseña `reset --hard`,
+  `git add .`, force-push y cambios de rama que las reglas del harnés prohíben
+  o ponen en `deny`. Se borran en el próximo ciclo de gardening si nadie las
+  reactiva con un fallo real.
+- **Decisión 3 — `global.md` de 12 a 10 reglas.** Filtro «¿la quitaría y el
+  agente acertaría igual?» con `failures.md` como evidencia: se conservan las
+  que codifican preferencias o límites propios (idioma y evidencia, cliente
+  frente a CHARLI, credenciales y destrucción —ambas con fallos reales y
+  enforcement—, dos errores → regla, `refresh`, commit/push, routing de
+  `video`/`web`). Las reglas de verificación y de revisión (2026-12-04) se
+  fusionan en una sola de evidencia, más corta, porque solapaban entre sí y
+  con `charli-review`; la de routing de `engineering` sale con la skill.
+- **Decisión 4 — el kit A/B cambia de diseño para aislar la variable.** Antes,
+  A era el commit `67309726…` (2026-12-01) y B el árbol actual: entre ambos
+  cambiaban también reglas globales, `web`, `video` y los subagentes. Ahora A
+  es el canon actual y B la misma copia con `engineering` encendida por el
+  export (sin `_DORMIDA.md`, en `core`, con su regla de routing y los conteos
+  del REGISTRO); solo difieren cuatro rutas y `audit` acepta ambas (test en
+  CI). `summarize.py` y `record-template.md` no cambian.
+- **No se hizo:** ejecutar el A/B con modelos (el protocolo prohíbe usar esta
+  sesión, que conoce la integración y los graders, y no hay lanzador de
+  modelos); borrar skills (la autorización explícita de borrado sigue siendo
+  del operador, como con `cavecrew`); tocar `security-audit`, `triage`,
+  `ship`, `mobile-design`, `advanced-scraping`, `chrome-devtools-mcp`,
+  `context7` y `find-skills` (codifican herramientas, checklists o datos que el
+  modelo no puede inferir; candidatas al mismo filtro en el próximo ciclo con
+  uso real como evidencia).
+- **Resultado:** `core` 10 skills (4 029 caracteres de catálogo, −16 %; reglas 2 065, −16 %),
+  `all` 14, `global.md` 10 reglas; `audit`, `doctor --skip-sync`, tests y
+  escaneo de secretos en verde. Reversible: cada dormida se reactiva borrando
+  su `_DORMIDA.md` y devolviéndola al perfil.
+
 ## 2026-12-07 — Un comando para equipar cualquier agente: `refresh` sin dependencias y ubicación canónica
 
 - **Problema del operador:** el harnés debe ser potente pero «sencillo y

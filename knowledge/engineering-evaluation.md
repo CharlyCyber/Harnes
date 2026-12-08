@@ -1,20 +1,25 @@
 # Evaluación de ingeniería — actual frente a candidato
 
-Estado: **integración candidata, sin A/B con modelos ejecutado**. Los tests
-locales verifican contratos del material de evaluación y sincronización, no que
-el modelo siga las instrucciones ni que produzca mejores resultados.
+Estado: **candidata dormida (desde 2026-12-08), sin A/B con modelos ejecutado**.
+`engineering` sigue en el canon con `_DORMIDA.md`: ningún perfil la enlaza hasta
+que este protocolo muestre una mejora. Los tests locales verifican contratos del
+material de evaluación, del export y de la sincronización, no que el modelo siga
+las instrucciones ni que produzca mejores resultados.
 
 ## Variantes y control
 
-- **A:** canon anterior a engineering, commit
-  `67309726bf44fce89c75aaec735c751e4afafac5`.
-- **B:** canon candidato de esta integración. Antes de medir, fija su SHA o un
-  hash del parche y del corpus; no uses una etiqueta flotante como evidencia.
-  Tras el export, el `manifest.json` de B aporta ese `tree_sha256`; registra
-  también el `git_sha` del merge cuando exista.
+- **A:** el canon actual tal cual, con `engineering` dormida (lo que hoy
+  recibe cualquier agente con `refresh`).
+- **B:** el mismo árbol con `engineering` activada. El export la enciende él
+  mismo (quita `_DORMIDA.md`, la añade a `profiles.core`, restaura su regla de
+  routing en `instructions/global.md` e incrementa los conteos del REGISTRO);
+  nada más difiere, así que la comparación aísla la skill. Antes de medir, fija
+  el identificador: `tree_sha256` de cada `manifest.json` y, si el árbol estaba
+  limpio, el `git_sha` de HEAD; no uses una etiqueta flotante como evidencia.
 - Prepara ambos exportando archivos a directorios desechables fuera del checkout
   de sesión, sin crear ni cambiar ramas. No ejecutes sync sobre el HOME real. Cada variante
-  requiere un HOME/entorno de cliente aislado y un proyecto inicial idéntico.
+  requiere un HOME/entorno de cliente aislado y un proyecto inicial idéntico;
+  sincroniza las dos con el mismo perfil (`core`: A enlaza 10 skills, B 11).
 - Mismo cliente/modelo/versiones, herramientas, permisos, instrucciones de
   proyecto, presupuesto, red y límite de tiempo (fijarlos antes). B puede cargar
   engineering; A no debe verla por rutas globales, cwd, historial ni contexto.
@@ -62,14 +67,15 @@ Tres piezas versionadas preparan el protocolo sin ejecutar modelos:
 
 - **Exportación:** desde el checkout del evaluador,
   `python knowledge/evaluations/engineering/export_variants.py --out
-  /ruta/desechable/fuera/del/checkout` crea `A/` (git archive del commit fijado
-  de antemano, se trae de origin si falta; sin cambiar de rama) y `B/` (árbol
-  de trabajo actual **sin `knowledge/evaluations/`**, para que el candidato no
-  lea sus propios graders). Cada variante lleva su `manifest.json` con
-  identificador (`git_sha` / `tree_sha256`) y recuento de ficheros; el
-  identificador va en cada registro de intento. Usa `--only A|B` para
-  reexportar por separado; nunca exporta dentro del checkout y no sobrescribe
-  un directorio existente.
+  /ruta/desechable/fuera/del/checkout` crea `A/` (árbol de trabajo actual) y
+  `B/` (misma copia con `engineering` activada), ambos **sin `.git` ni
+  `knowledge/evaluations/`**, para que el candidato no lea sus propios graders.
+  Cada variante lleva su `manifest.json` con `git_sha`, `worktree_dirty`,
+  `tree_sha256`, recuento de ficheros y la lista `transform` de ediciones
+  aplicadas (vacía en A); el identificador va en cada registro de intento. El
+  test de CI comprueba que A y B solo difieren en esas cuatro rutas y que
+  `audit` acepta ambas. Usa `--only A|B` para reexportar por separado; nunca
+  exporta dentro del checkout y no sobrescribe un directorio existente.
 - **Registro:** copia `record-template.md` a un directorio privado fuera de
   Git por intento (formato completo arriba, en «Registro por intento»).
 - **Resumen:** `python .../summarize.py registros.csv --planned 3` agregua
@@ -110,11 +116,14 @@ Una corrección dentro de la misma sesión no es una repetición independiente.
 - Si A y B empatan, o mejora calidad pero supera presupuesto, conserva A y revisa
   el candidato. Con métricas ausentes no afirmes eficiencia; si son decisivas,
   deja la decisión pendiente. Una muestra pequeña es evidencia provisional.
-- Para desactivar el candidato en ambos perfiles, retira engineering de `core`,
-  añade `skills/engineering/_DORMIDA.md` (para excluirlo también de `all`) y retira
-  su instrucción de routing, mediante un cambio revisado. Tras autorizar sync,
-  este retira solo sus enlaces gestionados; no borres contenido ajeno ni uses
-  reset destructivo. Esto desactiva la skill, no restaura byte a byte el canon A.
+- El candidato ya está desactivado (dormido) desde 2026-12-08. Para promoverlo
+  tras un A/B favorable, repite en el canon la transformación que el export
+  aplica a B (borrar `_DORMIDA.md`, añadir a `core`, restaurar la regla de
+  routing, actualizar REGISTRO) mediante un cambio revisado que cite los
+  registros del A/B. Para retirarlo del todo tras dos ciclos de gardening sin
+  evaluación, bórralo con un cambio revisado y anótalo en «Retiradas y dormidas».
+  Tras autorizar sync, este retira solo sus enlaces gestionados; no borres
+  contenido ajeno ni uses reset destructivo.
 
 Las pruebas de CI incluyen controles negativos y soluciones sintéticas para
 comprobar que los graders rechazan defectos y aceptan contratos válidos. No son

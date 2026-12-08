@@ -81,7 +81,7 @@ acuerdo para ese cambio, sin declarar accesible una pantalla que no lo es.
 
 Compara antes/después en la misma pantalla, viewport y estado. Verifica los
 hallazgos corregidos, responsive pertinente, foco, teclado, contraste e interacción;
-usa los checks de `engineering` si cambias comportamiento. No limites de forma
+si cambias comportamiento, ejecuta también los tests del proyecto. No limites de forma
 arbitraria las comprobaciones a tres renders ni declares checks que no ejecutaste.
 Capturas/artefactos van a salidas nuevas fuera del canon, sin datos privados.
 

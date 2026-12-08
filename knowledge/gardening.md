@@ -57,6 +57,11 @@ Tras una actualización mayor de modelo (o de cliente):
    modelos: cada componente codifica una suposición sobre lo que el modelo no
    puede hacer solo, y esas suposiciones caducan.
 
+Historial del ritual: 2026-12-08, primera ejecución (detonante: charla de
+P. Schmid/DeepMind sobre borrar el 90 % de un harnés); resultado en
+`knowledge/decisions.md` — `core` 13→10, `global.md` 12→10 reglas, tres skills
+dormidas, kit A/B rediseñado para aislar `engineering`.
+
 Referencias de práctica: OpenAI «Harness engineering» (AGENTS.md como mapa,
 doc-gardening periódico) y el equipo de Claude Code (CLAUDE.md co-editado ante
 errores repetidos). Esta rutina es diseño propio del harnés; no está evaluada

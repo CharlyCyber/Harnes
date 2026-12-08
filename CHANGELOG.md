@@ -2,6 +2,26 @@
 
 ## Sin publicar
 
+- **El harnés encoge: primer ritual de actualización de modelo ejecutado.**
+  Tras contrastar el canon con «I deleted 90% of my harness» (P. Schmid,
+  DeepMind, 2026-12-07) se aplicó el filtro «¿acertaría igual sin esto?» a
+  reglas y skills de `core`. `engineering` queda dormida (`_DORMIDA.md`): entró
+  el 2026-12-01 sin fallo registrado, contra el ratchet del 2026-11-05, y su
+  protocolo conserva el canon sin ella mientras no haya mejora medida.
+  `git-advanced-workflows` y `github-integration` quedan dormidas con borrado
+  propuesto (tutoriales genéricos de Git y `gh`; la primera remite a recursos
+  inexistentes y enseña `reset --hard`/force-push que el harnés pone en `deny`).
+  `core` pasa de 13 a 10 skills y `all` de 17 a 14; `instructions/global.md`
+  de 12 reglas a 10 (verificación y revisión fusionadas en una regla de
+  evidencia; routing de `engineering` retirado). Presupuesto por sesión:
+  nombres y descripciones de `core` de 4 806 a 4 029 caracteres (−16 %) y reglas de 2 470 a 2 065. El kit A/B
+  cambia de diseño para seguir siendo ejecutable y quedar aislado: A es el
+  canon actual y B la misma copia con `engineering` activada por el export
+  (manifest con `transform`, `tree_sha256`, `git_sha`); un test comprueba que
+  solo difieren cuatro rutas y que `audit` acepta ambas. No se ejecutó el A/B
+  con modelos: el protocolo prohíbe usar la sesión que conoce las respuestas.
+  Decisión y descartes en `knowledge/decisions.md` (2026-12-08).
+
 - **Equipar en dos líneas, un solo comando para instalar y actualizar.**
   `refresh` ya no depende de `skills-ref`/pip: valida con `audit` y el escaneo
   de secretos (biblioteca estándar) después del fast-forward, no antes —una corrección publicada en
