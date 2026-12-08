@@ -8,12 +8,13 @@ las instrucciones ni que produzca mejores resultados.
 
 ## Variantes y control
 
-- **A:** el canon actual tal cual, con `engineering` dormida (lo que hoy
-  recibe cualquier agente con `refresh`).
-- **B:** el mismo árbol con `engineering` activada. El export la enciende él
-  mismo (quita `_DORMIDA.md`, la añade a `profiles.core`, restaura su regla de
-  routing en `instructions/global.md` e incrementa los conteos del REGISTRO);
-  nada más difiere, así que la comparación aísla la skill. Antes de medir, fija
+- **A:** el canon tal como lo recibe hoy cualquier agente: sin ninguna skill
+  dormida (`engineering` incluida; `_DORMIDA.md` solo evita el enlace, así que
+  el export retira el directorio para que A no pueda leerla por rutas hermanas).
+- **B:** el mismo árbol con `engineering` presente y activada. El export la
+  enciende él mismo (quita `_DORMIDA.md`, la añade a `profiles.core`, restaura
+  su regla de routing en `instructions/global.md` y ajusta conteos y lista de
+  dormidas del REGISTRO); nada más difiere, así que la comparación aísla la skill. Antes de medir, fija
   el identificador: `tree_sha256` de cada `manifest.json` y, si el árbol estaba
   limpio, el `git_sha` de HEAD; no uses una etiqueta flotante como evidencia.
 - Prepara ambos exportando archivos a directorios desechables fuera del checkout
@@ -67,13 +68,20 @@ Tres piezas versionadas preparan el protocolo sin ejecutar modelos:
 
 - **Exportación:** desde el checkout del evaluador,
   `python knowledge/evaluations/engineering/export_variants.py --out
-  /ruta/desechable/fuera/del/checkout` crea `A/` (árbol de trabajo actual) y
-  `B/` (misma copia con `engineering` activada), ambos **sin `.git` ni
-  `knowledge/evaluations/`**, para que el candidato no lea sus propios graders.
-  Cada variante lleva su `manifest.json` con `git_sha`, `worktree_dirty`,
-  `tree_sha256`, recuento de ficheros y la lista `transform` de ediciones
-  aplicadas (vacía en A); el identificador va en cada registro de intento. El
-  test de CI comprueba que A y B solo difieren en esas cuatro rutas y que
+  /ruta/desechable/fuera/del/checkout` ejecuta primero `hooks/check_secrets.py`
+  (aborta ante cualquier hallazgo) y copia **solo los ficheros rastreados por
+  Git** —los mismos que escanea el hook; `.env`, `*.local.json`, entornos
+  virtuales y cachés nunca salen del checkout; un fichero nuevo entra con
+  `git add` o `git add -N`—, sin `knowledge/evaluations/` para que el
+  candidato no lea sus propios graders y sin skills dormidas. `A/` es ese
+  árbol; `B/` la misma copia con `engineering` activada. Cada variante lleva
+  su `manifest.json` con `git_sha`, `worktree_dirty`, `tree_sha256` (hash de
+  todos los ficheros exportados, igual en Windows y POSIX), recuento,
+  `dormant_removed` y la lista `transform` de ediciones (vacía en A); el
+  `tree_sha256` va en cada registro de intento. El test de CI comprueba que
+  el conjunto exportado coincide con `git ls-files` menos esas exclusiones,
+  que fuera de los `manifest.json` generados A y B difieren solo en
+  `skills/engineering/`, `targets.json`, `global.md` y `REGISTRO.md`, y que
   `audit` acepta ambas. Usa `--only A|B` para reexportar por separado; nunca
   exporta dentro del checkout y no sobrescribe un directorio existente.
 - **Registro:** copia `record-template.md` a un directorio privado fuera de

@@ -45,8 +45,15 @@
   cambiaban también reglas globales, `web`, `video` y los subagentes. Ahora A
   es el canon actual y B la misma copia con `engineering` encendida por el
   export (sin `_DORMIDA.md`, en `core`, con su regla de routing y los conteos
-  del REGISTRO); solo difieren cuatro rutas y `audit` acepta ambas (test en
-  CI). `summarize.py` y `record-template.md` no cambian.
+  del REGISTRO). Ninguna variante contiene skills dormidas (A tampoco el
+  directorio de `engineering`: `_DORMIDA.md` solo evita el enlace, no la
+  lectura por rutas hermanas). Solo se exportan ficheros rastreados por Git,
+  tras pasar el escaneo de secretos, de modo que `.env` o `*.local.json`
+  nunca llegan a una variante. El test de CI comprueba que, fuera de los
+  `manifest.json` generados, A y B difieren únicamente en
+  `skills/engineering/`, `targets.json`, `global.md` y `REGISTRO.md`, y que
+  `audit` acepta ambas. `summarize.py` no cambia; `record-template.md` pide
+  `tree_sha256` en las dos variantes.
 - **No se hizo:** ejecutar el A/B con modelos (el protocolo prohíbe usar esta
   sesión, que conoce la integración y los graders, y no hay lanzador de
   modelos); borrar skills (la autorización explícita de borrado sigue siendo
@@ -55,10 +62,13 @@
   `context7` y `find-skills` (codifican herramientas, checklists o datos que el
   modelo no puede inferir; candidatas al mismo filtro en el próximo ciclo con
   uso real como evidencia).
-- **Resultado:** `core` 10 skills (4 029 caracteres de catálogo, −16 %; reglas 2 065, −16 %),
+- **Resultado:** `core` 10 skills (4 029 caracteres de catálogo, −16 %; reglas 2 103, −15 %),
   `all` 14, `global.md` 10 reglas; `audit`, `doctor --skip-sync`, tests y
   escaneo de secretos en verde. Reversible: cada dormida se reactiva borrando
-  su `_DORMIDA.md` y devolviéndola al perfil.
+  su `_DORMIDA.md` y devolviéndola al perfil; `engineering` requiere además
+  restaurar su regla de routing en `global.md`, actualizar los conteos y la
+  lista de dormidas del REGISTRO, y —por decisión de este registro— un A/B
+  favorable que lo justifique.
 
 ## 2026-12-07 — Un comando para equipar cualquier agente: `refresh` sin dependencias y ubicación canónica
 

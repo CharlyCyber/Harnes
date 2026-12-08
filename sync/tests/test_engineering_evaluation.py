@@ -165,33 +165,53 @@ class EngineeringEvaluationTests(unittest.TestCase):
                                 capture_output=True, text=True, timeout=300)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         a, b = out / 'A', out / 'B'
+
+        def files(root):
+            return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*')
+                    if p.is_file() and p != root / 'manifest.json'}
+        fa, fb = files(a), files(b)
+
+        # Only Git-tracked files are exported (ignored files such as .env never leave the checkout),
+        # minus the graders and every dormant skill; a tracked file named manifest.json survives.
+        tracked = subprocess.run(['git', '-C', str(ROOT), 'ls-files', '-z'], capture_output=True,
+                                 check=True).stdout.decode('utf-8').split('\0')
+        dormant = {p.name for p in (ROOT / 'skills').iterdir() if (p / '_DORMIDA.md').exists()}
+        self.assertIn('engineering', dormant)
+        expected_a = {rel for rel in tracked if rel and not rel.startswith('knowledge/evaluations/')
+                      and not any(rel.startswith(f'skills/{name}/') for name in dormant)
+                      and (ROOT / rel).is_file()}
+        self.assertEqual(set(fa), expected_a)
+        self.assertIn('skills/media-use/audio/assets/sfx/manifest.json', fa)
         for variant in (a, b):
             self.assertFalse((variant / '.git').exists())
             self.assertFalse((variant / 'knowledge/evaluations').exists())
+            for name in dormant - {'engineering'}:
+                self.assertFalse((variant / 'skills' / name).exists())
             audit = subprocess.run([sys.executable, str(variant / 'sync/harnes.py'), 'audit'],
                                    capture_output=True, text=True, timeout=300)
             self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
-        self.assertTrue((a / 'skills/engineering/_DORMIDA.md').is_file())
+
+        # A never contains the candidate; B contains it activated and nothing else changes.
+        self.assertFalse((a / 'skills/engineering').exists())
+        self.assertTrue((b / 'skills/engineering/SKILL.md').is_file())
         self.assertFalse((b / 'skills/engineering/_DORMIDA.md').exists())
         core_a = json.loads((a / 'sync/targets.json').read_text(encoding='utf-8'))['profiles']['core']
         core_b = json.loads((b / 'sync/targets.json').read_text(encoding='utf-8'))['profiles']['core']
         self.assertNotIn('engineering', core_a)
-        self.assertEqual(sorted(set(core_b) - set(core_a)), ['engineering'])
+        self.assertEqual(core_b, sorted(set(core_a) | {'engineering'}))
         self.assertNotIn('`engineering`', (a / 'instructions/global.md').read_text(encoding='utf-8'))
         self.assertIn('`engineering`', (b / 'instructions/global.md').read_text(encoding='utf-8'))
-
-        def files(root):
-            return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*')
-                    if p.is_file() and p.name != 'manifest.json'}
-        fa, fb = files(a), files(b)
+        registro_b = (b / 'skills/REGISTRO.md').read_text(encoding='utf-8')
+        self.assertNotIn('Dormidas (en el canon, sin enlazar): `engineering`', registro_b)
         differing = {k for k in fa.keys() | fb.keys() if fa.get(k) != fb.get(k)}
-        self.assertEqual(differing, {'skills/engineering/_DORMIDA.md', 'sync/targets.json',
-                                     'instructions/global.md', 'skills/REGISTRO.md'})
-        manifest = json.loads((b / 'manifest.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(manifest['transform']), 4)
-        self.assertNotEqual(manifest['tree_sha256'],
-                            json.loads((a / 'manifest.json').read_text(encoding='utf-8'))['tree_sha256'])
-
-
-if __name__ == '__main__':
-    unittest.main()
+        skill_files = {k for k in fb if k.startswith('skills/engineering/')}
+        self.assertTrue(skill_files)
+        self.assertEqual(differing, skill_files | {'sync/targets.json', 'instructions/global.md',
+                                                   'skills/REGISTRO.md'})
+        ma = json.loads((a / 'manifest.json').read_text(encoding='utf-8'))
+        mb = json.loads((b / 'manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual(ma['transform'], [])
+        self.assertEqual(len(mb['transform']), 4)
+        self.assertEqual(set(ma['dormant_removed']), dormant)
+        self.assertEqual(set(mb['dormant_removed']), dormant - {'engineering'})
+        self.assertNotEqual(ma['tree_sha256'], mb['tree_sha256'])

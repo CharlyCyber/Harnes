@@ -14,11 +14,15 @@
   `core` pasa de 13 a 10 skills y `all` de 17 a 14; `instructions/global.md`
   de 12 reglas a 10 (verificación y revisión fusionadas en una regla de
   evidencia; routing de `engineering` retirado). Presupuesto por sesión:
-  nombres y descripciones de `core` de 4 806 a 4 029 caracteres (−16 %) y reglas de 2 470 a 2 065. El kit A/B
+  nombres y descripciones de `core` de 4 806 a 4 029 caracteres (−16 %) y reglas de 2 470 a 2 103. El kit A/B
   cambia de diseño para seguir siendo ejecutable y quedar aislado: A es el
-  canon actual y B la misma copia con `engineering` activada por el export
-  (manifest con `transform`, `tree_sha256`, `git_sha`); un test comprueba que
-  solo difieren cuatro rutas y que `audit` acepta ambas. No se ejecutó el A/B
+  canon actual sin skills dormidas y B la misma copia con `engineering`
+  presente y activada por el export (manifest con `transform`,
+  `dormant_removed`, `tree_sha256`, `git_sha`). El export copia solo ficheros
+  rastreados por Git tras pasar el escaneo de secretos (nunca `.env` ni
+  `*.local.json`); un test comprueba ese conjunto, que fuera de los manifests
+  A y B difieren solo en la skill y sus tres rutas de activación, y que
+  `audit` acepta ambas. No se ejecutó el A/B
   con modelos: el protocolo prohíbe usar la sesión que conoce las respuestas.
   Decisión y descartes en `knowledge/decisions.md` (2026-12-08).
 

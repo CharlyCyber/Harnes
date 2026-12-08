@@ -7,8 +7,8 @@ un caso × variante × repetición en una sesión fresca.
 - **Caso:** bugfix | multifile | review
 - **Variante:** A | B
 - **Repetición:** 1 | 2 | 3
-- **Identificador del canon:** A = `git_sha` del manifest; B = `tree_sha256`
-  del manifest (y `git_sha` del merge cuando exista)
+- **Identificador del canon:** `tree_sha256` del `manifest.json` de la variante
+  (obligatorio en A y en B) y `git_sha` solo si `worktree_dirty` es `false`
 - **Fixture:** hash del material entregado (starter + prompt)
 - **Cliente / modelo / versión / OS:**
 - **Permisos / presupuesto / timeout (fijados antes):**

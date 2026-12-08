@@ -10,11 +10,15 @@ fallo real, no una skill buena». La decisión predefinida de su propio protocol
 conserva el canon sin la skill mientras no haya mejora medida, y el A/B sigue
 sin ejecutarse. Su contenido es práctica general (TDD, depuración por causa
 raíz, incrementos, revisión) que los modelos actuales traen de serie; lo
-específico del harnés (sin commit/push sin permiso, checkpoints sin commit,
-evidencia al cerrar) ya vive en `instructions/global.md` y `agents/charli-review.md`.
+específico del harnés ya vive en `instructions/global.md` (sin commit ni push sin
+autorización —un checkpoint, por tanto, nunca es un commit—, checks ejecutados
+antes de dar algo por terminado) y en `agents/charli-review.md` (revisión con
+evidencia y contexto fresco).
 
 **Reactivación.** Solo con el A/B de `knowledge/engineering-evaluation.md`:
 `export_variants.py` construye la variante B borrando este fichero, añadiendo
-`engineering` a `profiles.core` y restaurando su regla de routing. Si B mejora
-algún resultado observable sin empeorar aceptación ni seguridad, se promueve con
-un cambio revisado que repita esa transformación en el canon.
+`engineering` a `profiles.core` y restaurando su regla de routing. Se promueve solo
+si B mejora algún resultado observable sin empeorar aceptación ni seguridad en
+ningún caso y sin superar el sobrecoste tolerable declarado antes de medir (por
+defecto, 25 % en las medianas de tiempo y tokens/coste), mediante un cambio
+revisado que repita esa transformación en el canon y cite los registros.
