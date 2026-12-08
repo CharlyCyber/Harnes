@@ -56,7 +56,10 @@ def tracked_files():
         if rel.startswith(EXCLUDED_PREFIXES):
             continue
         src = REPO / rel
-        if src.is_file() or src.is_symlink():
+        if src.is_symlink():
+            sys.exit(f'ERROR: {rel} es un enlace simbólico rastreado; el export no copia enlaces '
+                     '(saltarían el escaneo de secretos y apuntarían a la máquina de origen).')
+        if src.is_file():
             paths.append(rel)
     return paths
 
@@ -88,7 +91,7 @@ def copy_tracked(dest, paths):
     for rel in paths:
         src, dst = REPO / rel, dest / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst, follow_symlinks=False)
+        shutil.copy2(src, dst)
 
 
 def dormant_skills(dest):
@@ -149,8 +152,11 @@ def activate_skill(dest):
 def tree_hash(root):
     """Hash of every exported file; computed before the manifest is written."""
     digest = hashlib.sha256()
-    for path in sorted(p for p in root.rglob('*') if p.is_file()):
-        digest.update(path.relative_to(root).as_posix().encode('utf-8'))  # mismo hash en Windows y POSIX
+    # Ordenar y codificar por la ruta POSIX: el orden de Path y el separador cambian entre plataformas.
+    entries = sorted(((p.relative_to(root).as_posix(), p) for p in root.rglob('*') if p.is_file()),
+                     key=lambda item: item[0])
+    for rel, path in entries:
+        digest.update(rel.encode('utf-8'))
         digest.update(b'\0')
         digest.update(path.read_bytes())
         digest.update(b'\0')
