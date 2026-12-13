@@ -133,3 +133,30 @@ no se crea skill pública ni módulo interno nuevo. Sin scripts ni red. El
 índice fija la precedencia del canon (Framer Motion para UI React, pese a la
 recomendación upstream) y lista las erratas detectadas en revisión; los
 `examples/` upstream no se vendorizan.
+
+## Three.js actual y mundos por scroll en 3d-web-designer (2026-12-13)
+
+- `cloudai-x/threejs-skills` @ `0e181866f095b5f06d005133876e926515390d95`
+  (2026-10-19, MIT, `3d-web-designer/references/threejs/LICENSE-threejs-skills.txt`):
+  las trece skills (`threejs-fundamentals`, `-geometry`, `-materials`,
+  `-lighting`, `-textures`, `-animation`, `-loaders`, `-shaders`,
+  `-postprocessing`, `-interaction`, `-performance`, `-react-three-fiber`,
+  `-asset-pipeline`) copiadas **verbatim** como `references/threejs/threejs-*.md`
+  con índice propio. Apuntan a three r186, R3F 9.8, drei 10.7 y gltf-transform
+  4.5 (npm servía `three@0.187.0` al vendorizar; el índice obliga a comprobar la
+  versión del proyecto). Sin scripts ni red; `threejs-asset-pipeline.md` cita
+  `npx @gltf-transform/cli`, sometido a la regla de `web` (sin `npx` a ciegas).
+- `MengTo/Skills` @ `cca600cf28d1787f155074d1e623317a72bfe113` (2026-12-12,
+  MIT, `3d-web-designer/references/scroll-worlds/LICENSE-mengto-skills.txt`),
+  skill `build-threejs-scroll-worlds`: `SKILL.md` →
+  `references/scroll-worlds/build-threejs-scroll-worlds.md` (única adaptación:
+  el enlace al demo Kage pasa a texto), `references/` completa (`world-bible`,
+  `realtime-architecture`, `quality-and-qa`, `kage-anatomy`,
+  `scroll-conductor.js`, módulo ES portable para copiar al proyecto, no se
+  ejecuta en el canon). Se omiten `demo/` (3,7 MB) y `agents/openai.yaml`. El
+  índice reasigna las skills hermanas del upstream a módulos del canon. Del
+  resto del repo (301 skills, 141 MB) no entra nada más; `html-demo` ya
+  procedía de él (`05043c3b`).
+
+Ambos corpus son referencias de `3d-web-designer` (módulo interno que `web`
+enruta): sin skill pública ni módulo nuevo; `core` y `all` sin cambios.

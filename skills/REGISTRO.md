@@ -2,6 +2,26 @@
 
 Estado: **14 skills públicas**; `core` activa 10, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## 3d-web-designer — Three.js r186 y mundos por scroll (2026-12-13)
+
+- `references/threejs/`: `cloudai-x/threejs-skills` @
+  `0e181866f095b5f06d005133876e926515390d95` (MIT), trece skills verbatim con
+  índice. 422 K instalaciones en skills.sh, 5.176 ★; apuntan a three r186 /
+  R3F 9.8 / drei 10.7 con secciones WebGPU-TSL y «Common Mistakes». Hueco
+  medido: `3d-web-designer/SKILL.md` (5,4 KB) no tenía API, shaders,
+  postprocesado, luces, texturas ni rendimiento.
+- `references/scroll-worlds/`: `MengTo/Skills` @
+  `cca600cf28d1787f155074d1e623317a72bfe113` (MIT), solo
+  `build-threejs-scroll-worlds` (texto y `scroll-conductor.js`; sin demo).
+  Método de mundo 3D persistente conducido por scroll; 3,2 K instalaciones,
+  encaje directo con el perfil (portafolio scroll-driven). El resto del repo
+  (301 skills, 141 MB, presets de estilo, juegos, media) queda fuera por
+  decisión del operador; detalle en `knowledge/decisions.md`.
+
+`web` enruta a ambos desde las filas 3D y scroll-film. Sin skill pública ni
+módulo interno nuevo; `core` 10 / `all` 14. Procedencia completa en
+`web/references/provenance.md`.
+
 ## web-animation — referencia oficial GSAP (2026-12-13)
 
 `greensock/gsap-skills` @ `aed9cfd3277740755f6bfc1155c7aa645403b760`
