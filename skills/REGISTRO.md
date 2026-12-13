@@ -23,8 +23,11 @@ Límites y procedencia en `react-next/references/provenance.md`.
 `prisma/skills` @ `4d24bca610f6abe794a3f973c906d1fa0526a366` (MIT con `LICENSE`):
 se copian verbatim `filters.md`, `relations.md` y `transactions.md` de
 `prisma-client-api`; `SKILL.md`, `version-differences.md` y
-`upgrade-6-to-7.md` son adaptación propia **fijada a v6.x** (`^6.11.1`). Se
-descarta el resto del pack por desajuste de versión: CLI v7, Compute, Prisma
+`upgrade-6-to-7.md` son adaptación propia para **Prisma 6.x**, neutral respecto
+al proyecto: la skill lee la versión en `package.json` y en 7/8 solo evita
+mezclar APIs (revisión 2026-12-13; la primera versión decía «fijada a
+`^6.11.1`», citaba el portafolio y atribuía a v7 la API encadenada de Prisma
+8). Se descarta el resto del pack por desajuste de versión: CLI v7, Compute, Prisma
 Postgres hospedado, MongoDB, driver adapters y alias deprecados; también
 `prisma-orm-setup`, que crea apps en v8 y depende de una skill `prisma-8` no
 incluida. Sin scripts ni red. Los comandos destructivos (`migrate reset`,
