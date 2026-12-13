@@ -1,5 +1,37 @@
 # Registro de Decisiones
 
+## 2026-12-13 — Three.js actual y mundos por scroll entran en `3d-web-designer`; `MengTo/Skills` entero, no
+
+- **Detonante:** el operador pidió `npx skills add cloudai-x/threejs-skills
+  --skill threejs-fundamentals` y `MengTo/Skills`. Se evaluó como de
+  costumbre antes de instalar nada (el comando habría escrito en
+  `~/.claude/skills` saltándose el canon).
+- **cloudai-x/threejs-skills (las 13, no solo `fundamentals`):** hueco medido
+  (`3d-web-designer` no tenía API ni versiones; el modelo mezcla releases
+  r160-r186) y evidencia (422 K instalaciones, 5.176 ★, versiones exactas de
+  npm al vendorizar). `fundamentals` sola es el setup de escena; shaders,
+  postprocesado, rendimiento y R3F son lo que un hero 3D necesita. Entra como
+  referencia verbatim del módulo, igual que GSAP en `web-animation`.
+- **MengTo/Skills entero, descartado:** 301 skills y 141 MB; ~230 descripciones
+  más por sesión en todos los agentes; decenas de presets de estilo
+  (`blue-cloudy-clean-modern`…) contrarios al canon de marca; instalaciones
+  repartidas (7 K la más alta, la mayoría 2,5-3,5 K). `html-demo` ya se extrajo
+  de él en su día.
+- **Selección de MengTo:** entra solo `build-threejs-scroll-worlds` (encaje
+  exacto: portafolio 3D recorrido por scroll; aporta arquitectura que
+  `3d-web-designer` y `scroll-film-studio` solo esbozan). Se descartan
+  `cinematic-gsap-lenis-motion-system` y afines (duplican
+  `charli-design/references/motion.md` y agravarían la duplicidad de valores
+  de motion pendiente), `no-ai-design-slop`/`audit-ai-design-slop`/
+  `build-awwwards-quality-sites` (cubiertos por `charli-design`,
+  `polish-existing.md` e `interface-guidelines.md`), `gsap`/`tailwindcss`/
+  `threejs` (3 KB; superados por GSAP oficial y cloudai-x),
+  `optimize-web-animations` (cubierto) y las de vídeo (`browser-video-recording`,
+  `url-to-motion-design`, `html-reel`): dominio de `video`, evaluables aparte
+  si el operador lo pide.
+- **Forma:** referencias de un módulo interno existente; 0 skills públicas, 0
+  módulos nuevos, `core` 10 / `all` 14; se cargan bajo demanda.
+
 ## 2026-12-13 — Fusiones del estudio de skills populares (entran por decisión del operador)
 
 - **Detonante:** investigación de las skills más instaladas (skills.sh y

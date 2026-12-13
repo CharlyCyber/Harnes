@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+- **`3d-web-designer` gana la API actual de Three.js y el método de mundos
+  por scroll (2026-12-13), sin skills públicas nuevas.** `references/threejs/`:
+  las trece skills de cloudai-x (MIT, verbatim; three r186, R3F 9.8, drei
+  10.7, WebGPU/TSL, «Common Mistakes» con las migraciones desde r160).
+  `references/scroll-worlds/`: `build-threejs-scroll-worlds` de Meng To (MIT;
+  biblia del mundo, ledger de escenas, conductor scroll→estado portable, QA),
+  sin el demo. `web` enruta a ambos desde las filas 3D y scroll-film. El resto
+  de `MengTo/Skills` se descarta (`knowledge/decisions.md`).
 - **Fusiones del estudio de skills populares (2026-12-13), sin skills públicas
   nuevas.** Regla global de interrogatorio previo por decisiones abiertas en
   `instructions/global.md` (método de `grill-me`, sin skill ni invocación

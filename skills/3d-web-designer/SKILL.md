@@ -1,6 +1,6 @@
 ---
 name: 3d-web-designer
-description: "Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D scenes. Covers product configurators, 3D portfolios, immersive websites, and bringing depth to web experiences. Use when: 3D website, three.js, WebGL, react three fiber, 3D experience."
+description: "Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D scenes. Covers product configurators, 3D portfolios, immersive websites, and bringing depth to web experiences. Includes the current three.js r186 API reference (references/threejs/) and the scroll-driven persistent 3D world method (references/scroll-worlds/). Use when: 3D website, three.js, WebGL, react three fiber, 3D experience."
 metadata:
   source: vibeship-spawner-skills (Apache 2.0)
 ---
@@ -249,6 +249,20 @@ Bad first impression.
 Skeleton/placeholder.
 Load 3D after page is interactive.
 Optimize model size.
+
+## Referencias (bajo demanda)
+
+Este archivo decide stack, pipeline y anti-patrones; la API exacta y el método
+de mundo por scroll están vendorizados y se cargan solo cuando toca:
+
+| Necesidad | Carga |
+|---|---|
+| Cualquier código three.js o R3F: escena, luces, materiales, texturas, shaders, postprocesado, carga glTF, rendimiento, drei | `references/threejs/README.md` y de ahí **un** archivo (`threejs-<tema>.md`). Son las skills de cloudai-x verbatim, apuntan a three **r186** (R3F 9.8, drei 10.7) e incluyen «Common Mistakes» con las migraciones desde r160: léelas antes de reutilizar código de memoria. |
+| Experiencia 3D conducida por scroll: una escena persistente cuyas cámara, luz, atmósfera, objetos y copy cambian por capítulos | `references/scroll-worlds/README.md` (método de Meng To: biblia del mundo, ledger de escenas, conductor scroll→estado, cámara como cinematografía, carga progresiva, QA) y su `references/scroll-conductor.js` portable. Si solo hay una escena sin viaje por scroll, no lo cargues. |
+
+Regla fija: React Three Fiber solo en proyectos React; en DOM vanilla, three
+vanilla. Comprueba la versión de `three` del proyecto antes de aplicar un
+detalle fino de la referencia.
 
 ## Related Skills
 
