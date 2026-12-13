@@ -1,5 +1,56 @@
 # Registro de Decisiones
 
+## 2026-12-13 — Revisión de la adopción del 12-12: Prisma 6 se vuelve neutral de proyecto
+
+- **Detonante:** el operador añadió el 2026-12-12 (`8ea62ac`, push directo a
+  `main`) la skill `prisma` en `core`, `react-next` como módulo interno de
+  `web` y las referencias de motion review de Emil Kowalski, y pidió una
+  revisión general del harnés.
+- **Verificado:** `audit`, `doctor --skip-sync`, 79 tests y la CI en tres
+  sistemas en verde; 98 archivos con LF y sin BOM; presupuesto de `core` en
+  4.364 caracteres (aviso a 8.000). Las 78 reglas de `react-next` son idénticas
+  byte a byte a `vercel-labs/agent-skills @ 18e8440` (ninguna sin copiar); las
+  tres referencias de `prisma` lo son a `prisma/skills @ 4d24bca` tras la
+  cabecera de procedencia, y `motion-standards.md` a
+  `emilkowalski/skills @ 8191efe`. Licencias: `prisma` y `emil` traen
+  `LICENSE`; `vercel-labs/agent-skills` no, pero declara MIT en el README, en
+  el frontmatter `license:` de cada `SKILL.md` y en sus `package.json`.
+- **Decisión 1 — `prisma` sigue en `core`, pero sin proyecto dentro.** La
+  primera versión decía «el portafolio usa…», fijaba `^6.11.1` y ordenaba no
+  aplicar v7/v8 salvo migración: para cualquier otro proyecto adoptante (en
+  Prisma 7, por ejemplo) era la instrucción contraria. Ahora la skill lee la
+  versión en `package.json`/lockfile, aplica la guía solo en 6.x y en 7/8 sirve
+  únicamente para no mezclar APIs. La justificación de trinquete aceptada es la
+  deriva de versión (los modelos y las skills upstream empujan a v7/v8 sobre
+  proyectos v6), no un fallo registrado: si en dos ciclos de jardinería no se
+  usa, se propone dormirla. Lo específico de un proyecto (versión exacta,
+  scripts de `package.json`) pertenece al `AGENTS.md` de ese proyecto, no al
+  canon.
+- **Decisión 2 — Corrección factual.** `version-differences.md` atribuía a
+  «v7+» la API encadenada (`createAll`, `deleteAndCount`, `updateAll`) y
+  citaba `createAndCount`/`updateAndCount`. En el upstream esos nombres solo
+  aparecen en `prisma-postgres-upgrade` y `prisma-mongodb-upgrade`
+  (`references/client-api-mapping.md`), que describen el cliente de **Prisma
+  8**; las referencias 7.9.1 copiadas usan los nombres clásicos, y
+  `createAndCount`/`updateAndCount` no existen. Releases de `prisma/prisma`
+  consultados: `omit` preview en 5.13.0 (global 5.16.0) y GA en 6.2.0;
+  `createManyAndReturn` 5.14.0 y `updateManyAndReturn` 6.2.0, ambos en
+  PostgreSQL, CockroachDB y SQLite.
+- **Decisión 3 — Sin `npx` a ciegas en la propia skill.** `npx prisma
+  --version` descargaría y ejecutaría el paquete si no está instalado, lo que
+  `web/SKILL.md` prohíbe; se sustituye por `package.json`/lockfile o
+  `npx --no-install prisma --version`.
+- **Proceso:** la adopción entró sin PR ni entrada aquí; `gardening.md` pide
+  ambas. Esta entrada la registra a posteriori; la corrección sí entra por PR.
+- **Pendiente para el próximo ciclo:** `web/references/motion-standards.md` y
+  `charli-design/references/motion.md` repiten las mismas cifras (ease-out en
+  entradas, nunca ease-in, pulsación 100-160 ms, popovers 150-250 ms, diálogos
+  hasta 500 ms). No se contradicen y el router separa producir (`web-animation`,
+  `charli-design`) de auditar (`review-animations.md`), pero son dos fuentes del
+  mismo dato: decidir cuál manda.
+- **Sin reparos:** `react-next` (módulo interno, carga bajo demanda, detecta el
+  stack en `package.json` antes de aplicar reglas).
+
 ## 2026-12-08 — Primer ritual de actualización de modelo: el harnés encoge
 
 - **Detonante:** el operador preguntó qué sentido tiene el esfuerzo del harnés

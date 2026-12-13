@@ -42,5 +42,28 @@ una versión. Se les añadió una cabecera de procedencia.
 - No se ejecutó código de las skills ni se instalaron paquetes.
 - No se probó una migración real 6→7.
 - La guía v6 se apoya en la API pública estable; ante una duda de versión,
-  `npx prisma --version` y los tipos generados mandan.
+  `package.json`/lockfile y los tipos generados mandan (`npx --no-install
+  prisma --version` si hace falta ejecutar algo; nunca `npx` a ciegas).
 - MIT permite adaptar y redistribuir conservando aviso de copyright y licencia.
+
+## Revisión 2026-12-13
+
+Revisión general del harnés tras la adopción (ver `knowledge/decisions.md`):
+
+- `SKILL.md`, `version-differences.md` y `upgrade-6-to-7.md` dejan de citar un
+  proyecto concreto («el portafolio», `^6.11.1`, `next.config.ts`): la skill
+  vive en `core` y la adopta cualquier agente, así que ahora pide leer la
+  versión en `package.json` y solo aplica la guía en 6.x; en 7/8 sirve para no
+  mezclar APIs.
+- Corrección factual: los métodos encadenados (`createAll`, `deleteAndCount`,
+  `updateAll`…) pertenecen al cliente de **Prisma 8**, no a v7. El upstream los
+  documenta en `prisma-postgres-upgrade` y `prisma-mongodb-upgrade`
+  (`references/client-api-mapping.md`); las referencias 7.9.1 usan los nombres
+  clásicos. Los nombres `createAndCount`/`updateAndCount` no existen en el
+  upstream y se retiran.
+- Fechas verificadas en los releases de `prisma/prisma`: `omit` preview en
+  5.13.0 (global en 5.16.0) y GA en 6.2.0; `createManyAndReturn` en 5.14.0 y
+  `updateManyAndReturn` en 6.2.0, ambos en PostgreSQL, CockroachDB y SQLite.
+- Las comprobaciones de versión ya no proponen `npx prisma --version` (podría
+  descargar y ejecutar el paquete): `package.json`/lockfile o
+  `npx --no-install`.

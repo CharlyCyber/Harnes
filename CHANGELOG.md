@@ -2,6 +2,22 @@
 
 ## Sin publicar
 
+- **Revisión general tras la adopción del 12-12: `prisma` neutral de proyecto
+  y una corrección factual.** La skill `prisma` (en `core`) citaba un proyecto
+  concreto («el portafolio», `^6.11.1`, `next.config.ts`) y ordenaba no aplicar
+  v7/v8; en un proyecto que ya esté en Prisma 7 eso es la instrucción contraria.
+  Ahora pide leer la versión en `package.json`, aplica la guía solo en 6.x y en
+  7/8 sirve para no mezclar APIs. Corrección: la API encadenada
+  (`createAll`, `deleteAndCount`, `updateAll`) es del cliente de **Prisma 8**,
+  no de v7, según el propio upstream; `createAndCount`/`updateAndCount` no
+  existen y se retiran. Fechas de `omit` (preview 5.13, GA 6.2) y soporte de
+  `updateManyAndReturn` (también SQLite) verificadas en los releases de
+  `prisma/prisma`. Las comprobaciones de versión dejan de usar `npx prisma
+  --version` (`npx --no-install` o `package.json`). Se verificó además que las
+  78 reglas de `react-next`, las tres referencias de `prisma` y
+  `motion-standards.md` son copias byte a byte de sus commits upstream. Entrada
+  en `knowledge/decisions.md`.
+
 - **Dos adopciones auditadas: Prisma 6 y revisión de motion; React/Next como módulo interno.**
   `react-next` se integra como **módulo interno de `web`** (`internal_skills`),
   igual que `web-animation`: copia verbatim 70 reglas de rendimiento y 8 de

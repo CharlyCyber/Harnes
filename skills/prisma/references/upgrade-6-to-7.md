@@ -3,8 +3,9 @@
 > Condensado de `prisma/skills` → `prisma-upgrade-v7` @ `4d24bca` (MIT).
 > **No ejecutes este plan por iniciativa propia.** Requiere que el usuario pida
 > la migración, una rama de trabajo y verificación de migraciones y tipos.
-> En este repo el cambio afecta a `prisma/schema.prisma`, `package.json`,
-> imports del cliente y posiblemente `next.config.ts`.
+> En un proyecto típico el cambio afecta a `prisma/schema.prisma`,
+> `package.json`, los imports del cliente y, en Next.js, posiblemente
+> `next.config.*`.
 
 ## Requisitos
 
