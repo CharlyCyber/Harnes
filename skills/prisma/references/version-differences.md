@@ -33,12 +33,13 @@
   de opciones por llamadas encadenadas (`findMany({ where })` →
   `.where({...}).all()`, `findUnique({ where: { id } })` → `.first({ id })`,
   `createMany({ data })` → `.createAll([...])`, `updateMany`/`deleteMany` →
-  `.where({...}).updateAll()`/`.deleteAll()` o `.deleteAndCount()`). Fuente:
-  `prisma-postgres-upgrade/references/client-api-mapping.md` y
-  `prisma-mongodb-upgrade/references/client-api-mapping.md` del upstream.
+  `.where({...}).updateAll()`/`.deleteAll()` o `.deleteAndCount()`).
   **En v6 y también en v7 siguen los nombres clásicos** (`createMany`,
-  `updateMany`, `deleteMany`): las referencias 7.9.1 copiadas en esta skill los
-  usan.
+  `updateMany`, `deleteMany`). Evidencia en `prisma/skills @ 4d24bca`: la tabla
+  de `prisma-postgres-upgrade/references/client-api-mapping.md` se titula
+  «Prisma ORM 6 / 7 → Prisma 8» (agrupa 6 y 7 en la columna de origen), y
+  `prisma-client-api/references/model-queries.md` (versión 7.9.1) documenta
+  `createMany`/`updateMany`/`deleteMany` con los nombres clásicos.
 - **`omit`**: preview desde 5.13 (`omitApi`; global desde 5.16), GA desde
   **6.2**. Disponible en cualquier 6.2+.
 - **`createManyAndReturn`**: desde 5.14 (Postgres, CockroachDB, SQLite).

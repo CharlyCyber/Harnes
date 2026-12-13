@@ -15,12 +15,14 @@ description: >
 > **Cubre Prisma ORM 6.x.** Antes de proponer nada, lee la versión real del
 > proyecto en `package.json` (`prisma` y `@prisma/client`) o en el lockfile; si
 > necesitas ejecutar algo, `npx --no-install prisma --version` usa el binario
-> local y no descarga nada. En 6.x el proyecto usa `prisma-client-js`,
-> `@prisma/client` y `new PrismaClient()`: no introduzcas APIs de v7/v8. Si el
-> proyecto ya está en 7 u 8, no apliques esta guía a ciegas: usa
-> `references/version-differences.md` para no mezclar APIs, apóyate en los
-> tipos generados y en la documentación de esa versión (p. ej. vía `context7`)
-> y migra solo bajo petición (`references/upgrade-6-to-7.md`).
+> local y no descarga nada. En 6.x, confirma el generador en `schema.prisma`
+> (habitualmente `prisma-client-js`, import desde `@prisma/client` y
+> `new PrismaClient()`) y no introduzcas APIs de v7/v8; migrar a 7 es otra
+> tarea, solo bajo petición (`references/upgrade-6-to-7.md`). Si el proyecto
+> ya está en 7 u 8, no apliques esta guía a ciegas: usa
+> `references/version-differences.md` para no mezclar APIs y apóyate en los
+> tipos generados y en la documentación de esa versión (p. ej. vía
+> `context7`).
 
 ## Cuándo se aplica
 
@@ -97,7 +99,11 @@ Opciones de consulta: `where`, `select`, `include`, `omit` (GA desde 6.2),
 
 ## Migraciones y seguridad
 
-- Local: `npx prisma migrate dev`. Producción/CI: `npx prisma migrate deploy`.
+- Ejecuta siempre la CLI local del proyecto (sus scripts de `package.json` o
+  `npx --no-install prisma …`); un `npx prisma` sin `--no-install` puede bajar
+  y ejecutar otra versión mayor de la CLI sobre tu esquema.
+- Local: `npx --no-install prisma migrate dev`. Producción/CI:
+  `npx --no-install prisma migrate deploy`.
 - `prisma db push` solo para prototipos; no sustituye migraciones versionadas.
 - **Nunca ejecutes `migrate reset`, `db push --force-reset` ni
   `db push --accept-data-loss` sin consentimiento explícito del usuario,

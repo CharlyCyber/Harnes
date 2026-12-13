@@ -64,6 +64,6 @@ Revisión general del harnés tras la adopción (ver `knowledge/decisions.md`):
 - Fechas verificadas en los releases de `prisma/prisma`: `omit` preview en
   5.13.0 (global en 5.16.0) y GA en 6.2.0; `createManyAndReturn` en 5.14.0 y
   `updateManyAndReturn` en 6.2.0, ambos en PostgreSQL, CockroachDB y SQLite.
-- Las comprobaciones de versión ya no proponen `npx prisma --version` (podría
-  descargar y ejecutar el paquete): `package.json`/lockfile o
-  `npx --no-install`.
+- Ningún comando de la skill usa ya `npx prisma` sin `--no-install` (podría
+  descargar y ejecutar otra versión mayor de la CLI): versión por
+  `package.json`/lockfile; `generate`/`migrate` con la CLI local.

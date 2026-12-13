@@ -4,8 +4,8 @@
 > **No ejecutes este plan por iniciativa propia.** Requiere que el usuario pida
 > la migración, una rama de trabajo y verificación de migraciones y tipos.
 > En un proyecto típico el cambio afecta a `prisma/schema.prisma`,
-> `package.json`, los imports del cliente y, en Next.js, posiblemente
-> `next.config.*`.
+> `package.json`, `tsconfig.json`, un `prisma.config.ts` nuevo, los imports del
+> cliente y, en Next.js, posiblemente `next.config.*`.
 
 ## Requisitos
 
@@ -55,8 +55,9 @@
    ```
 
 9. **Helpers**: `Prisma.validator()` → `satisfies Prisma.UserSelect`.
-10. **Generar y probar**: `npx prisma generate`, `npx prisma migrate dev`,
-    build, tests y una consulta de lectura real.
+10. **Generar y probar**: `npx --no-install prisma generate`,
+    `npx --no-install prisma migrate dev`, build, tests y una consulta de
+    lectura real.
 
 ## Cambios que rompen
 
