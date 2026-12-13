@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+- **`prisma` eliminada del canon.** Decisión del operador tras la revisión
+  general: había entrado en `core` el 2026-12-12 sin fallo registrado que la
+  justificara y acoplada a un proyecto concreto. `core` vuelve a 10 skills y
+  `all` a 14; `react-next` y las referencias de motion se mantienen. La
+  documentación versionada de Prisma la da `context7` bajo demanda; lo
+  específico de un proyecto va en su `AGENTS.md`. Contenido recuperable en el
+  historial (`e98985e`, `skills/prisma/`).
+
 - **Revisión general tras la adopción del 12-12: `prisma` neutral de proyecto
   y una corrección factual.** La skill `prisma` (en `core`) citaba un proyecto
   concreto («el portafolio», `^6.11.1`, `next.config.ts`) y ordenaba no aplicar

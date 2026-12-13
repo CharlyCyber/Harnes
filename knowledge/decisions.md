@@ -1,5 +1,24 @@
 # Registro de Decisiones
 
+## 2026-12-13 — `prisma` sale del canon
+
+- **Detonante:** tras la revisión general y la explicación de para qué sirve
+  cada pieza añadida el 12-12, el operador ordenó eliminar `prisma`.
+- **Por qué encaja con el trinquete:** la skill entró en `core` sin un fallo
+  registrado en `failures.md` que la trajera; la justificación aceptada el
+  mismo día (deriva de versión 6↔7/8) era plausible pero no observada, y la
+  pieza nació acoplada a un proyecto concreto. Estar en `core` es contexto en
+  todas las sesiones de todos los agentes; sin fallo que lo pague, sobra.
+- **Qué la sustituye:** nada en el canon. La referencia versionada de Prisma
+  (6, 7 u 8) la entrega `context7` bajo demanda; la versión exacta y los
+  scripts peligrosos de cada proyecto (`migrate reset`, `--force-reset`)
+  pertenecen al `AGENTS.md` de ese proyecto, no al harnés.
+- **Alcance:** `skills/prisma/` eliminada, fuera de `core` en
+  `sync/targets.json` (`all` se deriva), conteos en `README.md` y
+  `skills/REGISTRO.md` (14 públicas, `core` 10), fila en «Retiradas y
+  dormidas». `react-next` y `review-animations`/`motion-standards` no cambian.
+  Contenido recuperable en `e98985e`.
+
 ## 2026-12-13 — Revisión de la adopción del 12-12: Prisma 6 se vuelve neutral de proyecto
 
 - **Detonante:** el operador añadió el 2026-12-12 (`8ea62ac`, push directo a
