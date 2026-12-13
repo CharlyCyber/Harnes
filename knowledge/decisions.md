@@ -18,8 +18,8 @@
   `all` 14 sin cambios; los corpus cuelgan del router de `web` o de
   `security-audit` y se cargan bajo demanda, así que el presupuesto de
   descripciones que ve el agente no crece. La única pieza siempre cargada es
-  la viñeta de interrogatorio de `global.md` (~600 caracteres más por sesión
-  en todos los agentes): es lo que se revisa el 2027-01-12.
+  la viñeta de interrogatorio de `global.md` (766 caracteres medidos, en todas
+  las sesiones de todos los agentes): es lo que se revisa el 2027-01-12.
 - **Interrogatorio automático:** se descartó dispararlo en el refresh o al
   abrir sesión (ruido en fixes y tareas claras). La regla se activa por
   decisiones abiertas, cada pregunta lleva respuesta recomendada y «sin
