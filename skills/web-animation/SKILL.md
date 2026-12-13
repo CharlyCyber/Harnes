@@ -1,6 +1,6 @@
 ---
 name: web-animation
-description: Animación web con Framer Motion (React) y GSAP (universal). Cubre motion components, timelines, scroll-triggered, layout transitions, stagger, y principios de motion design.
+description: Animación web con Framer Motion (React) y GSAP (universal). Cubre motion components, timelines, scroll-triggered, layout transitions, stagger, y principios de motion design. Incluye la referencia oficial de GSAP (core, timeline, ScrollTrigger, plugins, utils, React, rendimiento, frameworks) en references/gsap/.
 ---
 
 # Web Animation
@@ -96,6 +96,15 @@ Performance: usar `useMotionValue` + `useTransform` en vez de `useState` para co
 ---
 
 ## GSAP
+
+Lo de abajo es el resumen operativo. Para la API completa y actual carga **una**
+referencia oficial de `references/gsap/` (ver su `README.md`): `gsap-scrolltrigger.md`
+para pin/scrub/snap y convivencia con Lenis o ScrollSmoother, `gsap-plugins.md`
+para SplitText/Flip/Draggable/MorphSVG, `gsap-react.md` para `useGSAP` y
+`gsap.context()`, `gsap-performance.md` antes de optimizar, `gsap-core.md` o
+`gsap-timeline.md` para dudas de API. Son copias verbatim de GreenSock (MIT);
+todos los plugins son gratuitos. Si el canon de marca o `motion-standards.md`
+fijan otro valor, manda el canon.
 
 ### Core Methods
 

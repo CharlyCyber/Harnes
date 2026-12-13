@@ -2,6 +2,22 @@
 
 ## Sin publicar
 
+- **Fusiones del estudio de skills populares (2026-12-13), sin skills públicas
+  nuevas.** Regla global de interrogatorio previo por decisiones abiertas en
+  `instructions/global.md` (método de `grill-me`, sin skill ni invocación
+  manual; `web/references/preflight-test.md` la aplica al dominio web).
+  `web-animation` incorpora la referencia oficial de GSAP (`references/gsap/`,
+  8 archivos verbatim de GreenSock, MIT). `web` incorpora
+  `references/interface-guidelines.md` (104 reglas de Vercel, salida
+  `archivo:línea`; nueva fila del router para revisar UI/accesibilidad),
+  `references/agent-browser.md` (CLI opcional detectada en el test de entorno,
+  nunca instalada por Harnés; reparto documentado en `chrome-devtools-mcp`) y
+  `references/growth/` (SEO, JSON-LD, CRO y analítica de marketingskills, MIT;
+  nueva fila del router). `security-audit` incorpora revisión diferencial,
+  `fp-check` y auditor de cadena de suministro de Trail of Bits (CC BY-SA 4.0
+  en su carpeta; el auditor es opt-in con red). Procedencia en
+  `skills/REGISTRO.md`, `web/references/provenance.md` y los `README.md` de
+  cada corpus; decisión y revisión a 30 días en `knowledge/decisions.md`.
 - **`prisma` eliminada del canon.** Decisión del operador tras la revisión
   general: había entrado en `core` el 2026-12-12 sin fallo registrado que la
   justificara y acoplada a un proyecto concreto. `core` vuelve a 10 skills y

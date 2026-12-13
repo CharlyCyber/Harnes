@@ -1,0 +1,22 @@
+Licencia declarada: MIT
+Fuente: https://github.com/vercel-labs/agent-skills
+Commit: 18e8440f8e9eebe072fe1617bf19af957e942a97
+Fecha de consulta: 2026-12-12
+
+El repositorio declara "MIT" en README.md, sección "## License" (línea 216),
+pero NO incluye un archivo LICENSE en la raíz ni en las carpetas de skills.
+Este archivo registra la declaración; no sustituye al texto de licencia
+original ni fija el titular del copyright.
+
+Declaración literal del README:
+
+    ## License
+
+    MIT
+
+Enlace: https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/README.md#license
+
+Implicación: MIT permite usar, copiar, modificar y redistribuir conservando el
+aviso de copyright y la licencia. Al no existir archivo LICENSE, el titular no
+está explicitado. Para redistribución externa al harnés, conviene pedir a
+Vercel la aclaración o añadir el texto MIT estándar con su titular.

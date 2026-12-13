@@ -11,6 +11,7 @@ description: "Auditoría de seguridad read-only de webs y apps (incluidas las vi
 
 - **Auto:** al terminar de construir o antes de desplegar cualquier sitio web/app.
 - **Bajo demanda:** "audita seguridad", "revisa seguridad", "checklist de seguridad", "security review", "¿estoy afectado por el CVE X?" de `<proyecto>`.
+- **Alcance = un cambio** ("revisa este PR / diff / rama por seguridad"): no corras los 5 pasos sobre todo el repo; aplica la revisión diferencial de `references/trailofbits/differential-review/` y el triage del paso 4.
 
 ## Reglas duras (siempre)
 
@@ -25,7 +26,7 @@ description: "Auditoría de seguridad read-only de webs y apps (incluidas las vi
 1. **Alcance** → confirmar ruta, si es código propio y dónde van los informes (por defecto, temp del sistema, fuera del proyecto).
 2. **Escaneo** → `nfaudit scan` offline.
 3. **Checklist 19 puntos** → `audit.py`; para el historial completo alcanzable, `scripts/history_scan.py` (no imprime valores; cuenta binarios omitidos, que no equivalen a limpios).
-4. **Triage y revisión manual** → separar confirmed / needs-review / preventive y leer el código de los puntos P1, P5 y P12–P19.
+4. **Triage y revisión manual** → separar confirmed / needs-review / preventive y leer el código de los puntos P1, P5 y P12–P19; cada `suspected` pasa por `fp-check` antes del informe.
 5. **Informe y arreglos** → informe con los 19 puntos + secciones por estado; arreglos solo con aprobación, y re-escanear después.
 
 ## Paso 2 — Escáner profundo (`nfaudit`)
@@ -94,6 +95,8 @@ Ordena los hallazgos así: `confirmed` → `suspected` high/critical → el rest
 
 **No merece la pena reportar:** DoS por peticiones pesadas, falta de rate limit (salvo que proteja login/OTP), open redirect sin fuga de token, hallazgos en tests/fixtures/docs/generados, y secretos que son placeholders obvios o claves públicas por diseño (Supabase anon, Firebase web config, Stripe publishable) — para esas, revisa las reglas del servidor (RLS, security rules).
 
+**Verifica antes de reportar.** Ningún `suspected` entra en el informe sin veredicto: sigue `references/trailofbits/fp-check/README.md` (TRUE/FALSE POSITIVE con evidencia reproducible: línea, comando o prueba; patrones habituales de falso positivo en sus `references/`). Si el alcance era un diff, el radio de impacto y el pase adversarial vienen de `references/trailofbits/differential-review/`.
+
 **Revisión manual (P1, P5, P12–P19):**
 
 | Punto | Cómo verificar | Cómo arreglar |
@@ -149,10 +152,11 @@ No cubierto: infraestructura, flujo de pago, versión real del runtime en el ser
 
 - Las reglas de patrón son por línea, no análisis de flujo de datos: habrá falsos positivos y omisiones.
 - La lista local de avisos es pequeña y fechada (`data/known-advisories.json` → `updated`); para cobertura real usa `--osv`.
+- Cadena de suministro a fondo (árbol completo del lockfile, upstreams abandonados, scorecard, scripts de instalación): `references/trailofbits/supply-chain-risk-auditor/` con sus `scripts/`. Es **opt-in con red** (OSV, deps.dev, npm, PyPI, GitHub): explica qué se consulta, espera el OK y escribe la salida fuera del proyecto; sin autorización, se declara no cubierto.
 - No ve la versión real del runtime en el servidor, ni el WAF, ni la red, ni la configuración cloud.
 - No sustituye un pentest: cubre lo conocido, no bugs desconocidos.
 - La validación de RLS/authz (P14–P17) es semi-automática por naturaleza: la guía obliga a probar, no a leer y asumir.
 
 ## Procedencia
 
-Motor `nfaudit` y referencias: [notfound404es/notfound-security-audit](https://github.com/notfound404es/notfound-security-audit) @ `c5d7c0e`, licencia MIT (`LICENSE-upstream`). El checklist de 19 puntos y `scripts/audit.py` son propios del harnés CHARLI.
+Motor `nfaudit` y referencias: [notfound404es/notfound-security-audit](https://github.com/notfound404es/notfound-security-audit) @ `c5d7c0e`, licencia MIT (`LICENSE-upstream`). El checklist de 19 puntos y `scripts/audit.py` son propios del harnés CHARLI. Revisión diferencial, `fp-check` y auditor de cadena de suministro: [trailofbits/skills](https://github.com/trailofbits/skills) @ `c8b882174a4a`, licencia CC BY-SA 4.0 (`references/trailofbits/LICENSE-CC-BY-SA-4.0.txt`; esa carpeta y sus derivados conservan esa licencia). Detalle en `references/trailofbits/README.md`.

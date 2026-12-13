@@ -22,11 +22,14 @@ Si dudas, haz el test; nunca pidas permiso para un test ligero.
 
 ## Formato del test
 
-Un solo mensaje con las partes necesarias. Numera las preguntas y permite
-responder en corto (`1a, 2 editorial, 5: tailwind existente`). Deduce lo que el
+Es la regla global de interrogatorio previo aplicada al dominio web. Un solo
+mensaje con las partes necesarias. Numera las preguntas y permite responder en
+corto (`1a, 2 editorial, 5: tailwind existente`); cada pregunta lleva tu
+respuesta recomendada, redactada para que un «sí» la acepte. Deduce lo que el
 repo o el encargo ya respondan y **no lo preguntes** (lee `package.json`, el
-lockfile, la config, la guía de marca si existe). Ofrece defaults razonables
-("si no dices breakpoints, uso los estándar"). Guarda las respuestas en
+lockfile, la config, la guía de marca si existe): los hechos los averiguas tú.
+Si una respuesta abre decisiones nuevas, haz otra ronda corta en vez de
+asumirlas; no construyas hasta que el usuario confirme. Guarda las respuestas en
 `brief.md` dentro de la carpeta del proyecto para trazabilidad.
 
 ## A. Test de tipo y estilo web
@@ -103,10 +106,12 @@ deploy o sobre screenshots? · ¿Quién aprueba y para cuándo?
 
 Comprueba y reporta en pocas líneas: runtime (`node --version`, gestor de
 paquetes por lockfile: pnpm/yarn/npm/bun), framework del proyecto (`package.json`),
-`git status` breve, navegador disponible (Chrome/Chromium), MCP de navegador
-(`chrome-devtools-mcp`) u otra vía de verificación real, espacio en disco. Lo
-que falte degrada el plan y se declara; **no instales ni actualices nada sin
-autorización**.
+`git status` breve, navegador disponible (Chrome/Chromium), CLI
+`agent-browser --version` (si existe, es la vía preferida para interacción y
+QA: `agent-browser.md`), MCP de navegador (`chrome-devtools-mcp`) u otra vía de
+verificación real, espacio en disco. Lo que falte degrada el plan y se declara;
+**no instales ni actualices nada sin autorización** (tampoco `agent-browser`:
+propón el comando y espera el OK).
 
 ## C. Test de render (probe)
 

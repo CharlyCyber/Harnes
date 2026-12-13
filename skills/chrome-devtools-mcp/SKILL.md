@@ -42,6 +42,7 @@ Algunas categorías son opt-in y no aparecerán si el servidor no se inicia con 
 
 ## Cuándo NO usarlo
 
+- Flujos de interacción largos (login, formularios, QA exploratorio paso a paso) cuando la CLI `agent-browser` está instalada: sus snapshots del árbol de accesibilidad con refs `@eN` gastan mucho menos contexto que las herramientas MCP; guía en `skills/web/references/agent-browser.md`. Este MCP queda para red, rendimiento, consola y memoria.
 - Tareas simples de scraping (usar Playwright MCP o Firecrawl)
 - Necesitas interacción con navegadores no-Chromium (Firefox, Safari)
 - Solo necesitas navegar sin debugging (Playwright MCP es más liviano)

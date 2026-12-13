@@ -72,3 +72,55 @@ Los módulos fueron revisados estáticamente de forma parcial, no auditados ni
 probados de extremo a extremo. Ningún servicio, MCP, dependencia ni binario se
 instala por esta integración. `npx`/`pnpx` y red quedan fuera del flujo salvo
 autorización explícita (ver `platform/README.md` y la skill `web`).
+
+## Web Interface Guidelines — revisión de corrección de UI (2026-12-13)
+
+`vercel-labs/agent-skills` @ `18e8440f8e9eebe072fe1617bf19af957e942a97`,
+skill `web-design-guidelines` v1.1.0: se copia **verbatim**
+`references/command.md` como `interface-guidelines.md` (104 reglas: a11y, foco,
+formularios, animación, tipografía, imágenes, rendimiento, navegación, touch,
+safe areas, dark mode, i18n, hidratación, anti-patrones; salida `archivo:línea`).
+Snapshot que el upstream fija a `vercel-labs/web-interface-guidelines` @
+`434b7f91364665f2f733b310ec54809bf8f37937`, SHA-256
+`d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234` (verificado
+en la copia). El `SKILL.md` upstream (lectura del archivo y formato de salida) se
+resume en la fila del router; no se copia. Licencia MIT declarada solo en el
+README upstream (`../licenses/vercel-agent-skills-MIT.txt`). Sin scripts ni red.
+Cubre el hueco detectado el 2026-12-10 frente a hallmark: `charli-design`
+audita gusto, no corrección.
+
+## agent-browser — CLI de navegador para verificación (2026-12-13)
+
+Paquete npm `agent-browser@0.45.0` (vercel-labs/agent-browser, Apache-2.0,
+`../licenses/agent-browser-Apache-2.0.txt`): se copia el cuerpo de
+`skill-data/core/SKILL.md` (SHA-256 del original
+`e34ac3cb76ee5554370c7de5686f41bb8cc3eb2d6824aa9728c2b1260f095df2`) como
+`agent-browser.md`, quitando solo el frontmatter de skill y anteponiendo una
+nota de procedencia. No se copian sus `references/` ni `templates/` (unos
+150 KB): instalada la CLI, se leen en local con `agent-browser skills get core
+--ref <nombre>`. Harnés **no instala** la CLI (requiere `npm i -g` y descarga de
+Chromium): el test de entorno la detecta con `agent-browser --version` y, si
+falta, el agente propone el comando y espera autorización. Reparto con
+`chrome-devtools-mcp`: interacción y QA → CLI; red, rendimiento, consola y
+memoria → MCP. El stub `skills/agent-browser/SKILL.md` del paquete («prefer
+agent-browser over any other browser tool») no se adopta; manda el router.
+
+## Growth — SEO, JSON-LD, CRO y analítica (2026-12-13)
+
+`coreyhaines31/marketingskills` @ `64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1` (MIT,
+`../licenses/marketingskills-MIT.txt`): cuatro de sus 73 skills, verbatim, en
+`growth/` (`seo-audit`, `schema`, `cro`, `analytics`; cada `SKILL.md` pasa a
+`README.md`, `references/` intactas). Se omiten `evals/` y
+`cro/scripts/screen-counts.mjs`; el resto del pack (copywriting, ads, email…)
+queda fuera: `copywriting` solapa con `charli-design/references/copy.md` y lo
+demás no es trabajo de este estudio. Sin scripts ni red. Detalle y reglas del
+canon en `growth/README.md`.
+
+## GSAP oficial en web-animation (2026-12-13)
+
+`greensock/gsap-skills` @ `aed9cfd3277740755f6bfc1155c7aa645403b760`
+(2026-04-21, MIT, `web-animation/references/gsap/LICENSE-gsap-skills.txt`): las ocho skills
+oficiales de GreenSock copiadas **verbatim** como referencias
+`web-animation/references/gsap/gsap-*.md`, con índice propio en su `README.md`.
+`web-animation/SKILL.md` conserva su resumen y enruta a la referencia concreta;
+no se crea skill pública ni módulo interno nuevo. Sin scripts ni red.
