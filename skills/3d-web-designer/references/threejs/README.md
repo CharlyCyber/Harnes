@@ -46,3 +46,23 @@ las secciones «Common Mistakes» te dicen qué cambió.
   de craft de motion salen de `../../../web/references/motion-standards.md`.
 - Para un mundo 3D conducido por scroll (varias composiciones en una sola
   escena viva), sigue `../scroll-worlds/README.md`; esta carpeta es la API.
+
+## Erratas detectadas (el cuerpo upstream no se toca)
+
+- `threejs-asset-pipeline.md`: los comandos `npx @gltf-transform/cli …` van
+  sin versión. Usa `npx @gltf-transform/cli@4.5 …` (la API documentada) o el
+  binario ya instalado en el proyecto, y solo con autorización.
+- `threejs-interaction.md` §DragControls: `event.object.material.emissive?.set(…)`
+  falla cuando `material` es `undefined` (grupos con `transformGroup`); escribe
+  `event.object.material?.emissive?.set(…)` en `dragstart` y `dragend`.
+- `threejs-fundamentals.md` §limpieza: el `dispose` de ejemplo no recorre las
+  texturas guardadas en `ShaderMaterial.uniforms` ni normaliza
+  `mesh.material` como array (mallas multimaterial). Amplíalo al copiarlo.
+
+Comprobado contra el código de three r186 y **correcto** tal cual (no lo
+«corrijas»): `import * as MikkTSpace from "three/addons/libs/mikktspace.module.js"`
+(el módulo exporta `ready`, `isReady` y `generateTangents` con nombre y
+`BufferGeometryUtils` los lee del espacio de nombres); `MeshDepthMaterial` y
+`MeshDistanceMaterial` no tienen clase node en `src/materials/nodes`; en R3F
+`position={{ x, y, z }}` lanza porque `Object3D` define `position` sin
+`writable`.

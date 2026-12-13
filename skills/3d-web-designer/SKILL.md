@@ -258,7 +258,7 @@ de mundo por scroll están vendorizados y se cargan solo cuando toca:
 | Necesidad | Carga |
 |---|---|
 | Cualquier código three.js o R3F: escena, luces, materiales, texturas, shaders, postprocesado, carga glTF, rendimiento, drei | `references/threejs/README.md` y de ahí **un** archivo (`threejs-<tema>.md`). Son las skills de cloudai-x verbatim, apuntan a three **r186** (R3F 9.8, drei 10.7) e incluyen «Common Mistakes» con las migraciones desde r160: léelas antes de reutilizar código de memoria. |
-| Experiencia 3D conducida por scroll: una escena persistente cuyas cámara, luz, atmósfera, objetos y copy cambian por capítulos | `references/scroll-worlds/README.md` (método de Meng To: biblia del mundo, ledger de escenas, conductor scroll→estado, cámara como cinematografía, carga progresiva, QA) y su `references/scroll-conductor.js` portable. Si solo hay una escena sin viaje por scroll, no lo cargues. |
+| Experiencia 3D conducida por scroll: una escena persistente cuyas cámara, luz, atmósfera, objetos y copy cambian por capítulos | `references/scroll-worlds/README.md` (método de Meng To: biblia del mundo, ledger de escenas, conductor scroll→estado, cámara como cinematografía, carga progresiva, QA) y su conductor portable `references/scroll-worlds/references/scroll-conductor.js`. Si solo hay una escena sin viaje por scroll, no lo cargues. |
 
 Regla fija: React Three Fiber solo en proyectos React; en DOM vanilla, three
 vanilla. Comprueba la versión de `three` del proyecto antes de aplicar un

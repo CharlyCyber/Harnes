@@ -31,7 +31,7 @@ Se omiten `demo/` y `agents/openai.yaml` (andamiaje de plugin).
   `../../../charli-design/references/motion.md`; `scroll-scrubbed-visual-sequence`
   (vídeo o secuencia de imágenes scrubada por scroll) → `../../../web-animation/SKILL.md`
   (ScrollTrigger `scrub` sobre `currentTime` o fotogramas; guía nativa en
-  `references/platform/ui-behaviors/scrollytelling.md`). No las busques ni las
+  `../../../web-animation/references/platform/ui-behaviors/scrollytelling.md`). No las busques ni las
   descargues.
 - Dirección de arte: en proyectos CHARLI manda `charli-design` (marca, tipo,
   motion); en proyectos de cliente, su identidad. Kage es ejemplo de nivel, no
@@ -44,3 +44,39 @@ Se omiten `demo/` y `agents/openai.yaml` (andamiaje de plugin).
   upstream se declaran en el brief y se miden, no se suponen.
 - El proyecto externo que cita el upstream (`oso95/scroll-world`) es solo
   referencia de lectura; no se clona en automático.
+
+## Erratas detectadas (el cuerpo upstream no se toca)
+
+Contrastadas con `../threejs/` (three r186) o con el propio conductor; al
+copiar código al proyecto, aplica la corrección.
+
+- `references/realtime-architecture.md`: `PCFSoftShadowMap` (deprecado en
+  r182; usa `PCFShadowMap`) y `clock.getDelta()` (`THREE.Clock` deprecado en
+  r183; usa `THREE.Timer` con `timer.update()` antes de `getDelta()`), ver
+  `../threejs/threejs-lighting.md` y `threejs-fundamentals.md`. Duplicar la UV
+  en `uv2` no activa el AO map: `Texture.channel` es 0 (`uv`) por defecto desde
+  r151, fija `aoMap.channel` al canal real. Un HDR equirectangular cargado se
+  asigna directo con `EquirectangularReflectionMapping` (el renderer genera el
+  PMREM); reserva `PMREMGenerator` para entornos generados por escena. Las
+  rutas fijas de decodificadores (`/draco/`, `/basis/`) solo funcionan si el
+  proyecto publica esos archivos; si no, 404. La ventana de prefetch debe
+  partir de `state.index` acotado y filtrar índices fuera de rango.
+- `references/world-bible.md` §capítulos: el ejemplo usa `p`/`t` donde el
+  contrato y el constructor de curva leen `position`/`target`.
+- `references/scroll-conductor.js` (verbatim): las anclas usan `offsetTop`
+  (relativo al `offsetParent`, no al documento: con secciones anidadas o
+  posicionadas usa `getBoundingClientRect().top + scrollY`); la reparación de
+  +1 px puede superar el scroll máximo cuando hay poco recorrido; el
+  `ResizeObserver` no ve desplazamientos sin cambio de tamaño (añade una señal
+  de layout que llame a `measure()`), y `measure()` no recalcula `exact` ni el
+  capítulo activo hasta el siguiente evento de scroll.
+- `references/kage-anatomy.md`: `activeChapter` cambia a mitad de segmento
+  mientras el conductor usa `Math.floor(exact)`; elige una política y aplícala
+  a raíl y primer plano. El «bundled demo» que cita no está vendorizado.
+- `build-threejs-scroll-worlds.md`: en modo `prefers-reduced-motion` el
+  ejemplo sigue interpolando progreso fraccional (redondea el progreso de
+  render y conserva el exacto para navegación); `scrollWeight` no lo consume el
+  conductor, mapéalo en los anchors o en `progressFromScroll` si lo usas.
+- `references/quality-and-qa.md` §diagnóstico: una mejora al bajar el DPR
+  demuestra coste de fill rate, no de sombras (la resolución del shadow map es
+  independiente); usa el toggle de sombras para medirlas.
