@@ -2,6 +2,60 @@
 
 Estado: **14 skills públicas**; `core` activa 10, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## web-animation — referencia oficial GSAP (2026-12-13)
+
+`greensock/gsap-skills` @ `aed9cfd3277740755f6bfc1155c7aa645403b760`
+(2026-04-21, MIT): las ocho skills oficiales de GreenSock (`gsap-core`,
+`gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`,
+`gsap-react`, `gsap-performance`, `gsap-frameworks`) copiadas **verbatim** en
+`web-animation/references/gsap/` con índice propio y licencia. `web-animation`
+enruta a la referencia concreta; su resumen de GSAP (~30 líneas) se conserva.
+Sin skill pública ni módulo interno nuevo, sin scripts ni red. Detonante: el
+estudio de skills populares del 2026-12-13 (`knowledge/decisions.md`).
+
+## web — Web Interface Guidelines, agent-browser y growth (2026-12-13)
+
+- `references/interface-guidelines.md`: `vercel-labs/agent-skills` @
+  `18e8440f8e9eebe072fe1617bf19af957e942a97`, skill `web-design-guidelines`
+  v1.1.0, `references/command.md` con cuerpo verbatim tras una cabecera de
+  procedencia y erratas (SHA-256 del cuerpo `d246b026…` verificado;
+  MIT declarada en README upstream, `web/licenses/vercel-agent-skills-MIT.txt`).
+  Sustituye la fila «Auditoría de accesibilidad/visual» del router: 104 reglas
+  de corrección de interfaz con salida `archivo:línea`.
+- `references/agent-browser.md`: cuerpo de `skill-data/core/SKILL.md` del
+  paquete npm `agent-browser@0.45.0` (vercel-labs, Apache-2.0,
+  `web/licenses/agent-browser-Apache-2.0.txt`). Herramienta opcional: el test
+  de entorno la detecta; Harnés nunca la instala. `chrome-devtools-mcp`
+  documenta el reparto (interacción y QA → CLI; red, rendimiento, consola →
+  MCP).
+- `references/growth/`: `coreyhaines31/marketingskills` @
+  `64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1` (MIT,
+  `web/licenses/marketingskills-MIT.txt`), módulos `seo-audit`, `schema`,
+  `cro` y `analytics` verbatim (`SKILL.md` → `README.md`, `references/`
+  intactas; sin `evals/`; único script `cro/scripts/screen-counts.mjs`, Node
+  offline). Fila nueva del router para SEO, JSON-LD, CRO y analítica. Los otros
+  69 módulos del pack quedan fuera.
+
+Detalle y SHA en `web/references/provenance.md`. `core` y `all` sin cambios.
+
+## security-audit — revisión diferencial, fp-check y cadena de suministro (2026-12-13)
+
+`trailofbits/skills` @ `c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5` (2026-12-10),
+licencia **CC BY-SA 4.0**: `differential-review`, `fp-check` y
+`supply-chain-risk-auditor` en `security-audit/references/trailofbits/` (texto
+verbatim; `SKILL.md` → `README.md`, `{baseDir}/` → rutas relativas y, solo en
+ese README, `uv run` → `python3`; los docstrings de `collect.py` y `render.py`
+conservan `uv run` upstream, pero los scripts corren con `python3` al ser solo
+biblioteca estándar; sin `agents/openai.yaml`, logotipo, tests ni `uv.lock`). Esa carpeta
+y sus derivados conservan CC BY-SA 4.0 con atribución; el motor `nfaudit` sigue
+MIT. Integración: alcance «un diff/PR» → revisión diferencial; todo `suspected`
+pasa por `fp-check` antes del informe; el auditor de cadena de suministro es
+**opt-in con red** (OSV, deps.dev, npm, PyPI, GitHub, scorecard) y nunca corre
+sin autorización. Scripts stdlib-only (Python ≥ 3.11), no ejecutados en la
+integración (revisión estática). El `README.md` de la carpeta fija las reglas
+del canon que prevalecen (sin `checkout` ni informes dentro del repo auditado,
+sin subagentes del plugin) y las erratas upstream detectadas en la revisión.
+
 ## react-next — módulo interno de web (2026-12-12)
 
 `vercel-labs/agent-skills` @ `18e8440f8e9eebe072fe1617bf19af957e942a97`:

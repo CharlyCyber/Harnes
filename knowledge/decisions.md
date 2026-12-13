@@ -1,5 +1,44 @@
 # Registro de Decisiones
 
+## 2026-12-13 — Fusiones del estudio de skills populares (entran por decisión del operador)
+
+- **Detonante:** investigación de las skills más instaladas (skills.sh y
+  Linkly, 2026-12-13) cruzada con el perfil del operador y el inventario. El
+  operador decidió añadir los niveles A y B del informe, fusionados en lo
+  existente, y que el interrogatorio previo sea automático.
+- **Trinquete:** estas piezas **no** responden a un fallo registrado en
+  `failures.md`; entran por decisión del operador tras un hueco medido
+  (`web-animation` dedicaba ~30 líneas a GSAP; el canon no tenía reglas de
+  corrección de UI, SEO/CRO/analítica, revisión diferencial ni verificación de
+  falsos positivos). Se registra así para no confundirlo con el trinquete por
+  fallo. **Revisión a 30 días (2027-01-12)** de la regla de interrogatorio: si
+  estorba en el uso real o genera rondas inútiles, se retira de `global.md`
+  antes que afinarla.
+- **Forma:** 0 skills públicas nuevas, 0 módulos internos nuevos, `core` 10 /
+  `all` 14 sin cambios; los corpus cuelgan del router de `web` o de
+  `security-audit` y se cargan bajo demanda, así que el presupuesto de
+  descripciones que ve el agente no crece. La única pieza siempre cargada es
+  la viñeta de interrogatorio de `global.md` (766 caracteres medidos, en todas
+  las sesiones de todos los agentes): es lo que se revisa el 2027-01-12.
+- **Interrogatorio automático:** se descartó dispararlo en el refresh o al
+  abrir sesión (ruido en fixes y tareas claras). La regla se activa por
+  decisiones abiertas, cada pregunta lleva respuesta recomendada y «sin
+  preguntas» la salta; `grill-me` como skill con invocación manual no se
+  vendoriza (el método cabe en una viñeta). Fuente del método: Matt Pocock,
+  `mattpocock/skills` @ `8497ce434abe59d36dc159ef47d46b4f84912c4f`,
+  `productivity/grilling` (MIT); texto propio.
+- **agent-browser:** herramienta opcional, instalación siempre manual
+  (descarga Chromium); detectada en el test de entorno de `web`. Si en el uso
+  real sustituye a `chrome-devtools-mcp` para interacción, revisar el reparto.
+- **Trail of Bits:** aceptada la licencia CC BY-SA 4.0 confinada a
+  `security-audit/references/trailofbits/`; los scripts de cadena de suministro
+  solo con autorización porque consultan servicios externos con los nombres y
+  versiones de las dependencias.
+- **Descartado (nivel C):** superpowers, `tdd`/`code-review` de Pocock,
+  Remotion, `design-mobile-apps`, `deploy-to-vercel`, docx/pptx/xlsx/pdf y el
+  ecosistema ClawHub: ya cubierto, contrario al encogimiento del 2026-12-08 o
+  ajeno al perfil.
+
 ## 2026-12-13 — `prisma` sale del canon
 
 - **Detonante:** tras la revisión general y la explicación de para qué sirve

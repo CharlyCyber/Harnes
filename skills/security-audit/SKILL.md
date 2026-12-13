@@ -11,11 +11,12 @@ description: "Auditoría de seguridad read-only de webs y apps (incluidas las vi
 
 - **Auto:** al terminar de construir o antes de desplegar cualquier sitio web/app.
 - **Bajo demanda:** "audita seguridad", "revisa seguridad", "checklist de seguridad", "security review", "¿estoy afectado por el CVE X?" de `<proyecto>`.
+- **Alcance = un cambio** ("revisa este PR / diff / rama por seguridad"): no corras los 5 pasos sobre todo el repo; aplica la revisión diferencial de `references/trailofbits/differential-review/` y el triage del paso 4.
 
 ## Reglas duras (siempre)
 
 1. **Read-only por defecto.** No editas, borras, instalas, actualizas ni commiteas nada hasta que el usuario apruebe un arreglo concreto. Proponer un parche está bien; aplicarlo necesita un sí.
-2. **Nada de ataques.** Nunca envíes payloads de explotación, fuzzes, fuerces login ni escanees sistemas. Las dos únicas acciones de red son opt-in y se explican en el paso 2.
+2. **Nada de ataques.** Nunca envíes payloads de explotación, fuzzes, fuerces login ni escanees sistemas. Las acciones de red son opt-in y se preguntan antes: las dos del paso 2 (`--osv` y `nfaudit headers`), el auditor de cadena de suministro de `references/trailofbits/` y, en revisión diferencial, `gh pr view` para leer el contexto del PR. Única excepción automática: `audit.py` ejecuta `npm audit --json` si hay `package.json` (envía el árbol de dependencias al registro npm, nunca código); avísalo al presentar el paso 3.
 3. **Nunca imprimas secretos.** Los informes los redactan; cuando cites código, redacta igual (4 primeros caracteres + `******`).
 4. **Honestidad de certeza.** Un patrón no es una vulnerabilidad, y una vulnerabilidad no es un ataque. Nunca digas que un proyecto "fue hackeado" o "es explotable" sin evidencia.
 5. **Un CVE de runtime se arregla subiendo el runtime.** Cambiar código de aplicación o plugins no arregla un PHP/Node vulnerable; una regla de WAF es defensa en profundidad, no el arreglo.
@@ -25,7 +26,7 @@ description: "Auditoría de seguridad read-only de webs y apps (incluidas las vi
 1. **Alcance** → confirmar ruta, si es código propio y dónde van los informes (por defecto, temp del sistema, fuera del proyecto).
 2. **Escaneo** → `nfaudit scan` offline.
 3. **Checklist 19 puntos** → `audit.py`; para el historial completo alcanzable, `scripts/history_scan.py` (no imprime valores; cuenta binarios omitidos, que no equivalen a limpios).
-4. **Triage y revisión manual** → separar confirmed / needs-review / preventive y leer el código de los puntos P1, P5 y P12–P19.
+4. **Triage y revisión manual** → separar confirmed / needs-review / preventive y leer el código de los puntos P1, P5 y P12–P19; cada `suspected` pasa por `fp-check` antes del informe.
 5. **Informe y arreglos** → informe con los 19 puntos + secciones por estado; arreglos solo con aprobación, y re-escanear después.
 
 ## Paso 2 — Escáner profundo (`nfaudit`)
@@ -38,7 +39,7 @@ Offline y read-only por defecto. Escribe el informe en el directorio temporal de
 
 Cubre: detección de stack, secretos con entropía, patrones de inyección, configuración (cookies, CORS, cabeceras, Firebase/Supabase), Docker, CI, versiones de runtime y dependencias contra la lista local de avisos. El JSON trae `stack`, cada hallazgo con `status`/`severity`/`file`/`line`/`evidence`/`fingerprint`, más `entry_points` (superficie de ataque) y `notes` (huecos de cobertura).
 
-**Dos opt-ins que se preguntan, nunca se asumen:**
+**Opt-ins que se preguntan, nunca se asumen** (un tercero, el auditor de cadena de suministro, está en «Límites»):
 
 - **CVEs reales de dependencias:** `--osv`. Envía *solo nombres y versiones* a OSV.dev, nunca código. Pregunta: *"¿Consulto tus dependencias en OSV.dev? Solo se envían nombres y versiones de paquetes."*
 - **Cabeceras en vivo:** `nfaudit headers https://sitio-del-usuario`. Una única petición GET a un dominio que el usuario posea; comprueba HSTS, CSP, cookies, CORS y banners de versión. Sin crawling ni payloads.
@@ -93,6 +94,8 @@ Ordena los hallazgos así: `confirmed` → `suspected` high/critical → el rest
 **Rastrea source → sink** en cada `suspected`: el sink es la línea marcada (query, `exec`, `innerHTML`, `fetch(url)`, `include`); la source es de dónde viene el valor (params, body, cabeceras, cookies, URL, uploads, webhooks, respuestas de terceros); el camino es lo que hay en medio (consultas parametrizadas, bindings de ORM, escape del motor de plantillas, allow-lists, coerción de tipo). **Intenta refutarlo.** Si la protección aguanta, descarta el hallazgo y anota por qué; si no puedes saberlo, déjalo como *needs review* con la pregunta abierta.
 
 **No merece la pena reportar:** DoS por peticiones pesadas, falta de rate limit (salvo que proteja login/OTP), open redirect sin fuga de token, hallazgos en tests/fixtures/docs/generados, y secretos que son placeholders obvios o claves públicas por diseño (Supabase anon, Firebase web config, Stripe publishable) — para esas, revisa las reglas del servidor (RLS, security rules).
+
+**Verifica antes de reportar.** Ningún `suspected` entra en el informe sin veredicto: sigue `references/trailofbits/fp-check/README.md` (TRUE/FALSE POSITIVE con evidencia reproducible: línea, comando o prueba; patrones habituales de falso positivo en sus `references/`). Si el alcance era un diff, el radio de impacto y el pase adversarial vienen de `references/trailofbits/differential-review/`.
 
 **Revisión manual (P1, P5, P12–P19):**
 
@@ -149,10 +152,11 @@ No cubierto: infraestructura, flujo de pago, versión real del runtime en el ser
 
 - Las reglas de patrón son por línea, no análisis de flujo de datos: habrá falsos positivos y omisiones.
 - La lista local de avisos es pequeña y fechada (`data/known-advisories.json` → `updated`); para cobertura real usa `--osv`.
+- Cadena de suministro a fondo (árbol completo del lockfile, upstreams abandonados, scorecard, scripts de instalación): `references/trailofbits/supply-chain-risk-auditor/` con sus `scripts/`. Es **opt-in con red** (OSV, deps.dev, npm, PyPI, GitHub): explica qué se consulta, espera el OK y escribe la salida fuera del proyecto; sin autorización, se declara no cubierto.
 - No ve la versión real del runtime en el servidor, ni el WAF, ni la red, ni la configuración cloud.
 - No sustituye un pentest: cubre lo conocido, no bugs desconocidos.
 - La validación de RLS/authz (P14–P17) es semi-automática por naturaleza: la guía obliga a probar, no a leer y asumir.
 
 ## Procedencia
 
-Motor `nfaudit` y referencias: [notfound404es/notfound-security-audit](https://github.com/notfound404es/notfound-security-audit) @ `c5d7c0e`, licencia MIT (`LICENSE-upstream`). El checklist de 19 puntos y `scripts/audit.py` son propios del harnés CHARLI.
+Motor `nfaudit` y referencias: [notfound404es/notfound-security-audit](https://github.com/notfound404es/notfound-security-audit) @ `c5d7c0e`, licencia MIT (`LICENSE-upstream`). El checklist de 19 puntos y `scripts/audit.py` son propios del harnés CHARLI. Revisión diferencial, `fp-check` y auditor de cadena de suministro: [trailofbits/skills](https://github.com/trailofbits/skills) @ `c8b882174a4a`, licencia CC BY-SA 4.0 (`references/trailofbits/LICENSE-CC-BY-SA-4.0.txt`; esa carpeta y sus derivados conservan esa licencia). Detalle en `references/trailofbits/README.md`.
