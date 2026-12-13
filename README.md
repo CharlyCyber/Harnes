@@ -49,7 +49,7 @@ detectado y verifica. Tarda unos segundos. Después, reinicia el agente.
    (o `claude`, `gemini`, `opencode`) imprime los comandos de registro de tu
    cliente; ejecuta solo los que el usuario apruebe. Ninguna configuración MCP
    se modifica automáticamente.
-7. Perfiles: `core` (10 skills) por defecto; `refresh --profile all` activa las 14.
+7. Perfiles: `core` (11 skills) por defecto; `refresh --profile all` activa las 15.
 
 ## Qué queda instalado
 
@@ -111,7 +111,7 @@ canon mediante cambios versionados y un PR.
 
 ## Skills y perfiles
 
-- `core` activa 10 skills, incluidas `video` y `web`, las entradas únicas para vídeo y diseño/desarrollo web; el protocolo A/B de cuatro tareas está en [knowledge/video-evaluation.md](knowledge/video-evaluation.md). `all` activa las 14 públicas. Los módulos internos de vídeo y web se cargan bajo demanda desde el checkout y no se registran como skills independientes. `web` incorpora guías nativas Baseline vendorizadas de Modern Web Guidance (Apache-2.0) para motion y View Transitions.
+- `core` activa 11 skills, incluidas `video` y `web`, las entradas únicas para vídeo y diseño/desarrollo web; el protocolo A/B de cuatro tareas está en [knowledge/video-evaluation.md](knowledge/video-evaluation.md). `all` activa las 15 públicas. Los módulos internos de vídeo y web se cargan bajo demanda desde el checkout y no se registran como skills independientes. `web` incorpora guías nativas Baseline vendorizadas de Modern Web Guidance (Apache-2.0) para motion y View Transitions, una referencia de revisión de motion (MIT) y el módulo `react-next` para rendimiento y composición React/Next. `prisma` cubre Prisma ORM 6.
 - Para mostrar una web o portafolio desde una URL, `video` dispone de un [flujo de recorrido real y captura](skills/video/references/website-demo.md); `web` incluye [demos HTML simuladas](skills/html-demo/SKILL.md) para integrar en páginas. Son entregables distintos: la simulación no es grabación ni transmisión en vivo. Navegador, captura y render dependen de las herramientas disponibles y permisos del entorno.
 - El harnés encoge cuando el modelo ya sabe hacer algo solo: el 2026-12-08 quedaron dormidas `engineering` (TDD, depuración, incrementos y revisión adaptados de Addy Osmani y ECC; candidata sin fallo que la justificara ni A/B ejecutado), `git-advanced-workflows` y `github-integration` (tutoriales genéricos de Git y `gh`). Siguen en el canon sin enlazarse; `engineering` se reactiva solo si el [protocolo A/B](knowledge/engineering-evaluation.md) —cuyo export construye la variante con la skill encendida— muestra una mejora. Motivos y evidencia en `knowledge/decisions.md` y `skills/REGISTRO.md`.
 - Para vídeos pixel art, `video` incluye una [selección local opcional de pixelfx](skills/video/references/pixel-art.md): fogata, nieve y transición de píxeles; exporta PNG con Node 18+ sin paquetes npm, o MP4/GIF con FFmpeg ya instalado. Se combina con el montaje existente; no genera por sí sola una película completa.

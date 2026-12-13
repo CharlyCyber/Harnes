@@ -2,6 +2,22 @@
 
 ## Sin publicar
 
+- **Dos adopciones auditadas: Prisma 6 y revisión de motion; React/Next como módulo interno.**
+  `react-next` se integra como **módulo interno de `web`** (`internal_skills`),
+  igual que `web-animation`: copia verbatim 70 reglas de rendimiento y 8 de
+  composición de `vercel-labs/agent-skills` @ `18e8440`; se omite `REFERENCE.md`
+  por duplicar 112 KB. `prisma` (nueva, `core` y `all`) fija Prisma ORM 6
+  (`^6.11.1`): copia `filters`, `relations` y `transactions` de `prisma/skills`
+  @ `4d24bca` y añade guía v6 propia; el resto del pack se descarta por apuntar
+  a v7/v8. `web` gana `references/review-animations.md` y
+  `motion-standards.md` desde `emilkowalski/skills` @ `8191efe` (MIT). `core`
+  pasa de 10 a 11 skills y `all` de 14 a 15; el catálogo público solo suma
+  `prisma`. Las tres piezas declaran licencia y procedencia; `react-next` queda
+  marcada porque su upstream solo declara MIT en el README, sin archivo
+  `LICENSE`. Validación estructural con `python sync/harnes.py audit` y
+  `doctor --skip-sync`.
+
+
 - **El harnés encoge: primer ritual de actualización de modelo ejecutado.**
   Tras contrastar el canon con «I deleted 90% of my harness» (P. Schmid,
   DeepMind, 2026-12-07) se aplicó el filtro «¿acertaría igual sin esto?» a

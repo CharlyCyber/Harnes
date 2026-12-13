@@ -10,6 +10,35 @@ como skills públicas), como en `video`. Contenido propio sin reescritura.
 - `scroll-film-studio`: fuente y licencia **no verificadas**; se conserva como módulo interno y no se expone como skill pública. Verificar antes de cualquier distribución externa.
 - `html-demo`: `MengTo/Skills` @ `05043c3b37d20a6943762fc219a7797c214b8bb0`, licencia MIT (`html-demo/LICENSE-upstream`). Se copian verbatim los motores React y vanilla, CSS, captura de fotogramas y referencias `contract.md`/`film.md`; el `SKILL.md` es una adaptación propia y manda sobre las referencias upstream. No se incorporan demo, imágenes, plugin de Vite, brief de subagentes ni instalador. El script opcional de capturas necesita Playwright y Chromium. Inspección estática parcial, sin auditoría de seguridad ni prueba visual extremo a extremo; no se instalaron dependencias ni se ejecutaron recursos remotos. `innerHTML` de la variante vanilla exige plantillas de confianza. El proyecto que copie código debe conservar la licencia MIT.
 
+## react-next — módulo interno de rendimiento (2026-12-12)
+
+`vercel-labs/agent-skills` @ `18e8440f8e9eebe072fe1617bf19af957e942a97`:
+70 reglas de `react-best-practices` y 8 de `composition-patterns`, copiadas
+verbatim en `skills/react-next/rules/`. Se omiten `_sections.md`/`_template.md`
+(andamiaje) y `REFERENCE.md` (duplicaba las reglas). El `SKILL.md` es adaptación
+propia. Es **módulo interno** (`internal_skills`), como `web-animation`: `web`
+lo enruta y no se enlaza como skill pública. Licencia MIT declarada solo en el
+README upstream, sin archivo `LICENSE`; registro en
+`react-next/licenses/vercel-agent-skills-MIT.txt`. Detalle en
+`react-next/references/provenance.md`. Sin scripts ni red.
+
+## Motion review — barra de craft (2026-12-12)
+
+Selección de `emilkowalski/skills` → `skills/review-animations` @
+`8191efe18fc813cc77854c0b7dc10960d18130fa`, creado por **Emil Kowalski**,
+bajo **MIT** (`../licenses/emil-skills-MIT.txt`). Se copia verbatim
+`STANDARDS.md` como `motion-standards.md`; `SKILL.md` se adapta a
+`review-animations.md` como referencia del router `web`: se quita el frontmatter
+de skill y la invocación manual, se corrige el enlace a `motion-standards.md` y
+se retira la referencia al módulo externo `choreograph`. Los diez estándares,
+los disparadores, la jerarquía de remedios y el formato de salida se conservan.
+
+Uso previsto: auditar motion existente (web y micro-interacciones), no producirlo.
+`web-animation` sigue siendo el módulo que escribe animación. Diagnóstico sin
+ediciones salvo petición explícita. No se instala nada, no hay scripts y no se
+ejecutó código upstream; revisión estática. Sin skill pública nueva ni cambios
+de perfiles por esta integración.
+
 ## Unslop — retoque acotado y dirección breve (2026-12-01)
 
 Adaptación parcial de `skills/unslop/SKILL.md` de

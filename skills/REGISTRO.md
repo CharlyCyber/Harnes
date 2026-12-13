@@ -1,6 +1,47 @@
 # Registro del Catálogo
 
-Estado: **14 skills públicas**; `core` activa 10, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 5 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`). Parte de la procedencia y licencias sigue pendiente de verificar.
+Estado: **15 skills públicas**; `core` activa 11, `all`, 15. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Parte de la procedencia y licencias sigue pendiente de verificar.
+
+## react-next — módulo interno de web (2026-12-12)
+
+`vercel-labs/agent-skills` @ `18e8440f8e9eebe072fe1617bf19af957e942a97`:
+se copian **verbatim** las 70 reglas de `react-best-practices` y las 8 de
+`composition-patterns`. Se descartan `_sections.md`, `_template.md` y
+`REFERENCE.md` (concatenaba las mismas 70 reglas en 112 KB). El `SKILL.md` es
+adaptación propia en español: prioridades por impacto, flujo de medición,
+convivencia con `web` y advertencias Next 16 / React 19. **Módulo interno**
+(`internal_skills`), igual que `web-animation`: no se enlaza como skill pública
+ni entra en `core`/`all`; `web` lo enruta como `react-next/SKILL.md`. **Licencia:
+MIT declarada solo en el README (L216); el repo no incluye `LICENSE`**,
+registrado en `react-next/licenses/vercel-agent-skills-MIT.txt`. Sin scripts,
+dependencias ni telemetría; las menciones a «Analytics» son ejemplos de código.
+Límites y procedencia en `react-next/references/provenance.md`.
+
+
+## prisma — Prisma ORM 6 (2026-12-12)
+
+`prisma/skills` @ `4d24bca610f6abe794a3f973c906d1fa0526a366` (MIT con `LICENSE`):
+se copian verbatim `filters.md`, `relations.md` y `transactions.md` de
+`prisma-client-api`; `SKILL.md`, `version-differences.md` y
+`upgrade-6-to-7.md` son adaptación propia **fijada a v6.x** (`^6.11.1`). Se
+descarta el resto del pack por desajuste de versión: CLI v7, Compute, Prisma
+Postgres hospedado, MongoDB, driver adapters y alias deprecados; también
+`prisma-orm-setup`, que crea apps en v8 y depende de una skill `prisma-8` no
+incluida. Sin scripts ni red. Los comandos destructivos (`migrate reset`,
+`db push --force-reset`, `--accept-data-loss`) exigen consentimiento explícito.
+Procedencia y límites en `prisma/references/provenance.md`.
+
+## Motion review en web (2026-12-12)
+
+`emilkowalski/skills` → `review-animations` @
+`8191efe18fc813cc77854c0b7dc10960d18130fa` (MIT con `LICENSE`):
+`STANDARDS.md` se copia verbatim como `web/references/motion-standards.md` y el
+`SKILL.md` se adapta a `web/references/review-animations.md` (sin frontmatter de
+skill, enlace corregido y sin el módulo externo `choreograph`). No crea skill
+pública ni cambia perfiles: es referencia de `web`, que sigue siendo la entrada
+única. Diagnóstico read-only; `web-animation` sigue produciendo motion. Sin
+scripts ni red. Detalle en `web/references/provenance.md`.
+
 
 ## reverse-any-video — módulo interno de video (2026-12-04)
 
