@@ -76,14 +76,15 @@ autorización explícita (ver `platform/README.md` y la skill `web`).
 ## Web Interface Guidelines — revisión de corrección de UI (2026-12-13)
 
 `vercel-labs/agent-skills` @ `18e8440f8e9eebe072fe1617bf19af957e942a97`,
-skill `web-design-guidelines` v1.1.0: se copia **verbatim**
-`references/command.md` como `interface-guidelines.md` (104 reglas: a11y, foco,
+skill `web-design-guidelines` v1.1.0: se copia `references/command.md` como
+`interface-guidelines.md`, cuerpo **verbatim** tras un comentario inicial de
+procedencia y erratas (104 reglas: a11y, foco,
 formularios, animación, tipografía, imágenes, rendimiento, navegación, touch,
 safe areas, dark mode, i18n, hidratación, anti-patrones; salida `archivo:línea`).
 Snapshot que el upstream fija a `vercel-labs/web-interface-guidelines` @
 `434b7f91364665f2f733b310ec54809bf8f37937`, SHA-256
 `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234` (verificado
-en la copia). El `SKILL.md` upstream (lectura del archivo y formato de salida) se
+sobre el cuerpo de la copia). El `SKILL.md` upstream (lectura del archivo y formato de salida) se
 resume en la fila del router; no se copia. Licencia MIT declarada solo en el
 README upstream (`../licenses/vercel-agent-skills-MIT.txt`). Sin scripts ni red.
 Cubre el hueco detectado el 2026-12-10 frente a hallmark: `charli-design`
@@ -110,11 +111,12 @@ agent-browser over any other browser tool») no se adopta; manda el router.
 `coreyhaines31/marketingskills` @ `64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1` (MIT,
 `../licenses/marketingskills-MIT.txt`): cuatro de sus 73 skills, verbatim, en
 `growth/` (`seo-audit`, `schema`, `cro`, `analytics`; cada `SKILL.md` pasa a
-`README.md`, `references/` intactas). Se omiten `evals/` y
-`cro/scripts/screen-counts.mjs`; el resto del pack (copywriting, ads, email…)
-queda fuera: `copywriting` solapa con `charli-design/references/copy.md` y lo
-demás no es trabajo de este estudio. Sin scripts ni red. Detalle y reglas del
-canon en `growth/README.md`.
+`README.md`, `references/` intactas). Se omiten `evals/`; se conserva el único
+script, `cro/scripts/screen-counts.mjs` (Node, sin dependencias ni red), porque
+una referencia lo invoca. El resto del pack (copywriting, ads, email…) queda
+fuera: `copywriting` solapa con `charli-design/references/copy.md` y lo demás
+no es trabajo de este estudio. Reglas del canon, módulos hermanos ausentes y
+erratas upstream detectadas en la revisión del PR en `growth/README.md`.
 
 ## GSAP oficial en web-animation (2026-12-13)
 
@@ -123,4 +125,7 @@ canon en `growth/README.md`.
 oficiales de GreenSock copiadas **verbatim** como referencias
 `web-animation/references/gsap/gsap-*.md`, con índice propio en su `README.md`.
 `web-animation/SKILL.md` conserva su resumen y enruta a la referencia concreta;
-no se crea skill pública ni módulo interno nuevo. Sin scripts ni red.
+no se crea skill pública ni módulo interno nuevo. Sin scripts ni red. El
+índice fija la precedencia del canon (Framer Motion para UI React, pese a la
+recomendación upstream) y lista las erratas detectadas en revisión; los
+`examples/` upstream no se vendorizan.

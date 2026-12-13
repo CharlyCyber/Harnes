@@ -5,10 +5,11 @@ Cuatro módulos de `coreyhaines31/marketingskills` @ `64d38bd2457a`
 **verbatim**: cada `SKILL.md` upstream pasa a `README.md` de su carpeta (no son
 skills independientes, son referencias de `web`) y sus `references/` se
 conservan con los mismos nombres, así que los enlaces internos siguen válidos.
-Se omiten `evals/` (fixtures de evaluación del upstream) y `cro/scripts/
-screen-counts.mjs` (contador de palabras: cuéntalas tú o escribe el conteo a
-mano; `cro/references/screen-simplification.md` lo menciona). Sin scripts ni red
-en este corpus. Solo lectura desde proyectos.
+Se omiten `evals/` (fixtures de evaluación del upstream). El único script,
+`cro/scripts/screen-counts.mjs` (Node, sin dependencias ni red: cuenta palabras
+y señala jerga), se conserva porque `cro/references/screen-simplification.md`
+lo invoca; `<skill-dir>` es la carpeta `cro/`. Nada más ejecuta código. Solo
+lectura desde proyectos.
 
 ## Qué cargar según la tarea
 
@@ -32,6 +33,34 @@ en este corpus. Solo lectura desde proyectos.
 - Copy y voz: `../../../charli-design/references/copy.md` manda sobre las
   fórmulas de titulares del upstream en proyectos CHARLI; en proyectos de
   cliente, su identidad.
-- Los módulos hermanos que el upstream enlaza (`copywriting`, `seo`,
-  `programmatic-seo`, `conversion-tracking`…) no están en el canon; no los
-  busques ni los descargues: resuélvelo con lo vendorizado o dilo.
+- Los módulos hermanos que el upstream enlaza en sus «Related Skills», tablas
+  de enrutado y descripciones (`copywriting`, `seo`, `programmatic-seo`,
+  `site-architecture`, `ai-seo`, `link-building`, `marketing-loops`,
+  `conversion-tracking`, `attribution`, `ab-testing`, `signup`, `popups`,
+  `revops`, `directory-submissions`, `referrals`…) **no están en el canon**: no
+  los busques ni los descargues; resuélvelo con lo vendorizado o declara el
+  hueco.
+- Herramientas que el upstream propone ejecutar (`npx -y lighthouse`, crawlers,
+  validadores) se rigen por `web`: nada de `npx`/instalaciones a ciegas; usa lo
+  ya instalado o pide autorización con versión fijada.
+
+## Erratas detectadas en revisión (upstream, no corregidas para conservar el verbatim)
+
+- `seo-audit/references/on-page-and-content.md` ~L47: trata varios `<h1>` como
+  defecto SEO; Google Search Central admite varios. Evalúa jerarquía semántica
+  y accesibilidad, no el conteo.
+- `seo-audit/references/international-seo.md` ~L264-266: exige self-canonical
+  en toda página de locale (contradice su propia guía sobre duplicados
+  regionales del mismo idioma) y «todo el hreflang se ignora» es excesivo: solo
+  afecta a la URL no canónica.
+- `seo-audit/references/ai-writing-detection.md` ~L28: el motivo «los humanos
+  no usan rayas porque no están en el teclado» es falso; trata la raya como
+  señal débil, no como «tell» principal.
+- `schema/references/schema-examples.md` ~L359: `"itemListElement": [...]` no
+  es JSON válido; sustituye por un array concreto antes de copiar.
+- `analytics/references/gtm-implementation.md` ~L220: la etiqueta GA4 Event usa
+  una variable `DL - event_name` no definida; usa `{{Event}}` o define esa
+  variable. `analytics/references/ga4-implementation.md` ~L147: GA4 llama ahora
+  «key events» a las conversiones. `analytics/references/event-library.md`
+  ~L57: `signup_completed` aparece con propiedades distintas en varias
+  secciones y falta `signup_step_completed`; fija un esquema por evento.

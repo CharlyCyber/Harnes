@@ -17,7 +17,8 @@ estudio de skills populares del 2026-12-13 (`knowledge/decisions.md`).
 
 - `references/interface-guidelines.md`: `vercel-labs/agent-skills` @
   `18e8440f8e9eebe072fe1617bf19af957e942a97`, skill `web-design-guidelines`
-  v1.1.0, `references/command.md` verbatim (SHA-256 `d246b026…` verificado;
+  v1.1.0, `references/command.md` con cuerpo verbatim tras una cabecera de
+  procedencia y erratas (SHA-256 del cuerpo `d246b026…` verificado;
   MIT declarada en README upstream, `web/licenses/vercel-agent-skills-MIT.txt`).
   Sustituye la fila «Auditoría de accesibilidad/visual» del router: 104 reglas
   de corrección de interfaz con salida `archivo:línea`.
@@ -31,8 +32,9 @@ estudio de skills populares del 2026-12-13 (`knowledge/decisions.md`).
   `64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1` (MIT,
   `web/licenses/marketingskills-MIT.txt`), módulos `seo-audit`, `schema`,
   `cro` y `analytics` verbatim (`SKILL.md` → `README.md`, `references/`
-  intactas; sin `evals/` ni scripts). Fila nueva del router para SEO, JSON-LD,
-  CRO y analítica. Los otros 69 módulos del pack quedan fuera.
+  intactas; sin `evals/`; único script `cro/scripts/screen-counts.mjs`, Node
+  offline). Fila nueva del router para SEO, JSON-LD, CRO y analítica. Los otros
+  69 módulos del pack quedan fuera.
 
 Detalle y SHA en `web/references/provenance.md`. `core` y `all` sin cambios.
 
@@ -48,7 +50,9 @@ MIT. Integración: alcance «un diff/PR» → revisión diferencial; todo `suspe
 pasa por `fp-check` antes del informe; el auditor de cadena de suministro es
 **opt-in con red** (OSV, deps.dev, npm, PyPI, GitHub, scorecard) y nunca corre
 sin autorización. Scripts stdlib-only (Python ≥ 3.11), no ejecutados en la
-integración (revisión estática).
+integración (revisión estática). El `README.md` de la carpeta fija las reglas
+del canon que prevalecen (sin `checkout` ni informes dentro del repo auditado,
+sin subagentes del plugin) y las erratas upstream detectadas en la revisión.
 
 ## react-next — módulo interno de web (2026-12-12)
 

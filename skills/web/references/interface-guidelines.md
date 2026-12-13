@@ -1,3 +1,19 @@
+<!-- Procedencia: `references/command.md` de la skill `web-design-guidelines`
+v1.1.0 de vercel-labs/agent-skills @ 18e8440f (MIT declarada en el README
+upstream, `../licenses/vercel-agent-skills-MIT.txt`); snapshot de
+vercel-labs/web-interface-guidelines @ 434b7f91. El cuerpo que sigue a este
+comentario es byte-idéntico al upstream (SHA-256
+d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234); `$ARGUMENTS`
+son los archivos o el patrón que el usuario pidió revisar. Erratas detectadas
+en revisión, no corregidas para conservar el verbatim: (1) ~L18 «keyboard
+handlers» solo aplica a controles no nativos (`<button>` y `<a>` ya responden
+al teclado); (2) ~L82 `priority` no es atributo HTML: en HTML usa
+`fetchpriority="high"`, `priority` solo existe como prop de `next/image`;
+(3) ~L93 `<picture>` no reproduce MP4: usa `<video autoplay muted loop
+playsinline>` con `<source>` H.264 y el fotograma fijo como póster/fallback.
+Si una regla choca con el canon (`charli-design`, `motion-standards.md`,
+política de soporte del proyecto), manda el canon. -->
+
 ---
 description: Review UI code for Vercel Web Interface Guidelines compliance
 argument-hint: <file-or-pattern>

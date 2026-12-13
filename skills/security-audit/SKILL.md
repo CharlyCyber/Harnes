@@ -16,7 +16,7 @@ description: "Auditoría de seguridad read-only de webs y apps (incluidas las vi
 ## Reglas duras (siempre)
 
 1. **Read-only por defecto.** No editas, borras, instalas, actualizas ni commiteas nada hasta que el usuario apruebe un arreglo concreto. Proponer un parche está bien; aplicarlo necesita un sí.
-2. **Nada de ataques.** Nunca envíes payloads de explotación, fuzzes, fuerces login ni escanees sistemas. Las dos únicas acciones de red son opt-in y se explican en el paso 2.
+2. **Nada de ataques.** Nunca envíes payloads de explotación, fuzzes, fuerces login ni escanees sistemas. Toda acción de red es opt-in y se pregunta antes: las dos del paso 2 (`--osv` y `nfaudit headers`), el auditor de cadena de suministro de `references/trailofbits/` y, en revisión diferencial, `gh pr view` para leer el contexto del PR.
 3. **Nunca imprimas secretos.** Los informes los redactan; cuando cites código, redacta igual (4 primeros caracteres + `******`).
 4. **Honestidad de certeza.** Un patrón no es una vulnerabilidad, y una vulnerabilidad no es un ataque. Nunca digas que un proyecto "fue hackeado" o "es explotable" sin evidencia.
 5. **Un CVE de runtime se arregla subiendo el runtime.** Cambiar código de aplicación o plugins no arregla un PHP/Node vulnerable; una regla de WAF es defensa en profundidad, no el arreglo.
@@ -39,7 +39,7 @@ Offline y read-only por defecto. Escribe el informe en el directorio temporal de
 
 Cubre: detección de stack, secretos con entropía, patrones de inyección, configuración (cookies, CORS, cabeceras, Firebase/Supabase), Docker, CI, versiones de runtime y dependencias contra la lista local de avisos. El JSON trae `stack`, cada hallazgo con `status`/`severity`/`file`/`line`/`evidence`/`fingerprint`, más `entry_points` (superficie de ataque) y `notes` (huecos de cobertura).
 
-**Dos opt-ins que se preguntan, nunca se asumen:**
+**Opt-ins que se preguntan, nunca se asumen** (un tercero, el auditor de cadena de suministro, está en «Límites»):
 
 - **CVEs reales de dependencias:** `--osv`. Envía *solo nombres y versiones* a OSV.dev, nunca código. Pregunta: *"¿Consulto tus dependencias en OSV.dev? Solo se envían nombres y versiones de paquetes."*
 - **Cabeceras en vivo:** `nfaudit headers https://sitio-del-usuario`. Una única petición GET a un dominio que el usuario posea; comprueba HSTS, CSP, cookies, CORS y banners de versión. Sin crawling ni payloads.

@@ -13,7 +13,9 @@
   `references/agent-browser.md` (CLI opcional detectada en el test de entorno,
   nunca instalada por Harnés; reparto documentado en `chrome-devtools-mcp`) y
   `references/growth/` (SEO, JSON-LD, CRO y analítica de marketingskills, MIT;
-  nueva fila del router). `security-audit` incorpora revisión diferencial,
+  nueva fila del router). Los corpus vendorizados se conservan verbatim; cada
+  índice lista las erratas upstream detectadas en la revisión del PR y las
+  reglas del canon que prevalecen. `security-audit` incorpora revisión diferencial,
   `fp-check` y auditor de cadena de suministro de Trail of Bits (CC BY-SA 4.0
   en su carpeta; el auditor es opt-in con red). Procedencia en
   `skills/REGISTRO.md`, `web/references/provenance.md` y los `README.md` de
