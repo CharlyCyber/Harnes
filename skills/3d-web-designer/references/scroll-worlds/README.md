@@ -53,7 +53,7 @@ copiar código al proyecto, aplica la corrección.
 - `references/realtime-architecture.md`: `PCFSoftShadowMap` (deprecado en
   r182; usa `PCFShadowMap`) y `clock.getDelta()` (`THREE.Clock` deprecado en
   r183; usa `THREE.Timer` con `timer.update()` antes de `getDelta()`), ver
-  `../threejs/threejs-lighting.md` y `threejs-fundamentals.md`. Duplicar la UV
+  `../threejs/threejs-lighting.md` y `../threejs/threejs-fundamentals.md`. Duplicar la UV
   en `uv2` no activa el AO map: `Texture.channel` es 0 (`uv`) por defecto desde
   r151, fija `aoMap.channel` al canal real. Un HDR equirectangular cargado se
   asigna directo con `EquirectangularReflectionMapping` (el renderer genera el
