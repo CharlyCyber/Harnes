@@ -100,8 +100,10 @@ Paquete npm `agent-browser@0.45.0` (vercel-labs/agent-browser, Apache-2.0,
 nota de procedencia. No se copian sus `references/` ni `templates/` (unos
 150 KB): instalada la CLI, se leen en local con `agent-browser skills get core
 --ref <nombre>`. Harnés **no instala** la CLI (requiere `npm i -g` y descarga de
-Chromium): el test de entorno la detecta con `agent-browser --version` y, si
-falta, el agente propone el comando y espera autorización. Reparto con
+Chromium): el test de entorno que el agente ejecuta antes de construir
+(`preflight-test.md`, parte B; no es un test de `sync/tests`) la detecta con
+`agent-browser --version` y, si falta, el agente propone el comando fijado a
+0.45.0 y espera autorización. Reparto con
 `chrome-devtools-mcp`: interacción y QA → CLI; red, rendimiento, consola y
 memoria → MCP. El stub `skills/agent-browser/SKILL.md` del paquete («prefer
 agent-browser over any other browser tool») no se adopta; manda el router.
@@ -113,7 +115,9 @@ agent-browser over any other browser tool») no se adopta; manda el router.
 `growth/` (`seo-audit`, `schema`, `cro`, `analytics`; cada `SKILL.md` pasa a
 `README.md`, `references/` intactas). Se omiten `evals/`; se conserva el único
 script, `cro/scripts/screen-counts.mjs` (Node, sin dependencias ni red), porque
-una referencia lo invoca. El resto del pack (copywriting, ads, email…) queda
+una referencia lo invoca; según su cabecera, adapta `scripts/check.py` de
+`lodar/caveman-marketing` (MIT, © 2026 5dive) vía el PR #893 del upstream, sin
+commit fijado en el propio archivo. El resto del pack (copywriting, ads, email…) queda
 fuera: `copywriting` solapa con `charli-design/references/copy.md` y lo demás
 no es trabajo de este estudio. Reglas del canon, módulos hermanos ausentes y
 erratas upstream detectadas en la revisión del PR en `growth/README.md`.

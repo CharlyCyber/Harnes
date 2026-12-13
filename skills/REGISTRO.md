@@ -43,8 +43,10 @@ Detalle y SHA en `web/references/provenance.md`. `core` y `all` sin cambios.
 `trailofbits/skills` @ `c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5` (2026-12-10),
 licencia **CC BY-SA 4.0**: `differential-review`, `fp-check` y
 `supply-chain-risk-auditor` en `security-audit/references/trailofbits/` (texto
-verbatim; `SKILL.md` → `README.md`, `{baseDir}/` → rutas relativas, `uv run` →
-`python3`; sin `agents/openai.yaml`, logotipo, tests ni `uv.lock`). Esa carpeta
+verbatim; `SKILL.md` → `README.md`, `{baseDir}/` → rutas relativas y, solo en
+ese README, `uv run` → `python3`; los docstrings de `collect.py` y `render.py`
+conservan `uv run` upstream, pero los scripts corren con `python3` al ser solo
+biblioteca estándar; sin `agents/openai.yaml`, logotipo, tests ni `uv.lock`). Esa carpeta
 y sus derivados conservan CC BY-SA 4.0 con atribución; el motor `nfaudit` sigue
 MIT. Integración: alcance «un diff/PR» → revisión diferencial; todo `suspected`
 pasa por `fp-check` antes del informe; el auditor de cadena de suministro es

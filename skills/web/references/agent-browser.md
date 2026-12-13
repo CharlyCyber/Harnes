@@ -3,7 +3,9 @@
 `../licenses/agent-browser-Apache-2.0.txt`); se retira solo el frontmatter de
 skill. Harnés no lo instala: si `agent-browser --version` falla, propón al
 usuario `npm i -g agent-browser@0.45.0 && agent-browser install` (versión
-auditada aquí; descarga Chromium) y espera su autorización. Instalado, el resto
+auditada aquí; descarga Chromium) y espera su autorización; esta línea fijada
+sustituye al `npm i -g agent-browser` sin versión que aparece más abajo en el
+texto upstream. Instalado, el resto
 de referencias se leen en local con `agent-browser skills get core --ref
 <nombre>`; no hace falta red. Reglas del canon sobre el texto de abajo: nunca
 pases credenciales como argumento (el ejemplo `fill @e4 "$PASSWORD"` queda en el

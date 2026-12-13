@@ -16,7 +16,7 @@ description: "Auditoría de seguridad read-only de webs y apps (incluidas las vi
 ## Reglas duras (siempre)
 
 1. **Read-only por defecto.** No editas, borras, instalas, actualizas ni commiteas nada hasta que el usuario apruebe un arreglo concreto. Proponer un parche está bien; aplicarlo necesita un sí.
-2. **Nada de ataques.** Nunca envíes payloads de explotación, fuzzes, fuerces login ni escanees sistemas. Toda acción de red es opt-in y se pregunta antes: las dos del paso 2 (`--osv` y `nfaudit headers`), el auditor de cadena de suministro de `references/trailofbits/` y, en revisión diferencial, `gh pr view` para leer el contexto del PR.
+2. **Nada de ataques.** Nunca envíes payloads de explotación, fuzzes, fuerces login ni escanees sistemas. Las acciones de red son opt-in y se preguntan antes: las dos del paso 2 (`--osv` y `nfaudit headers`), el auditor de cadena de suministro de `references/trailofbits/` y, en revisión diferencial, `gh pr view` para leer el contexto del PR. Única excepción automática: `audit.py` ejecuta `npm audit --json` si hay `package.json` (envía el árbol de dependencias al registro npm, nunca código); avísalo al presentar el paso 3.
 3. **Nunca imprimas secretos.** Los informes los redactan; cuando cites código, redacta igual (4 primeros caracteres + `******`).
 4. **Honestidad de certeza.** Un patrón no es una vulnerabilidad, y una vulnerabilidad no es un ataque. Nunca digas que un proyecto "fue hackeado" o "es explotable" sin evidencia.
 5. **Un CVE de runtime se arregla subiendo el runtime.** Cambiar código de aplicación o plugins no arregla un PHP/Node vulnerable; una regla de WAF es defensa en profundidad, no el arreglo.

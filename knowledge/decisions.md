@@ -15,9 +15,11 @@
   estorba en el uso real o genera rondas inútiles, se retira de `global.md`
   antes que afinarla.
 - **Forma:** 0 skills públicas nuevas, 0 módulos internos nuevos, `core` 10 /
-  `all` 14 sin cambios; todo cuelga del router de `web`, de `security-audit`
-  o de una viñeta de `global.md`, y se carga bajo demanda. El presupuesto de
-  descripciones que ve el agente no crece.
+  `all` 14 sin cambios; los corpus cuelgan del router de `web` o de
+  `security-audit` y se cargan bajo demanda, así que el presupuesto de
+  descripciones que ve el agente no crece. La única pieza siempre cargada es
+  la viñeta de interrogatorio de `global.md` (~600 caracteres más por sesión
+  en todos los agentes): es lo que se revisa el 2027-01-12.
 - **Interrogatorio automático:** se descartó dispararlo en el refresh o al
   abrir sesión (ruido en fixes y tareas claras). La regla se activa por
   decisiones abiertas, cada pregunta lleva respuesta recomendada y «sin

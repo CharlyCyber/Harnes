@@ -41,6 +41,10 @@ reescriben.
   Claude (`differential-review:adversarial-modeler`, `data-flow-analyzer`,
   `exploitability-verifier`, `poc-builder`) que aquí no existen: ejecuta esas
   fases en línea con `adversarial.md` y las referencias de `fp-check`.
+- `differential-review/patterns.md` cita bases de patrones
+  (`domain-specific-audits/`, herramientas propias de Trail of Bits) que viven
+  en el repo upstream y **no** se vendorizan: úsalo como lista de clases de bug,
+  no como rutas locales.
 - Los veredictos de `fp-check` son evidencia para el triage del paso 4, no
   sustituyen el criterio del canon («un patrón no es una vulnerabilidad») ni
   descartan por sí solos un hallazgo que el usuario quiera investigar.
