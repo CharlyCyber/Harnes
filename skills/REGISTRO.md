@@ -1,6 +1,6 @@
 # Registro del Catálogo
 
-Estado: **15 skills públicas**; `core` activa 11, `all`, 15. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Parte de la procedencia y licencias sigue pendiente de verificar.
+Estado: **14 skills públicas**; `core` activa 10, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Parte de la procedencia y licencias sigue pendiente de verificar.
 
 ## react-next — módulo interno de web (2026-12-12)
 
@@ -18,21 +18,18 @@ dependencias ni telemetría; las menciones a «Analytics» son ejemplos de códi
 Límites y procedencia en `react-next/references/provenance.md`.
 
 
-## prisma — Prisma ORM 6 (2026-12-12)
+## prisma — Prisma ORM 6 (2026-12-12; retirada 2026-12-13)
 
-`prisma/skills` @ `4d24bca610f6abe794a3f973c906d1fa0526a366` (MIT con `LICENSE`):
-se copian verbatim `filters.md`, `relations.md` y `transactions.md` de
-`prisma-client-api`; `SKILL.md`, `version-differences.md` y
-`upgrade-6-to-7.md` son adaptación propia para **Prisma 6.x**, neutral respecto
-al proyecto: la skill lee la versión en `package.json` y en 7/8 solo evita
-mezclar APIs (revisión 2026-12-13; la primera versión decía «fijada a
-`^6.11.1`», citaba el portafolio y atribuía a v7 la API encadenada de Prisma
-8). Se descarta el resto del pack por desajuste de versión: CLI v7, Compute, Prisma
-Postgres hospedado, MongoDB, driver adapters y alias deprecados; también
-`prisma-orm-setup`, que crea apps en v8 y depende de una skill `prisma-8` no
-incluida. Sin scripts ni red. Los comandos destructivos (`migrate reset`,
-`db push --force-reset`, `--accept-data-loss`) exigen consentimiento explícito.
-Procedencia y límites en `prisma/references/provenance.md`.
+Adoptada desde `prisma/skills` @ `4d24bca610f6abe794a3f973c906d1fa0526a366`
+(MIT con `LICENSE`): tres referencias verbatim de `prisma-client-api` más
+`SKILL.md`, `version-differences.md` y `upgrade-6-to-7.md` propios para Prisma
+6.x. **Eliminada del canon el 2026-12-13 por decisión del operador** tras la
+revisión general: había entrado en `core` sin fallo registrado que la trajera
+(trinquete) y nació acoplada a un proyecto concreto; lo específico de un
+proyecto (versión de Prisma, scripts de `package.json`) pertenece al
+`AGENTS.md` de ese proyecto, y la documentación versionada de Prisma la da
+`context7` bajo demanda. El contenido queda en el historial de Git
+(`e98985e`, `skills/prisma/`); ver «Retiradas y dormidas».
 
 ## Motion review en web (2026-12-12)
 
@@ -230,6 +227,7 @@ Sin upstream verificado todavía; provienen del stack anterior y se conservan po
 
 | Fecha | Skill(s) | Razón |
 |---|---|---|
+| 2026-12-13 | `prisma` (eliminada) | Decisión del operador tras la revisión general del 12-13: entró en `core` el 12-12 sin fallo registrado, acoplada a un proyecto concreto; la referencia versionada de Prisma la cubre `context7` bajo demanda y lo específico de cada proyecto va en su `AGENTS.md`. Contenido en el historial (`e98985e`). |
 | 2026-12-08 | `engineering` (dormida, no borrada) | Ritual de actualización de modelo: candidata sin fallo registrado ni A/B ejecutado; su contenido es práctica general que los modelos actuales traen de serie y lo específico del harnés ya está en `global.md` y `charli-review`. Reactivable solo vía A/B. |
 | 2026-12-08 | `git-advanced-workflows`, `github-integration` (dormidas; borrado propuesto en el próximo ciclo de gardening) | Tutorial de Git y chuleta de `gh` genéricos, sin upstream verificado; la primera remite a recursos inexistentes y enseña `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Ninguna codifica una preferencia o límite propios. |
 | 2026-11-10 | `cavecrew` | Retirada a petición del usuario: solapa parcialmente con la compresión de `caveman`; no era idéntica, ya que se centraba en delegar a tres subagentes que faltaban. Estaba dormida. |
