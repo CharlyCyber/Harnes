@@ -98,6 +98,6 @@ Output en `<videos_dir>/edit/final.mp4`. El directorio skill se mantiene limpio.
 
 ## Complementa
 
-**`references/analyze.md`** (READ) — analiza un video descargado: extrae frames, transcribe y responde preguntas sobre lo que se ve y se oye. Scripts en `scripts/` (`watch.py`, `download.py`, `frames.py`, `transcribe.py`).
+**`references/analyze.md`** (READ) — puntero al flujo único de análisis en `analizar-videos/SKILL.md`; usa la guía y el script canónicos allí. Este módulo trata de edición, no añade una segunda implementación de análisis.
 **video-use** (WRITE) — edita y produce videos nuevos.
 **hyperframes** — composiciones de video HTML, animations, overlays, captions.

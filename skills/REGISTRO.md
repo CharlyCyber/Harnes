@@ -2,6 +2,23 @@
 
 Estado: **14 skills públicas**; `core` activa 10, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## Revisión de seis repositorios candidatos (2026-12-14)
+
+Sin skills ni motores externos nuevos; se integran mejoras puntuales en routers
+existentes y se registran los descartes:
+
+| Fuente | Resultado |
+|---|---|
+| `CloudAI-X/threejs-skills` | Duplicado exacto de las 13 referencias MIT ya vendorizadas en `3d-web-designer/references/threejs/` al commit `0e181866f095b5f06d005133876e926515390d95`; no se vuelve a copiar. |
+| `AustinZ21/cinematic-skills` | Se fusiona el método de shot planning en `video/references/motion.md`; sin nueva skill, assets ni pipeline pesado. MIT; commit `0e5b3fe575740cd022d9ffdec7b7568684c885a5`. |
+| `yt-dlp/yt-dlp` | Herramienta, no skill; ya es dependencia opcional/usada por `analizar-videos`. Sin código/binary/actualizador. Unlicense; commit `66f1f42f88c01399e4e80b415210c89b40ecd2a3`. |
+| `bradautomates/claude-video` | Se mantiene el análisis Harnés actual; no se duplican watch/scripts ni se añaden motores. Se añaden límites de evidencia y privacidad a `analizar-videos`. MIT; commit `03ceb42f7fa2c4439aca01752118044baabffb8f`. |
+| `JuneYaooo/rea-video` | No confundir con `morluto/rea`, ya integrado para ingeniería inversa de aplicaciones. Se adoptan solo principios de evidencia/incertidumbre en el análisis actual; CLI/plugin/VLM y pipeline de producción quedan fuera. Apache-2.0; commit `d209d14f9bbe7bdced321b2fa5ef58eb7652381c`. |
+| `anthropics/skills` → `webapp-testing` | Reconocimiento de UI dinámica y test por estado integrado en el test web existente; helper/script y dependencias fuera por shell inseguro y solapamiento con QA instalado. Apache-2.0; commit `c82f95bc9d46711013adb11f692bcd915f559ce0`. |
+
+Procedencia detallada en `video/references/provenance.md` y
+`web/references/provenance.md`. `core` sigue en 10, `all` en 14.
+
 ## 3d-web-designer — Three.js r186 y mundos por scroll (2026-12-13)
 
 - `references/threejs/`: `cloudai-x/threejs-skills` @
