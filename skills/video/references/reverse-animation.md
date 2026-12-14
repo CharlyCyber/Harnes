@@ -8,7 +8,7 @@ Carga esta guía cuando el objetivo dependa de una referencia concreta: «haz qu
 |---|---|---|
 | Replicar una animación o interacción específica de una web en código | Componente/código en el proyecto existente + evidencia de comparación | Flujo de esta guía; conserva el stack y consulta `web-animation/SKILL.md` si hace falta |
 | Replicar el movimiento de un GIF, grabación, MP4 o prototipo | Animación implementada en el destino indicado + evidencia | Flujo de esta guía; `frames.ts` extrae muestras de la referencia |
-| Inspirarse en el **estilo** de un vídeo para crear otro vídeo | Nuevo vídeo con identidad propia; no copiar sus planos, recursos ni contenido | Analiza con `video-use/references/analyze.md`, define una ficha de estilo y crea por `motion.md`/edición |
+| Inspirarse en el **estilo** de un vídeo para crear otro vídeo | Nuevo vídeo con identidad propia; no copiar sus planos, recursos ni contenido | Analiza con `analizar-videos/SKILL.md`, define una ficha de estilo y crea por `motion.md`/edición |
 | Crear desde cero un vídeo con características descritas | Vídeo, storyboard o prompt, según lo solicitado | Router principal `video/SKILL.md`; `preflight-test.md` cuando aporte valor |
 | Hacer un vídeo promocional de un sitio, app o producto | Vídeo promocional, no cambios al sitio | Ruta de promo en `video/SKILL.md`; motion/HyperFrames o edición según materiales |
 | Recorrer y mostrar la web real a partir de una URL | Grabación/vídeo del sitio real, no una simulación | `video/references/website-demo.md`; usa `html-demo` solo para una recreación identificada como tal |

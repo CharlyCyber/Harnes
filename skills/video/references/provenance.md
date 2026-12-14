@@ -49,3 +49,38 @@ los agentes reales solo se consideran verificados si se ejecutan en un entorno
 con las herramientas correspondientes; la ausencia de FFmpeg se informa.
 
 Los repositorios fueron revisados estáticamente de forma parcial, no auditados ni probados visualmente de extremo a extremo. Ningún servicio, dependencia de sistema o audio de ellos queda instalado por esta integración.
+
+## Revisión selectiva — vídeo y multimedia (2026-12-14)
+
+Se inspeccionaron los repositorios pedidos; no se instalaron paquetes, no se
+copiaron motores externos ni se añadieron skills públicas o internas nuevas.
+
+- `AustinZ21/cinematic-skills` @ `0e5b3fe575740cd022d9ffdec7b7568684c885a5`
+  (MIT, `skills/shot-director` y `skills/still-to-film`): se adaptó al
+  `motion.md` existente un método compacto de planificación y revisión de
+  planos (movimiento motivado, un movimiento principal, inicio/final, espacio,
+  ritmo y continuidad). No se copian sus referencias, plantillas, scripts,
+  assets, modelo de profundidad ni pipeline con PyTorch/Blender/HyperFrames.
+  `still-to-film` queda sin adoptar: pipeline especializado con dependencias
+  pesadas y solapamiento parcial con motion/edición existentes.
+- `JuneYaooo/rea-video` @ `d209d14f9bbe7bdced321b2fa5ef58eb7652381c`
+  (Apache-2.0; plugin y CLI propios): se retienen solo principios de análisis
+  que encajan en `analizar-videos`: separar observación de inferencia y declarar
+  incertidumbre al inferir procedencia o método de producción. No se copia ni
+  ejecuta su CLI, plugin, VLM, módulos de generación, assets, muestras ni
+  afirmaciones de precisión. El flujo de análisis Harnés no tiene detección
+  automática de cortes ni clasificador de producción.
+- `bradautomates/claude-video` @ `03ceb42f7fa2c4439aca01752118044baabffb8f`
+  (MIT): revisión de `watch` y sus scripts/tests. Comparte el espacio funcional
+  con `analizar-videos`; sus elementos distintivos incluyen selección de frames
+  por escenas, WhisperX local, carga a Gemini y una configuración con opciones
+  avanzadas de cookies. No se portan motores ni scripts. El modo local WhisperX
+  necesita descarga e instalación de modelos; Gemini transmite el vídeo a
+  Google; ninguna de esas capacidades se atribuye al módulo Harnés. Se adoptan
+  como límites explícitos la procedencia de evidencia y la autorización previa
+  al envío de audio a proveedores.
+- `yt-dlp/yt-dlp` @ `66f1f42f88c01399e4e80b415210c89b40ecd2a3`
+  (Unlicense): es un descargador/herramienta, no una skill. Harnés ya lo llama
+  desde el flujo existente; no se incorpora código, binario, documentación
+  duplicada ni un actualizador. Se refuerzan permisos, no evasión de controles,
+  y no instalación/actualización automática.

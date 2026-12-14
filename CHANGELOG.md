@@ -2,6 +2,16 @@
 
 ## Sin publicar
 
+- **Fusión selectiva de seis repositorios evaluados (2026-12-14), sin nuevas
+  skills ni dependencias.** `video/references/motion.md` incorpora planificación
+  concreta de planos desde `cinematic-skills`; `analizar-videos` distingue
+  evidencia/inferencia, muestreo, permisos y autorización de subida de audio;
+  `video-use/references/analyze.md` remite al flujo canónico en vez de duplicar
+  instrucciones. `web/references/preflight-test.md` gana QA de apps dinámicas
+  por estado observable, sin copiar el helper inseguro ni instalar Playwright.
+  `threejs-skills` ya estaba integrado; `yt-dlp` es herramienta existente;
+  `claude-video` y `rea-video` no se incorporan como motores. Procedencia y
+  descartes: `skills/REGISTRO.md`, `knowledge/decisions.md`.
 - **`3d-web-designer` gana la API actual de Three.js y el método de mundos
   por scroll (2026-12-13), sin skills públicas nuevas.** `references/threejs/`:
   las trece skills de cloudai-x (MIT, verbatim; three r186, R3F 9.8, drei

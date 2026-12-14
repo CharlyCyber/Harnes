@@ -160,3 +160,16 @@ recomendación upstream) y lista las erratas detectadas en revisión; los
 
 Ambos corpus son referencias de `3d-web-designer` (módulo interno que `web`
 enruta): sin skill pública ni módulo nuevo; `core` y `all` sin cambios.
+
+## Verificación de webapps (2026-12-14)
+
+Inspección de `anthropics/skills` @
+`c82f95bc9d46711013adb11f692bcd915f559ce0`, módulo
+`skills/webapp-testing` (Apache-2.0, su `LICENSE.txt`). Se adaptó al test de
+web existente el reconocimiento previo de una UI dinámica, selectores basados
+en el DOM renderizado, espera por condiciones de producto y captura de errores.
+No se vendorizan el helper `with_server.py`, ejemplos ni dependencias: el helper
+usa `shell=True` para iniciar comandos, espera por puerto sin verificar salud de
+la aplicación y bloquea stdout/stderr en pipes; además el canon ya define el
+reparto de QA con `agent-browser` y `chrome-devtools-mcp`. No se crea una skill
+pública ni un módulo interno.

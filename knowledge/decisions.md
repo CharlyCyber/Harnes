@@ -1,5 +1,38 @@
 # Registro de Decisiones
 
+## 2026-12-14 — revisión de seis repos; fusiones sin skills nuevas
+
+- **Three.js:** `CloudAI-X/threejs-skills` coincide con la referencia MIT ya
+  fijada y vendorizada en `3d-web-designer`; no hay nada que añadir.
+- **Dirección cinematográfica:** `AustinZ21/cinematic-skills` aporta método
+  útil y distinto para convertir adjetivos en instrucciones de plano. Se
+  compacta dentro de `video/references/motion.md` (propósito, un movimiento
+  principal, trayectoria, inicio/final, espacio, ritmo y revisión); no se
+  incorpora el paquete `still-to-film`, sus modelos/dependencias ni assets.
+- **Análisis:** `claude-video` y `yt-dlp` ocupan el mismo espacio que el
+  `analizar-videos` existente; Harnés ya trae duplicada byte-a-byte su propia
+  implementación de análisis bajo `video-use`. Se deja una única guía canónica
+  y se convierte `video-use/references/analyze.md` en puntero. El análisis gana
+  advertencias explícitas: captions y frames son evidencia distinta, muestreo
+  limitado, permiso de descarga, y autorización previa antes de enviar audio a
+  APIs. No se añaden Gemini, WhisperX, scripts de instalación/cookies ni
+  afirmaciones de detección de escenas; no hay test de mejora que justifique
+  reemplazar el motor presente.
+- **`JuneYaooo/rea-video` no es el `morluto/rea` ya adoptado.** Su breakdown
+  audiovisual es rico pero requiere su propio CLI, VLM y pipeline. Solo se
+  fusiona el principio de documentar observación frente a inferencia e
+  incertidumbre en el análisis actual; no se añade una herramienta de
+  clasificación ni de réplica.
+- **QA web:** `anthropics/skills/webapp-testing` aporta una secuencia compacta
+  de reconnaissance-then-action y espera por estado real. Se fusiona en
+  `web/references/preflight-test.md`; no se copian scripts de servidor (uno usa
+  `shell=True`) ni se añade Playwright/otra skill: el router ya reparte QA entre
+  `agent-browser` y `chrome-devtools-mcp`.
+- **Efecto de catálogo:** sin skills públicas, módulos internos, dependencias,
+  configuración o instalaciones nuevas; `core` 10 / `all` 14. Commits,
+  licencias, límites y archivos modificados en `skills/REGISTRO.md` y los
+  respectivos `provenance.md`.
+
 ## 2026-12-13 — Three.js actual y mundos por scroll entran en `3d-web-designer`; `MengTo/Skills` entero, no
 
 - **Detonante:** el operador pidió `npx skills add cloudai-x/threejs-skills

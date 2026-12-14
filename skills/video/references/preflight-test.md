@@ -43,7 +43,7 @@ en `brief.md` dentro de la carpeta del proyecto para trazabilidad.
 | g | Pieza musical / al beat | Motion o edición + `beat-sync.md` |
 | h | Tarjetas estáticas, loops o montaje libre | `general-video/SKILL.md` |
 | i | Replicar una animación/motion de una web, vídeo, GIF o prototipo | `references/reverse-animation.md`; definir alcance y fidelidad |
-| j | Crear vídeo a partir del estilo visual de una referencia (no réplica literal) | `video-use/references/analyze.md` + ruta motion/edición |
+| j | Crear vídeo a partir del estilo visual de una referencia (no réplica literal) | `analizar-videos/SKILL.md` + ruta motion/edición |
 | k | Otro (describe) | El router decide |
 
 El agente mapea la elección a la ruta del router y avisa si cambia el plan

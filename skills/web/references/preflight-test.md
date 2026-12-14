@@ -137,3 +137,29 @@ Tras el build, verificación final: navegador real (consola, red, screenshots en
 breakpoints, teclado/foco, reduced-motion, CWV si el MCP lo permite); lo que no
 puedas verificar, se declara. El test previo es por proyecto y no sustituye la
 evaluación de la skill (si existiera un protocolo equivalente para web).
+
+## Verificar una app en ejecución
+
+- Para HTML estático, inspecciona primero el archivo y prueba con una vía de
+  navegador ya disponible. Para una app dinámica, comprueba si el servidor del
+  proyecto ya está activo; si no, sigue el comando documentado por el propio
+  proyecto y los permisos de su entorno. No instales Playwright ni arranques
+  scripts de terceros para probar algo que puede verificarse con las herramientas
+  ya disponibles.
+- Haz reconocimiento antes de actuar: abre la ruta pertinente, espera una
+  señal real de que la UI está lista, toma una captura o inspecciona el DOM
+  renderizado, identifica controles visibles y usa después selectores por rol,
+  nombre o texto accesible. Prueba el flujo y el resultado esperado, no solo que
+  la página cargue.
+- `networkidle` no es una condición universal de finalización: polling, sockets,
+  analítica y streaming pueden mantener actividad indefinidamente. Prefiere una
+  señal específica del producto (elemento visible/estado esperado); evita
+  `sleep` fijo como sincronización si existe una espera por condición.
+- Cuando el navegador disponible lo permita, recoge errores de consola y de
+  navegación, guarda capturas antes/después y cierra la sesión al terminar.
+  Aísla los datos de prueba; no envíes formularios a usuarios reales ni alteres
+  producción sin autorización. Si un test exige mutación, autenticación o datos
+  del cliente, acuerda el entorno y el alcance primero.
+- Una captura, la consola sin errores o un test automatizado no prueban por sí
+  solos accesibilidad, responsive o funcionamiento en otros navegadores. Informa
+  qué viewport, flujo y herramienta se probaron y qué quedó sin verificar.
