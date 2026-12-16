@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+- **Menos skills públicas; web consolidada (2026-12-14).** `core` baja de 10
+  a 5 (`context7`, `mobile-design`, `security-audit`, `video`, `web`) y `all` de
+  14 a 12. `advanced-scraping` y `chrome-devtools-mcp` se trasladan como guías
+  internas a `web/references/` y el router las carga por tarea; `scraping.md`
+  deja de recomendar evasión de bloqueos. `find-skills`, `ship` y `triage`
+  quedan disponibles en `all`, fuera del perfil mínimo. No se borran
+  capacidades ni se añaden dependencias. Detalle/procedencia en
+  `skills/REGISTRO.md` y `skills/web/references/provenance.md`.
 - **Fusión selectiva de seis repositorios evaluados (2026-12-14), sin nuevas
   skills ni dependencias.** `video/references/motion.md` incorpora planificación
   concreta de planos desde `cinematic-skills`; `analizar-videos` distingue

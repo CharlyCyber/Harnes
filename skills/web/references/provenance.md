@@ -1,8 +1,10 @@
 # Procedencia y alcance de la integración web
 
-Skill `web` como entrada única (2026-11-15). No mueve directorios: los cuatro
-módulos viven en su sitio como **módulos internos** del canon (no se enlazan
-como skills públicas), como en `video`. Contenido propio sin reescritura.
+`web` es la entrada única para el dominio web desde 2026-11-15. Sus seis
+módulos internos siguen en el canon y no se enlazan como skills públicas, como
+en `video`. Desde 2026-12-14, las guías de scraping y Chrome DevTools viven
+físicamente bajo `web/references/` y se cargan solo por el router. Las referencias
+especifican qué contenido fue adaptado o conservado verbatim.
 
 - `charli-design` (fusión propia 2026-10-31): taste-skill (Leonxlnx @ `12af471f`, MIT; ver `skills/charli-design/LICENSE-upstream`) + Impeccable/frontend-polish (upstream actual declara Apache-2.0; versión exacta vendorizada no verificada). Es el núcleo anti-slop y de marca CHARLI; su procedencia detallada está en `skills/REGISTRO.md` ("Adopciones propias").
 - `web-animation`: skill del canon (Framer Motion y GSAP). Origen exacto no verificado; se conserva con nota en REGISTRO pendiente de atribución. Añadido el 2026-11-15 el corpus nativo `references/platform/` (Modern Web Guidance de Google Chrome, Apache-2.0; `LICENSE-modern-web-guidance.txt` incluido). Actualizado selectivamente el 2026-11-22 de v1.0.0 (`4dd968349e54ca45a05dd5c818fb035c9054b022`) a v1.0.1 (`64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65`): las mismas 16 guías vendorizadas siguen copiadas verbatim, y dos guías de motion/scroll se reemplazaron completas; el resto del corpus no está incluido y su consulta exige red y autorización (ver `platform/README.md`).
@@ -104,9 +106,29 @@ Chromium): el test de entorno que el agente ejecuta antes de construir
 (`preflight-test.md`, parte B; no es un test de `sync/tests`) la detecta con
 `agent-browser --version` y, si falta, el agente propone el comando fijado a
 0.45.0 y espera autorización. Reparto con
-`chrome-devtools-mcp`: interacción y QA → CLI; red, rendimiento, consola y
+`chrome-devtools-mcp.md`: interacción y QA → CLI; red, rendimiento, consola y
 memoria → MCP. El stub `skills/agent-browser/SKILL.md` del paquete («prefer
 agent-browser over any other browser tool») no se adopta; manda el router.
+
+## Scraping y Chrome DevTools bajo el router `web` (2026-12-14)
+
+- `scraping.md` reorganiza la antigua `skills/advanced-scraping/SKILL.md` como
+  guía interna del router. Se conserva extracción estática/dinámica y se
+  eliminan recomendaciones de evasión (rotación de proxies/identidades); ahora
+  exige acceso autorizado, respeta límites y se detiene ante bloqueos. El
+  upstream y la licencia del archivo heredado no están identificados en el
+  canon; no se afirma procedencia ni se sincroniza material externo.
+- `chrome-devtools-mcp.md` reorganiza la antigua
+  `skills/chrome-devtools-mcp/SKILL.md`. Referencia de inventario/configuración
+  contrastada con el upstream Apache-2.0
+  `ChromeDevTools/chrome-devtools-mcp` @
+  `ab911a6dd71ed4960c1c679f831c7b5607bc5505` (2026-11-21; atribución registrada
+  en `skills/REGISTRO.md`). No instala ni registra el servidor; `web` usa la
+  referencia solo si el MCP ya está conectado.
+
+Ambas guías quedan bajo `web/references/`, no son skills públicas ni nuevas
+integraciones. `last30days` permanece independiente y opcional porque cubre
+investigación reciente en redes/web, no solo diseño y desarrollo web.
 
 ## Growth — SEO, JSON-LD, CRO y analítica (2026-12-13)
 
@@ -176,5 +198,5 @@ en el DOM renderizado, espera por condiciones de producto y captura de errores.
 No se vendorizan el helper `with_server.py`, ejemplos ni dependencias: el helper
 usa `shell=True` para iniciar comandos, espera por puerto sin verificar salud de
 la aplicación y bloquea stdout/stderr en pipes; además el canon ya define el
-reparto de QA con `agent-browser` y `chrome-devtools-mcp`. No se crea una skill
-pública ni un módulo interno.
+reparto de QA con `agent-browser` y `chrome-devtools-mcp.md`. No se crea una
+skill pública ni un módulo interno.
