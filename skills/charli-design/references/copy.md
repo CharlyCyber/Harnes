@@ -151,7 +151,10 @@ the client confirms or replaces it.
 
 ## 6. Things that read as generated
 
-`lint.mjs` flags most of these.
+`lint.mjs` flags most of these. Treat any automated copy check as a heuristic: inspect each match
+in context, because legitimate wording can trigger it and a clean score proves neither clarity nor
+human authorship. Edit for the reader and the evidence, not to satisfy a score; never disguise prose
+to silence a rule.
 
 - Verbs and adjectives of the genre: unlock, unleash, supercharge, elevate, empower, streamline,
   seamless, effortless, robust, cutting-edge, next-generation, world-class, all-in-one, blazing fast.
