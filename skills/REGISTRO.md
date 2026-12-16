@@ -1,6 +1,25 @@
 # Registro del Catálogo
 
-Estado: **14 skills públicas**; `core` activa 10, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Parte de la procedencia y licencias sigue pendiente de verificar.
+Estado: **12 skills públicas**; `core` activa 5, `all`, 12. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`. Parte de la procedencia y licencias sigue pendiente de verificar.
+
+## Perfil mínimo y guías web consolidadas (2026-12-14)
+
+Sin pérdida de contenido especializado, plugins ni dependencias. Las guías antes
+expuestas como skills públicas independientes se trasladan a `web/references/`:
+`advanced-scraping` → `scraping.md` y `chrome-devtools-mcp` →
+`chrome-devtools-mcp.md`; `web/SKILL.md` las enruta según el encargo. La guía de
+scraping se ajusta para no recomendar evasión de autenticación, controles
+anti-bot ni bloqueos. Su procedencia/licencia upstream no se pudo verificar; no
+se reivindica autoría ni se actualiza desde una fuente externa. La guía de
+Chrome DevTools conserva la referencia upstream Apache-2.0 ya registrada más
+abajo.
+
+`core` pasa de 10 a 5: `context7`, `mobile-design`, `security-audit`, `video` y
+`web`. `find-skills`, `ship` y `triage` permanecen en el canon y en `all`, pero
+se retiran del perfil predeterminado por ser flujos bajo demanda. `last30days`
+permanece opcional como investigación reciente transversal; no se fuerza dentro
+del router de diseño/desarrollo web. El catálogo público queda en 12; no se
+eliminan capacidades.
 
 ## Revisión de seis repositorios candidatos (2026-12-14)
 
@@ -17,7 +36,8 @@ existentes y se registran los descartes:
 | `anthropics/skills` → `webapp-testing` | Reconocimiento de UI dinámica y test por estado integrado en el test web existente; helper/script y dependencias fuera por shell inseguro y solapamiento con QA instalado. Apache-2.0; commit `c82f95bc9d46711013adb11f692bcd915f559ce0`. |
 
 Procedencia detallada en `video/references/provenance.md` y
-`web/references/provenance.md`. `core` sigue en 10, `all` en 14.
+`web/references/provenance.md`. En esa revisión, `core` seguía en 10 y `all`
+en 14; el perfil actual se registra arriba.
 
 ## skills.sh — revisión de populares relevantes (2026-12-14)
 
@@ -336,11 +356,15 @@ Instaladas vía CLI de skills en su adopción histórica (`~/.agents/.skill-lock
 
 `craft-anything` (`storytold/craft-anything` @ `2e7dfa5e`): **documentada, no adoptada ni instalada**. Alternativa opt-in a REA para rebuild+check (webs/apps/juegos, ~320 tools CLI+MCP, MIT OR Apache-2.0, **early alpha**); puntero en `reverse-engineer-anything/SKILL.md`, inventario opcional en `config/mcp.json`, estado `no verificado` en `knowledge/mcps.md`. No se vendoriza; no se modifica ninguna config MCP.
 
-## Stack base heredado (15; cavecrew retirada; 2 dormidas)
+## Stack base heredado (13 skills + 2 guías web; cavecrew retirada; 2 dormidas)
 
 Sin upstream verificado todavía; provienen del stack anterior y se conservan por uso real. **Antes de modificar una, registrar su fuente.** `git-advanced-workflows` y `github-integration` están dormidas desde 2026-12-08 (contenido genérico que el modelo ya domina; sin preferencia propia). Las entradas `3d-web-designer`, `scroll-film-studio` y `web-animation` se conservan como módulos internos de `web` (ver "Web unificada"); siguen sin upstream verificado.
 
-`3d-web-designer`, `advanced-scraping`, `analizar-videos`, `caveman`, `chrome-devtools-mcp`, `context7`, `git-advanced-workflows`, `github-integration`, `mobile-design`, `no-mistakes`, `scroll-film-studio`, `ship`, `triage`, `video-use`, `web-animation`.
+`3d-web-designer`, `analizar-videos`, `caveman`, `context7`, `git-advanced-workflows`, `github-integration`, `mobile-design`, `no-mistakes`, `scroll-film-studio`, `ship`, `triage`, `video-use`, `web-animation`.
+
+Las guías `advanced-scraping` y `chrome-devtools-mcp` se preservan bajo
+`web/references/`; ya no son skills independientes. Véase «Perfil mínimo y guías
+web consolidadas».
 
 ## Retiradas y dormidas
 

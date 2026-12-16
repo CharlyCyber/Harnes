@@ -108,8 +108,9 @@ Comprueba y reporta en pocas líneas: runtime (`node --version`, gestor de
 paquetes por lockfile: pnpm/yarn/npm/bun), framework del proyecto (`package.json`),
 `git status` breve, navegador disponible (Chrome/Chromium), CLI
 `agent-browser --version` (si existe, es la vía preferida para interacción y
-QA: `agent-browser.md`), MCP de navegador (`chrome-devtools-mcp`) u otra vía de
-verificación real, espacio en disco. Lo que falte degrada el plan y se declara;
+QA: `agent-browser.md`), MCP de navegador si está conectado
+(`chrome-devtools-mcp.md`) u otra vía de verificación real, espacio en disco.
+Lo que falte degrada el plan y se declara;
 **no instales ni actualices nada sin autorización** (tampoco `agent-browser`:
 propón el comando y espera el OK).
 

@@ -73,14 +73,9 @@
   ],
   "profiles": {
     "core": [
-      "advanced-scraping",
-      "chrome-devtools-mcp",
       "context7",
-      "find-skills",
       "mobile-design",
       "security-audit",
-      "ship",
-      "triage",
       "video",
       "web"
     ],
