@@ -133,6 +133,11 @@ arrow, on the primary action, if the direction uses arrows at all.
 Never invent customers, quotes from named people, press logos, user counts, ratings or benchmarks.
 Invented proof is both dishonest and a recognised tell.
 
+If a requested claim is not supported by the supplied material, do not invent it, quietly omit it,
+or imply it with softer wording. Tell the author which part lacks evidence, offer the nearest
+supportable alternative, and name the specific source or proof that would justify the original.
+Keep any conditions or limits attached to evidence wherever the claim appears.
+
 When the brief supplies no proof, use what is true by construction:
 
 - Show the thing itself, large. A real demonstration outranks any quote.
