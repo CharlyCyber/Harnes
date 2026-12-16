@@ -117,10 +117,15 @@ agent-browser over any other browser tool») no se adopta; manda el router.
 script, `cro/scripts/screen-counts.mjs` (Node, sin dependencias ni red), porque
 una referencia lo invoca; según su cabecera, adapta `scripts/check.py` de
 `lodar/caveman-marketing` (MIT, © 2026 5dive) vía el PR #893 del upstream, sin
-commit fijado en el propio archivo. El resto del pack (copywriting, ads, email…) queda
-fuera: `copywriting` solapa con `charli-design/references/copy.md` y lo demás
-no es trabajo de este estudio. Reglas del canon, módulos hermanos ausentes y
-erratas upstream detectadas en la revisión del PR en `growth/README.md`.
+commit fijado en el propio archivo. El resto del pack (copywriting completo, ads, email…) queda
+fuera. Del `copywriting/SKILL.md` en
+[coreyhaines31/marketingskills @ `c649eb2177f4c0b00537f44ae49584013108ef8e`](https://github.com/coreyhaines31/marketingskills/tree/c649eb2177f4c0b00537f44ae49584013108ef8e)
+(MIT) se adaptó únicamente en `charli-design/references/copy.md` §5 la pauta
+de nombrar la evidencia que falta y la alternativa sustentable al rechazar una
+afirmación. No se copia texto ni se incorpora el módulo entero; la licencia MIT
+ya está registrada en `../licenses/marketingskills-MIT.txt`. Reglas del canon,
+módulos hermanos ausentes y erratas upstream detectadas en la revisión del PR
+en `growth/README.md`.
 
 ## GSAP oficial en web-animation (2026-12-13)
 

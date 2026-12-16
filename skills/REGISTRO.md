@@ -35,6 +35,18 @@ No se adoptan por ranking solo: la frecuencia de instalación guía qué compara
 pero la integración exige un hueco real, compatibilidad con las guardrails y
 procedencia/licencia verificables.
 
+## Revisión de cuatro fuentes del usuario (2026-12-14)
+
+| Fuente fijada | Procedencia/licencia | Decisión en el Harnés |
+|---|---|---|
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997) @ `658a9d0ff51e087300d864d8fa3569426337f997` | MIT (`LICENSE`) | Se incorporan solo pautas opt-in de presentación de bajo esfuerzo cognitivo en `instructions/global.md`; no se asume diagnóstico, no se copia la explicación clínica y no se adoptan el plugin ni los hooks. |
+| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master/tree/b9f82f6173b93bc6a2663c131262aa49150ca045) @ `b9f82f6173b93bc6a2663c131262aa49150ca045` | MIT (`LICENSE`) | No se integra su colección extensa de plantillas dependientes de herramientas/modelos; las salvaguardas de instrucciones no fiables, secretos y criterios observables ya existen, y no hay un módulo local de creación de prompts que sea un destino natural. |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/c649eb2177f4c0b00537f44ae49584013108ef8e) @ `c649eb2177f4c0b00537f44ae49584013108ef8e` | MIT (`LICENSE`; aviso ya incluido en `skills/web/licenses/marketingskills-MIT.txt`) | Se adapta solo la regla de no retirar ni suavizar una afirmación sin evidencia en `charli-design/references/copy.md` §5: nombrar la brecha, ofrecer alternativa sustentable e indicar qué prueba habilitaría la afirmación original. El resto solapa con el módulo de copy existente. |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/1c8474f0f4e031e16797887616f64f0c32c9461a) @ `1c8474f0f4e031e16797887616f64f0c32c9461a` | Apache-2.0 (`LICENSE`) y `NOTICE` | No se integra el plugin/software: añade captura automática de actividad mediante hooks, worker, almacenamiento SQLite, observador de IA y opción de sync cloud; analítica anónima está activa por defecto. Requeriría dependencias y cambiaría el modelo de privacidad/memoria. |
+
+Sin skills nuevas, plugins, hooks ni dependencias. Las licencias se verificaron en
+los commits fijados; la evaluación es estática y no incluye instalación ni ejecución.
+
 ## 3d-web-designer — Three.js r186 y mundos por scroll (2026-12-13)
 
 - `references/threejs/`: `cloudai-x/threejs-skills` @

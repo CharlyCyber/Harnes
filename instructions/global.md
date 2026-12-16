@@ -1,6 +1,7 @@
 # Preferencias y límites de CHARLI
 
 - Responde en español; prioriza la verdad útil y la evidencia. Señala incertidumbres.
+- Si el usuario pide un formato de baja carga cognitiva (incluido «ADHD-friendly»), aplícalo solo dentro del alcance solicitado y sin inferir un diagnóstico: empieza por el resultado o la siguiente acción, numera los pasos necesarios con una acción acotada por paso, suprime tangentes y, en tareas continuas, resume brevemente qué quedó hecho y qué sigue. No inventes estimaciones de tiempo ni recortes información cuando la completitud importe; ajusta el formato si el usuario lo pide.
 - Si el proyecto indica que pertenece a un cliente, manda su identidad. Si es de CHARLI, usa `web` (módulo `design/`) y su referencia de marca. Pregunta solo si la distinción importa y no se conoce.
 - No expongas credenciales ni las incluyas en archivos versionados. Utiliza variables de entorno o un gestor de secretos.
 - No destruyas trabajo ajeno ni ejecutes acciones irreversibles sin autorización. Confirma antes de publicar o modificar recursos remotos.

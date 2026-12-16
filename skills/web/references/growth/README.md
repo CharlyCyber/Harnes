@@ -37,9 +37,11 @@ lectura desde proyectos.
   de enrutado y descripciones (`copywriting`, `seo`, `programmatic-seo`,
   `site-architecture`, `ai-seo`, `link-building`, `marketing-loops`,
   `conversion-tracking`, `attribution`, `ab-testing`, `signup`, `popups`,
-  `revops`, `directory-submissions`, `referrals`…) **no están en el canon**: no
-  los busques ni los descargues; resuélvelo con lo vendorizado o declara el
-  hueco.
+  `revops`, `directory-submissions`, `referrals`…) **no están como módulos en el
+  canon**: no los busques ni descargues; resuélvelo con lo vendorizado o declara
+  el hueco. Del módulo `copywriting` solo se adaptó a `charli-design/references/copy.md`
+  §5 la pauta de especificar la evidencia que falta para sostener una afirmación;
+  no se incorpora su skill completa (ver procedencia web).
 - Herramientas que el upstream propone ejecutar (`npx -y lighthouse`, crawlers,
   validadores) se rigen por `web`: nada de `npx`/instalaciones a ciegas; usa lo
   ya instalado o pide autorización con versión fijada.
