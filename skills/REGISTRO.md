@@ -19,6 +19,22 @@ existentes y se registran los descartes:
 Procedencia detallada en `video/references/provenance.md` y
 `web/references/provenance.md`. `core` sigue en 10, `all` en 14.
 
+## skills.sh — revisión de populares relevantes (2026-12-14)
+
+El leaderboard consultado muestra instalaciones agregadas, no una medida de
+calidad o encaje. Se cruzó una muestra de las posiciones altas con las capacidades
+del catálogo; no se auditó cada skill del directorio.
+
+| Skill / popularidad observada | Encaje con Harnés | Decisión |
+|---|---|---|
+| `find-skills` (4,8 M), `agent-browser` (2,1 M), `hyperframes` y `hyperframes-cli` (~2 M), `web-design-guidelines` (~988 K), `vercel-react-best-practices` (~993 K), `frontend-design` (1,3 M), `design-mobile-apps` (2 M) | Ya hay descubrimiento, CLI de navegador, HyperFrames, pautas de UI, prácticas React/Next, diseño anti-slop y guía de producto móvil. `design-mobile-apps` es en cambio una skill ligada a la API de Sleek, no una guía general de diseño móvil. | No duplicar; no adoptar la API específica de Sleek. |
+| `mattpocock/skills`: `prototype` (1,2 M), `codebase-design` (~1,1 M) | Aportan prototipado desechable para responder una pregunta concreta y criterios de interfaz/seam y módulos profundos, poco explícitos en `engineering`. | Integrados selectivamente en `engineering/references/incremental.md`; `web` los enruta si la duda central es de estado/interacción. Sin skill ni dependencia nueva. Commit fuente MIT `f56ededbf47d58775d2f18985744a6b0b7b06cb9`. |
+| `grill-me` (1,7 M), `grill-with-docs` (1,5 M), `handoff` (1,3 M) | El interrogatorio «relentless», la creación automática de ADR/glosario/tickets y el archivo de handoff tienen supuestos de interacción y estado que no encajan con las reglas proporcionales del Harnés y el handoff de Arena. | No incorporar literalmente; para requisitos ambiguos basta una pregunta bloqueante, leyendo primero el repo. |
+
+No se adoptan por ranking solo: la frecuencia de instalación guía qué comparar,
+pero la integración exige un hueco real, compatibilidad con las guardrails y
+procedencia/licencia verificables.
+
 ## 3d-web-designer — Three.js r186 y mundos por scroll (2026-12-13)
 
 - `references/threejs/`: `cloudai-x/threejs-skills` @

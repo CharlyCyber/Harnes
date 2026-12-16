@@ -1,17 +1,18 @@
 ---
 name: engineering
 description: >
-  Evidence-based software engineering for behavioral code changes, bug fixes,
-  multi-file implementation and code review. Use to reproduce failures, develop
-  in tested increments and report verification evidence. Complements web for UI;
-  does not replace project tooling, release workflows or native safety controls.
+  Evidence-based software engineering for behavioral changes, bug fixes,
+  multi-file implementation, state prototyping, module design and code review.
+  Use to reproduce failures, develop in tested increments and report verification
+  evidence. Complements web for UI; does not replace project tooling, release
+  workflows or native safety controls.
 license: MIT adaptations; upstream notices in licenses/
 ---
 
 # Ingeniería — cambios pequeños, evidencia observable
 
 El proyecto y las instrucciones del usuario mandan. Esta skill adapta una selección
-MIT de Addy Osmani y ECC; no instala sus plugins, comandos, hooks ni agentes.
+MIT de Addy Osmani, ECC y Matt Pocock; no instala plugins, comandos, hooks ni agentes.
 Lee las referencias relativas a la ruta **real** de esta skill, resolviendo el
 symlink del sync. Procedencia y límites: `references/provenance.md`.
 
@@ -28,7 +29,8 @@ symlink del sync. Procedencia y límites: `references/provenance.md`.
 |---|---|
 | Lógica nueva o cambio de comportamiento; regresión | `references/tdd.md` |
 | Fallo inesperado, causa incierta, build roto | `references/debugging.md` y después TDD |
-| Cambio grande o multifichero | `references/incremental.md` |
+| Cambio grande o multifichero; diseño estructural de módulos | `references/incremental.md` |
+| Incertidumbre central sobre una interacción o modelo de estado | `references/incremental.md` § «Prototipar para aprender» |
 | Revisión de diff o PR, sin implementar por defecto | `references/review.md` |
 | Cerrar una implementación o informar de checks | `references/verification.md` |
 | Varias tareas independientes en paralelo (worktrees) | `references/parallel-worktrees.md` |
