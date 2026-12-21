@@ -548,6 +548,16 @@ def audit(repo):
     md_files = [p for p in repo.rglob('*.md') if '.git' not in p.parts]
     for md in md_files:
         text = md.read_text(encoding='utf-8', errors='replace')
+        # Los ejemplos dentro de código no son enlaces del documento: payloads
+        # y snippets contienen `](…)` literales que no deben auditarse.
+        kept, in_fence = [], False
+        for line in text.splitlines():
+            if line.lstrip().startswith(('```', '~~~')):
+                in_fence = not in_fence
+                continue
+            if not in_fence:
+                kept.append(line)
+        text = re.sub(r'`[^`\n]*`', '', '\n'.join(kept))
         targets = [m.group(1) for m in link_re.finditer(text)] + [m.group(1) for m in ref_re.finditer(text)]
         for target in targets:
             target = target.strip().strip('<>')
