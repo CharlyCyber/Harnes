@@ -1,6 +1,51 @@
 # Registro del Catálogo
 
-Estado: **12 skills públicas**; `core` activa 5, `all`, 12. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo y 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`. Parte de la procedencia y licencias sigue pendiente de verificar.
+Estado: **14 skills públicas**; `core` activa 5, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset web de seguridad vive en `hacker/references/payloads/`. Parte de la procedencia y licencias sigue pendiente de verificar.
+
+## Revisión hacker/trading — 20 repos del operador (2026-12-21)
+
+Análisis estático sin ejecutar nada, sobre el HEAD de cada repo a 2026-12-21.
+**Adoptado el mismo día, curado** (ver el cierre): dos routers públicos nuevos
+en `all` —`hacker` y `trading`—, sin tocar `core`. Enfoque pedido:
+completo en ambos dominios (autorizado/CTF/lab/defensivo/reversing; y
+análisis/backtest/herramientas/ejecución), pero eso no implica vendorizar
+motores de ejecución ni payloads sin puerta de autorización.
+
+### Hacker (11): ninguna es una skill adoptable tal cual
+
+| Fuente | Qué es en realidad | Decisión propuesta |
+|---|---|---|
+| `swisskyrepo/PayloadsAllTheThings` @ `22a2a5f0a3016efd5ecf83d77512d5db2d01ce0a`, MIT | Cheatsheets de payloads web (XSS/SQLi/SSRF/SSTI/upload…) con listas Intruder; 454 archivos, activo | **Candidato serio** a subset vendorizado (solo `.md`, con atribución) como referencia interna de un futuro router `hacker`, tras gate de scope (autorizado/lab/CTF). Nunca dentro de `security-audit` (read-only) |
+| `HackTricks-wiki/hacktricks` @ `918629222ffca6444029f8398b6104f038f92e2a`, CC BY-NC 4.0 | La mayor wiki pentest/CTF de la lista; 1,33 GB | No vendorizar (NC + tamaño). Referencia externa enlazada y consultada bajo demanda |
+| `danielmiessler/SecLists` @ `3b393777c83b…`, MIT | Wordlists/datos para fuzzing; 3,77 GB | Herramienta externa (paquete Kali); no vendorizar. Solo nota de instalación en el router |
+| `lissy93/personal-security-checklist` @ `cf8cc8979c93…`, CC BY 4.0 | Checklist de higiene personal/privacidad (300+ tips), con web propia | Fusión puntual destilada en `security-audit` si se quiere el ángulo personal; no skill nueva |
+| `Hack-with-Github/Awesome-Hacking` @ `440486fd08b0…`, CC0 | Meta-índice de listas awesome (7 archivos) | Solo enlace en un índice de referencias; no vendorizar |
+| `djadmin/awesome-bug-bounty` @ `d63f5f44b41c…`, CC0 | Índice de programas bug bounty y write-ups | Solo enlace (dónde hay scope legítimo); no vendorizar |
+| `enaqx/awesome-pentest` @ `d70480bad202…`, sin `LICENSE` en repo | Lista de herramientas pentest | No vendorizar (licencia no fijada en archivo + solape); a lo sumo enlace |
+| `trimstray/the-book-of-secret-knowledge` @ `7d37069a361d…`, MIT | Lista generalista; último push 2024-11-19 | Descartar: parado y solapa todo lo demás |
+| `vitalysim/Awesome-Hacking-Resources` @ `daf4099f9917…`, GPL-3.0 | Lista CTF/exploit/reversing | Descartar: GPL en una lista de enlaces + solape |
+| `The-Art-of-Hacking/h4cker` @ `72e3da0fa141…`, MIT | Material de cursos (156 MB); trae 1 `SKILL.md` incidental (`codeguard`, secure coding) | Descartar el repo; `codeguard` se solapa con `security-audit`/`engineering` |
+| `wrong-nebula/sculta` @ `729f70ed2d481e4f271a4d2ef160ddcc878a7669`, GPL-3.0 | **No es hacking**: motor CAD/3D en Rust con MCP para agentes y un `SKILL.md` propio; instala vía `npx -y` sin pin | Mal clasificado. Fuera de hacker; como mucho, evaluar aparte como herramienta externa para `3d-web-designer` (GPL + npx sin versión no pasan el criterio actual) |
+
+### Trading (9): 2 packs de skills reales; el resto son frameworks/libros
+
+| Fuente | Qué es en realidad | Decisión propuesta |
+|---|---|---|
+| `Jakeschincariol/day-trader-skill` @ `3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd`, MIT | 11 skills `trader-*` con Python stdlib (Yahoo/Stooq/SEC públicos, sin API key, con tests); paper por defecto y triple gate antes de cualquier orden vía MCP de broker | **Mejor candidato**: subset como módulos internos de un router `trading` (risk/budget/scanner/entry/exit/timemachine/alerts/analyst); `trader-broker` solo como referencia de gates, ejecución real desactivada por defecto; `trader-pelosi` prescindible |
+| `tradermonty/claude-trading-skills` @ `de0ccc385bba674a4d735e88d231db147a02cc05`, MIT | 87 skills canónicas (199 `SKILL.md` con duplicados en plugins/ejemplos/packs) de disciplina swing/US equities; no ejecuta órdenes; varias requieren FMP/Alpaca | No vendorizar el pack (mismo anti-patrón que ECC: duplicados × formato). Destilar selección corta como referencias: journal/data-quality/backtest-expert/position-sizer/discipline-gate |
+| `HKUDS/Vibe-Trading` @ `098840e07d2c…`, MIT | App agente de trading completa (pip, MCP/API, paper y live IBKR); sus 87 skills dependen de sus propias tools | Se mantiene el diagnóstico de 2026-11-05 («no hay nada que sincronizar»): no adoptar; a lo sumo herramienta externa vigilada |
+| `ccxt/ccxt` @ `05af4d586fe9…`, MIT | Librería de 100+ exchanges (9,16 GB) con 25 `SKILL.md` propios de uso (CLI/MCP oficiales y wallet Binance) | Librería externa vía paquete, nunca vendorizada. Las skills CLI/MCP solo como referencia si se conecta el MCP con versión fijada y sandbox; las de wallet/pagos, fuera del canon |
+| `microsoft/qlib` @ `8a1650373148…`, MIT | Plataforma quant/ML de research (factores, backtest, datasets) | Herramienta externa de research; referenciar en `trading`, no vendorizar código |
+| `freqtrade/freqtrade` @ `43d87a6a9d30…`, GPL-3.0 | Bot cripto completo (backtest→live, Telegram/webUI) | Herramienta externa aislada si se pide ejecución cripto (dry-run primero, keys fuera del canon); no skill ni vendor |
+| `vnpy/vnpy` @ `799f1db7b46e…`, MIT | Framework quant/live orientado a mercados y brokers chinos (docs en chino) | Descartar para este perfil salvo exposición a mercados CN |
+| `stefan-jansen/machine-learning-for-trading` @ `626115d92de2…`, MIT | Código del libro «Machine Learning for Trading» (1,3 GB con datos) | Bibliografía externa; no vendorizar |
+| `mementum/backtrader` @ `b853d7c90b67…`, GPL-3.0 | Librería de backtesting; último push 2024-08-19 | Descartar: abandonada, GPL y superada |
+
+Conclusión de la revisión: no hay ninguna skill pública nueva «tal cual».
+Si se avanza, será con dos routers nuevos (`hacker`, `trading`) al estilo
+`web`/`video` — router breve + módulos internos curados + referencias con
+procedencia fijada — y dejando frameworks y motores de ejecución fuera del
+canon como herramientas externas referenciadas.
 
 ## Perfil mínimo y guías web consolidadas (2026-12-14)
 
