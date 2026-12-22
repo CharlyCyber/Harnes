@@ -63,6 +63,51 @@ so a missing frame never blanks the canvas.
 **Frame payload:** ~300 frames, ~1280px wide, JPEG `-q:v 4`. Dark/grainy footage nearly
 doubles JPEG bytes — resist going bigger.
 
+### Alternative scrub source — runtime WebCodecs decode (single MP4)
+
+Default Lane B ships **pre-extracted JPEG frames** (see above): ~300 files, but zero
+decode dependencies and identical behaviour on every browser. There is one legitimate
+variant, distilled from `Motionsites-AI/walk-in-skill` (`references/scrub.md` @ `cdcd866c`,
+MIT; read statically, no upstream code copied): **decode the MP4 in the browser at
+runtime** and skip the frame extraction entirely.
+
+How it works:
+
+1. Fetch the MP4 as an `ArrayBuffer` **inside a worker** and hand the worker an absolute
+   URL — a Blob worker has no base address, so a relative `assets/walk.mp4` URL fails.
+   Remote media therefore needs CORS (`Access-Control-Allow-Origin: *`); GitHub Pages
+   already sends it.
+2. Demux with mp4box.js, decode with the WebCodecs `VideoDecoder`, draw each frame to an
+   `OffscreenCanvas`, and post JPEG blobs back to the page. Send frame count and fps first.
+3. Keep the *same* sliding-window discipline as the JPEG path: turn blobs into
+   `ImageBitmap`s on demand, keep only ~36 around the playhead (close the farthest),
+   prefetch a few frames ahead in the scroll direction. Keeping every frame as a bitmap
+   is gigabytes of memory.
+4. **Blend two frames** while drawing — frame `floor(x)`, then the next at
+   `globalAlpha = x - floor(x)` — so slow scrolling interpolates instead of stepping.
+5. Decode at reduced size on small screens (~1280×720 when the shorter side is < ~820px).
+
+Mistakes that break it (each one seen in the wild):
+
+- Scrubbing a `<video>` element with `currentTime` — generated films often carry a
+  single keyframe, so every seek re-decodes from the start and stutters. Never.
+- Opening the page from `file://` — `fetch` fails; serve the folder.
+- No poster. Decode takes a second or two: the poster's picture must already be on
+  screen — set it as the stage's CSS background *and* draw it. If `VideoDecoder` is
+  missing (older browsers), leave the poster up. That is the fallback, not a crash.
+- Repeated frames in generated film show as a hitch at the join — detect and skip them.
+- Idle loops: if a clip is exactly its loop-point length, playback ends before the
+  cross-fade starts and the picture freezes. Restart on `ended` as well.
+- Several clips: load in walk order, two at a time, and hold a clip's last frame until
+  the next clip starts.
+
+**When to choose which.** Default to pre-extracted frames. Pick runtime decode only when
+the deliverable must be one self-contained MP4 (e.g. the client's own phone walkthrough
+that cannot be re-processed into a frame folder) and the target browsers support
+WebCodecs — verify that on the real devices, and keep the poster fallback honest. The
+lerped playhead, bitmap window, beat overlays, seam handoff and `?jump`/`__ready`
+contract are identical either way; only the frame *source* changes.
+
 ## Beat overlays (copy over the film)
 
 Absolute-positioned overlays with progress envelopes, driven from the same tick:
