@@ -2,6 +2,36 @@
 
 Estado: **14 skills públicas**; `core` activa 5, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset web de seguridad vive en `hacker/references/payloads/`. Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## walk-in-skill — fusión selectiva en `scroll-film-studio` (2026-12-21)
+
+Evaluado `Motionsites-AI/walk-in-skill` @ `cdcd866c39ad67a355111676749e5c214ade4f90`
+(MIT; 174★ el día de la revisión; análisis estático, sin ejecutar nada). Es una skill
+para sitios «walk-in» de negocios físicos (la primera pantalla camina al visitante
+dentro del lugar) con seis sitios de referencia terminados, cada uno en su repo
+externo MIT. **No se vendoriza nada**: ni los prompts-spec (enfoque plantilla,
+contrario al «desde cero por marca» de `scroll-film-studio`) ni el método upstream de
+copiar el motor de la página terminada con `curl` (choca con la disciplina de pin y
+revisión del canon; los seis repos de sitios no están auditados).
+
+Ya cubierto por el canon y por tanto no duplicado: el hero cinematográfico scrubbed
+por scroll sin `video.currentTime`, playhead con lerp, ventana `ImageBitmap`,
+clips encadenados con joins verificados, sala 3D sin film, reduced motion/móvil/
+consola limpia, entrevista y pitch de conceptos previos a construir, y la
+transferencia honesta de CTA/placeholders (copy de `charli-design`, CRO de `web`).
+
+Lo genuinamente nuevo que se funde (redacción propia): la variante de motor con
+**decode WebCodecs en runtime** de un único MP4 (worker + mp4box + `VideoDecoder`,
+ventana ~36 bitmaps, blend de dos frames, decode 720p en móvil, póster CSS como
+fallback) con sus trade-offs frente a los JPEG pre-extraídos
+(`scroll-film-studio/references/engine.md` §Alternative scrub source); el flujo de
+**media rodada por el cliente** (specs de captura/export del walkthrough de móvil) y
+el **stand-in honesto** para previews sin film (tag visible, paneles neutros, shot
+list, `CREDITS.txt`) en `playbook.md` §5b–5c; y un **índice de los seis arquetipos**
+por tipo de recorrido como referencias externas enlazadas (§10), evidencia para el
+pitch de STEP 1, no atajo. Límites: repo publicado el mismo día (madurez baja),
+dependencia de WebCodecs/CORS en la variante runtime, y hotlinks upstream para el
+media stand-in. Sin cambios de perfiles: sigue siendo módulo interno de `web`.
+
 ## Skill «clone / Design Loop» — fusión en `video` (2026-12-21)
 
 El operador aportó el texto de una skill «clone» (sin repo, licencia ni

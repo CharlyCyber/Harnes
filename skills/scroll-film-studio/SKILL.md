@@ -167,6 +167,16 @@ and swap only the generate/wait/download calls for that engine's CLI or API. In 
 
 **~15% of Higgsfield jobs fail server-side with no reason and are not billed — retry.**
 
+6. **Client-shot or stand-in film instead of a generated one?** If the user brings their
+   own walkthrough video (a local business, a phone walk-through), follow playbook §5b
+   for the capture/export specs; if there is no film yet, §5c covers honest stand-in
+   previews with a shot list. For the scrub *engine*, pre-extracted frames remain the
+   default; the single-MP4 runtime WebCodecs decode (engine.md §Alternative scrub
+   source) is the opt-in variant when the deliverable must stay one MP4. When the
+   brief is a physical place, playbook §10 indexes six finished walk-in archetypes
+   (by walk type, not industry) as external references for the STEP 1 pitch — this
+   studio still designs from scratch.
+
 ---
 
 ## THE DELEGATION MODEL (how tokens stay low)
@@ -255,5 +265,6 @@ Protection) — point them there, don't change their security settings for them.
 - Confirm credits before spending; show the receipt after.
 - One continuous shot; one world per brand; no visible seams; no dissolve masking.
 - Respect `prefers-reduced-motion` in every build.
-- Reference files: `references/playbook.md` (footage law), `references/engine.md`
+- Reference files: `references/playbook.md` (footage law, client-shot &
+  stand-in media, walk-in archetype index), `references/engine.md`
   (build recipes), `scripts/chain-step.sh`, `scripts/assemble.sh`, `scripts/verify.js`.
