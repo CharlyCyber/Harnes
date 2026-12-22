@@ -143,5 +143,7 @@ bloqueante, corrige y repite; si pasa, el OK del usuario es el contrato para la
 pieza completa. Declara tiempo y coste del probe; piezas largas pueden tener un
 segundo probe tras ajustes.
 
+- **Variante del extraño (solo cuando el objetivo es aprender/transferir un estilo; ver `style-design-loop.md`):** además del juicio del usuario, somete el still de apertura y el probe de 3 s a un juez sin contexto —un chat/agente nuevo que solo ve la imagen— con la pregunta desnuda «¿De qué va esto?». Debe poder decirlo alguien que no sabe nada del proyecto; si no lo entiende, cambia la idea antes de pulir. Sin juez independiente disponible, decláralo «no comprobado», nunca aprobado.
+
 El test previo es por proyecto y no sustituye la evaluación A/B de la skill
 (`knowledge/video-evaluation.md`), que es por versión del harnés.

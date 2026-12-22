@@ -2,6 +2,33 @@
 
 Estado: **14 skills públicas**; `core` activa 5, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset web de seguridad vive en `hacker/references/payloads/`. Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## Skill «clone / Design Loop» — fusión en `video` (2026-12-21)
+
+El operador aportó el texto de una skill «clone» (sin repo, licencia ni
+scripts identificables; los enlaces a `board.py`/`critic.py` venían rotos en
+el pegado). **No se vendoriza verbatim ni se incorporan scripts no auditables:**
+se destila con redacción propia en `video/references/style-design-loop.md`,
+siguiendo el precedente de `cinematic-skills` (método fusionado en `motion.md`
+sin skill nueva).
+
+Ya cubierto por el canon y por tanto no duplicado: el objetivo estilo-vs-copia
+(fila del router «inspirado en una referencia»), el análisis de un vídeo con
+límites de evidencia y derechos (`analizar-videos`), la réplica fiel verificada
+(`reverse-any-video`, `reverse-animation.md`), el test previo A/B/C
+(`preflight-test.md`) y la planificación de planos (`motion.md`).
+
+Lo genuinamente nuevo que se funde: método de corpus (varios vídeos del mismo
+estilo, incluidos fallos como contraste, con clasificación por *piles*), el
+whiteboard en tres niveles look/move/why con test de quitarlo y tabla de swap,
+el test del extraño sobre los primeros 3 s (también añadido como variante del
+probe en `preflight-test.md` §C), el loop builder+3 críticos PASS/FAIL sobre
+fotogramas terminados con independencia real (subagente fresco o pack manual;
+un crítico no ejecutado es «no comprobado», y no se lanza un CLI de agente
+externo sin comprobar comando, autenticación y coste) y el artefacto
+`style-rules.md` (≤7 reglas falsables, con regresión: toda regla nueva debe
+fallar en la versión que no gustó). Sin cambios de perfiles: sigue siendo
+referencia interna del router público `video`.
+
 ## Revisión hacker/trading — 20 repos del operador (2026-12-21)
 
 Análisis estático sin ejecutar nada, sobre el HEAD de cada repo a 2026-12-21.
