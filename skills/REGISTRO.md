@@ -80,6 +80,118 @@ y cautelas de derechos bajo la política de scraping. El resto es redundante con
 `grill-me`, `wshobson/*`, `vercel-react-native-skills` frente a `mobile-design`).
 Sin cambios de comportamiento ni de perfiles.
 
+## craftwork.design/skills — índice evaluado y fusión selectiva (2026-12-25)
+
+`craftwork.design/skills` es un índice editorial (114 skills, 60 autores, 30
+oficiales) que sirve los `SKILL.md` upstream vía `.well-known/agent-skills/`
+(instalador `npx skills add` en cada ficha). Evaluación estática completa del
+índice y de las fichas candidatas (sin ejecutar instaladores ni vendorizar
+ningún cuerpo upstream; procedencia = autor + URL de ficha + licencia MIT/
+Apache-2.0 mostrada en la propia ficha, consultado el 2026-12-25). Decisión del
+operador: **fusión selectiva** en routers existentes (sin skills públicas nuevas
+ni cambios de perfiles) + shadcn/Tailwind por stack ya presente en sus proyectos
++ nativo oficial bajo `mobile-design`. Anti-Slop Guards, Hallmark y la skill
+propia de Craftwork quedan registrados como externos/no adoptados (abajo).
+
+Ya cubierto por el canon (sin novedad): Impeccable y Taste Skill (base de
+`charli-design`), frontend-design y su disciplina de dirección (destilada vía
+las dos anteriores), Web Interface Guidelines de Vercel
+(`web/references/interface-guidelines.md`), React Best Practices + Composition
+Patterns (`react-next`), GSAP oficial (vendorizado en `web-animation`),
+HyperFrames motion graphics (stack `hyperframes-*` local), Three.js scroll
+worlds (`3d-web-designer/references/scroll-worlds/`), Review Animations de Emil
+Kowalski (adaptado en `web/references/review-animations.md`), y los ya
+rechazados en revisiones previas (`emilkowalski/prototype`,
+`animation-vocabulary`, User Interface Wiki, Diagram Design).
+
+Destilado (texto propio del canon, enrutado desde el router de cada dominio):
+
+- **Suite `better-*` de Jakub Krehel** (MIT): tipografía por rol con valores de
+  render → `charli-design/references/type-rules.md`; mecánica de layout
+  (agrupación, logical properties, RTL, crecimiento por traducción) →
+  `layout-mechanics.md`; ingeniería de color (rampas, semánticos, contraste
+  medido del par renderizado) → `color-system.md`; microcopy de interfaz
+  (inventario i18n, errores con salida, undo > confirmación) →
+  `interface-copy.md`; pulido con valores exactos (radio concéntrico, press
+  0.96, exits, iconos) → `polish-values.md`. Disciplina común destilada: un
+  hallazgo necesita un fallo mostrable, severidad HIGH/MEDIUM/LOW por dominio,
+  formato `archivo:línea` antes/después/porqué y `Not verified` para lo no
+  ejecutado. `better-accessibility` → `web/references/accessibility-review.md`
+  (protocolo WCAG 2.2 en dos recorridos: teclado y lector de pantalla;
+  complementa la lista de reglas de Vercel, no la duplica).
+- **Break UI** (Emil Kowalski, MIT) → `web/references/break-ui.md`: capacidad
+  nueva (stress-test con el peor dato realista tras toggle solo-dev, límites
+  desde el schema, reporte Broken/Ugly/Fragile). Distinto del preflight-test
+  (cuestionario previo al build).
+- **Apple Design + Animation Performance** (Emil Kowalski, MIT) →
+  `web-animation/references/fluid-motion.md` (springs interruptibles, velocity
+  handoff, momentum projection, rubber-banding, materiales, reduced-motion
+  como equivalentes no vestibulares) y
+  `web-animation/references/animation-performance.md` (presupuesto 16.7ms/8ms,
+  tabla síntoma→causa, trampas de variables heredadas y blur).
+- **Icon Set Generator** (Jezweb, MIT) → `charli-design/references/icon-sets.md`
+  (style spec + reglas SVG + correcciones ópticas + preview; sin las listas de
+  industria del upstream).
+- **shadcn/ui oficial** (MIT) → `web/references/shadcn-rules.md`: solo reglas
+  estáticas (styling/forms/composición/iconos/chat), condicionadas a proyecto
+  que ya use shadcn. Queda fuera, a propósito, su comportamiento de CLI
+  (`npx shadcn@latest info/add`, registries remotos): runtime-fetch e instalación
+  automática fuera del canon; tampoco se migra ningún proyecto a shadcn desde
+  esta referencia.
+- **Tailwind Theme Builder** (Jezweb, MIT) → `web/references/tailwind-v4.md`:
+  arquitectura de tema en 4 pasos y tabla de 18 gotchas. Fuera los pasos de
+  instalación/borrado de configs del upstream.
+- **Nativo oficial bajo `mobile-design`** (condicionado al stack real del
+  proyecto, verificando SDK/target antes de aplicar consejo por versión):
+  SwiftUI Pro (Paul Hudson, MIT) + Liquid Glass (rshankras, MIT) →
+  `mobile-design/platform-swiftui.md`; Expo Native UI (Expo, oficial, MIT) +
+  React Native Skills (Vercel, oficial, MIT) + Animate Expo (Emil Kowalski,
+  MIT) → `platform-expo-rn.md`; Adaptive Compose (Android, oficial,
+  Apache-2.0) + Compose Animations (Chris Banes, Apache-2.0) →
+  `platform-compose.md`. Enrutadas como lectura condicional tras el fichero de
+  plataforma en `mobile-design/SKILL.md`.
+
+Registrados sin adopción:
+
+- **Anti-Slop Guards** (Gesso, MIT): CLI determinista de 73 checks vía
+  `npx @gessobuild/anti-slop`. Instrumento interesante (sensor, no opinión),
+  pero es runtime-fetch de un paquete npm externo: queda como herramienta
+  externa acotada a petición expresa, nunca vendorizada ni invocada por el
+  canon; su disciplina de reporte (veredicto, conteos, capas separadas
+  determinista/juicio) sí se destila en el formato de severidad de la suite
+  `better-*`.
+- **Hallmark** (Nutlope, MIT): sistema anti-slop grande (21 temas, arquetipos,
+  memoria de proyecto, 12 chunks de ficha) que compite con `charli-design`
+  como sistema completo. Su tamaño contradice «menos es más» y el canon ya
+  destiló esa tradición vía taste+Impeccable. De sus disciplinas se conservan
+  las ya presentes (copy honesta sin métricas inventadas en
+  `charli-design/references/copy.md`, tokens bloqueados en `color-system.md`).
+- **Skill propia de Craftwork** (`craftwork.design/skill`): dirección + assets
+  reales vía MCP de Craftwork (descargas de pago con Pro). Runtime externo y
+  solape con `charli-design`; no se adopta. Registrada como fuente de assets
+  externos a petición, igual que otras librerías.
+- **Create DESIGN.md / Extract DESIGN.md** (ibelick / Google Stitch): el canon
+  ya genera un DESIGN.md con tokens reales vía la cadena Impeccable de
+  `charli-design/references/polish.md` y el veredicto de PR #33 dejó
+  `extract-design-system` como externo acotado; el pipeline de evidencia
+  repo/URL de ibelick se registra como referencia si se quiere endurecer esa
+  generación, sin fusionar ahora (su gate corre `npx @google/design.md spec`
+  en runtime).
+- **Animate / Improve Animations / Find Animation Opportunities** (Emil
+  Kowalski): solapan con `web-animation` + `review-animations.md` (construir,
+  auditar read-only y cazar oportunidades ya tienen casa); se destilan solo
+  sus piezas no cubiertas (fluid-motion y performance, arriba). El gate de
+  frecuencia/propósito de `Animate` ya vive en `review-animations.md`.
+- **Resto del índice** (charts/diagramas, artefactos HTML, slides, 3D/shaders
+  genéricos, Figma handoff, frameworks Vue/Angular/Svelte, Tailwind de un
+  solo fichero): sin hueco demostrado frente a `charli-design` (charts),
+  `html-demo`/`scroll-film-studio` (artefactos), `3d-web-designer` (3D) o
+  `react-next` (React); registrar y no adoptar, salvo petición concreta por
+  stack (p. ej. Vue/Angular en un proyecto que los use).
+
+Sin cambios de perfiles públicos ni de `sync/targets.json`; validación:
+`audit` + `run_ci` + escaneo de secretos antes del PR.
+
 ## Cuatro vídeos de agentes/SEO 2027 — evaluación sin adopción (2026-12-25)
 
 Evaluados por transcripción completa (sin ejecutar nada): «SEO in 2027» de Sam

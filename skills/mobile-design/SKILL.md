@@ -89,6 +89,16 @@ If **any of the following are not explicitly stated**, you MUST ask before proce
 | Android        | platform-android.md |
 | Cross-platform | BOTH above          |
 
+### Framework-specific (conditional, read after the platform file)
+
+| Stack | File | Covers |
+| --- | --- | --- |
+| SwiftUI (iOS/macOS) | platform-swiftui.md | Modern-API review checklist (Paul Hudson), Liquid Glass rules (WWDC25), fluid springs |
+| Expo / React Native | platform-expo-rn.md | @expo/ui/native-first, list & render perf rules (Vercel), Reanimated animation decisions |
+| Jetpack Compose | platform-compose.md | Adaptive layouts + Nav3 scenes (Android official), animation API choice (Chris Banes) |
+
+Only when the project actually uses that stack; verify its real SDK/deployment targets before applying version-specific advice.
+
 > ❌ If you haven’t read the platform file, you are not allowed to design UI.
 
 ---

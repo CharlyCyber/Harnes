@@ -187,6 +187,8 @@ function Component() {
 - **Layout transitions**: usar `layout`/`layoutId` (FM) o `Flip` (GSAP) para transiciones suaves entre estados.
 - **Scroll-triggered reveals**: `whileInView` (FM) o `ScrollTrigger` (GSAP) para entradas por scroll.
 - **Reduced motion**: respetar `prefers-reduced-motion`. Usar `gsap.matchMedia()` o CSS media query.
+- **Fluid/interruptible (gestos)**: lo que se agarra o se lanza se anima con springs desde el valor en pantalla, heredando velocidad y proyectando momentum; damping 1.0 por defecto. Detalle y quick-reference en `references/fluid-motion.md`.
+- **Performance de animación**: presupuesto de frame 16.7ms (8ms a 120Hz); diagnostica por propiedades e hilo con la tabla síntoma→causa en `references/animation-performance.md`.
 
 ---
 
