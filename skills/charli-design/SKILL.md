@@ -41,6 +41,7 @@ Skill única de diseño del canon. Nació de la fusión de dos fuentes (proceden
 | Microcopy de producto (labels, errores, vacíos, i18n/plurales, tono por contexto) | `references/interface-copy.md` (destilado better-writing); el argumento comercial sigue en `references/copy.md` |
 | Pulido con valores exactos (radio concéntrico, press 0.96, exits, iconos) | `references/polish-values.md` (destilado better-ui) |
 | Set de iconos SVG propio y coherente (style spec, reglas SVG, óptica) | `references/icon-sets.md` (destilado icon-set-generator) |
+| Traer recursos reales de catálogo en vez de placeholders (componentes, fuentes, iconos, plantillas) | `../web/references/craftwork-assets.md` (MCP de Craftwork; requiere conexión y cuenta free) |
 | Verificar una página ya construida | `scripts/` (inspector) + criterios de esta skill |
 | CSS base / escenas de referencia | `assets/` |
 

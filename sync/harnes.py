@@ -383,6 +383,42 @@ def check_secrets(repo):
         raise RuntimeError('Posibles secretos en el checkout o en sus remotes de Git; revisa el aviso anterior y rota lo expuesto.')
 
 
+def craftwork_detected(home):
+    """True if Craftwork appears installed for this user (read-only, stdlib only).
+
+    Checks the skill dirs the pinned wizard writes and the MCP endpoint string in
+    known client configs. Detection only: nothing is installed or executed here;
+    refresh keeps its "installs nothing" invariant.
+    """
+    for rel in ('.agents/skills/craftwork-assets/SKILL.md',
+                '.agents/skills/craftwork-design/SKILL.md',
+                '.claude/skills/craftwork-assets/SKILL.md',
+                '.claude/skills/craftwork-design/SKILL.md'):
+        if (home / rel).is_file():
+            return True
+    needle = 'craftwork.design/api/mcp'
+    for rel in ('.cursor/mcp.json', '.config/zed/settings.json', '.codex/config.toml',
+                '.config/opencode/opencode.json', '.claude.json'):
+        path = home / rel
+        try:
+            if path.is_file() and needle in path.read_text(encoding='utf-8', errors='ignore'):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def craftwork_advice(home):
+    """Operator-facing aviso when Craftwork is missing; None when detected."""
+    if craftwork_detected(home):
+        return None
+    return ('AVISO Craftwork: MCP/assets no detectados en esta máquina. Para usar los recursos '
+            'de Craftwork (puerta solo-recursos, solo free) el operador ejecuta el wizard pineado '
+            '—nunca @latest—: `npx -y @craftwork-design/wizard@0.1.0 add --all -g` y '
+            '`craftwork-wizard mcp add`, o registra el endpoint https://craftwork.design/api/mcp '
+            'en su cliente (ver knowledge/mcps.md). Refresh no lo instala solo.')
+
+
 def refresh(repo, home, branch='main', profile=None):
     """Fast-forward a clean main checkout, audit it, then sync without adopting conflicts.
 
@@ -398,6 +434,9 @@ def refresh(repo, home, branch='main', profile=None):
         # Never use adopt here: sync preflights all destinations and refuses foreign conflicts.
         sync(repo, home, profile)
         sync(repo, home, profile, check=True)
+        advice = craftwork_advice(home)
+        if advice:
+            print(advice)
     except (RuntimeError, ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
         print('Refresh detenido sin tocar contenido ajeno. No se usó --adopt. Motivo:', file=sys.stderr)
         print(str(exc), file=sys.stderr)
@@ -452,6 +491,9 @@ def doctor(repo, home, skip_sync=False):
             sync(repo, home, check=True)
         except (RuntimeError, ValueError, OSError) as exc:
             errors.append(str(exc))
+        advice = craftwork_advice(home)
+        if advice:
+            print(advice)
     try:
         check_secrets(repo)
     except (RuntimeError, OSError) as exc:

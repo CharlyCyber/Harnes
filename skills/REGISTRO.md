@@ -192,6 +192,33 @@ Registrados sin adopción:
 Sin cambios de perfiles públicos ni de `sync/targets.json`; validación:
 `audit` + `run_ci` + escaneo de secretos antes del PR.
 
+
+**Enmienda (2026-12-25) — wizard y MCP de Craftwork entran harness-native.**
+El bullet de la skill propia de arriba queda matizado tras examen estático de
+`@craftwork-design/wizard@0.1.0` (MIT; tarball npm inspeccionado sin ejecutar:
+descarga `SKILL.md` vivo desde `craftwork.design/SKILL.md`, escribe la skill
+`craftwork-assets` en los directorios de agentes detectados y registra el MCP
+`https://craftwork.design/api/mcp`; sin scripts de lifecycle, 5 dependencias).
+Decisión del operador: que todo agente sepa tras un `refresh` que el comando
+existe y es puerta obligatoria **para usar recursos de Craftwork**, sin que el
+refresh ejecute instaladores de terceros (invariante stdlib-only/sin installs
+de `sync/harnes.py` y política MCP de `instructions/global.md`). Adoptado:
+entrada `craftwork` en `config/mcp.json` (manual, pin del wizard `@0.1.0` para
+el operador, nunca `@latest`), sección en `knowledge/mcps.md`, sensor
+`craftwork_detected`/`craftwork_advice` en `refresh` y `doctor` (AVISO con el
+comando pineado; detección solo por rutas/configs conocidas, con tests en
+`sync/tests/test_harnes.py`), puerta solo-recursos en `global.md` y
+`web/SKILL.md`, y manual de uso destilado en
+`web/references/craftwork-assets.md` con política **solo free** (sin descargas
+Pro en absoluto; a diferencia de la búsqueda gratuita libre, todo asset de pago
+se sustituye o se deja vacío informando). Sigue sin adoptarse: auto-instalar en
+refresh, `@latest`, el transporte `mcp-remote@latest` que trae el wizard por
+defecto (si un cliente lo exige, pin exacto tras revisión) y la skill
+`craftwork-assets` como sistema de diseño rival (si el operador la instala con
+el wizard, manda el router `web` y el sistema del proyecto). Pendiente, fuera
+del canon: que el operador corra el wizard en su máquina y se verifique el
+handshake antes de marcar el MCP «operativo» en `knowledge/mcps.md`.
+
 ## Cuatro vídeos de agentes/SEO 2027 — evaluación sin adopción (2026-12-25)
 
 Evaluados por transcripción completa (sin ejecutar nada): «SEO in 2027» de Sam
