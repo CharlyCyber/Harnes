@@ -1,6 +1,6 @@
 # Registro del Catálogo
 
-Estado: **14 skills públicas**; `core` activa 5, `all`, 14. Dormida (en el canon, sin enlazar): `engineering` (desde 2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset web de seguridad vive en `hacker/references/payloads/`. La procedencia del stack heredado quedó revisada el 2026-12-25 (ver «Revisión 2027» y «Stack base heredado»): tres upstreams públicos identificados sin pin cerrado y seis piezas sin upstream localizado, tratadas como autoría propia hasta evidencia contraria.
+Estado: **13 skills públicas**; `core` activa 5, `all`, 13. Dormida (en el canon, sin enlazar): `engineering` (desde 2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset ofensivo web (`hacker`, con sus wordlists vendorizadas) se retiró el 2026-12-25 (ver «Retirada de la skill `hacker`»); lo defensivo sigue en `security-audit`. La procedencia del stack heredado quedó revisada el 2026-12-25 (ver «Revisión 2027» y «Stack base heredado»): tres upstreams públicos identificados sin pin cerrado y seis piezas sin upstream localizado, tratadas como autoría propia hasta evidencia contraria.
 
 ## Revisión 2027 — benchmark externo y ajustes (2026-12-25)
 
@@ -237,6 +237,33 @@ con permiso expreso, como el resto de instalaciones del canon), puerta
 solo-recursos y solo free. Reflejado en `sync/harnes.py` (texto del AVISO +
 test), `instructions/global.md`, `config/mcp.json`, `knowledge/mcps.md`,
 `skills/web/SKILL.md` y `skills/web/references/craftwork-assets.md`.
+
+## Retirada de la skill `hacker` (2026-12-25)
+
+Retirada completa a petición del operador, que declara el hacking como hobby
+sin uso profesional en el canon. Detonante: en un PC Windows nuevo, el
+navegador bloqueó la descarga del zip del repo («virus detectado») y Defender
+marcó ficheros al extraer. Inventario estático del árbol: 117 ficheros y cero
+ejecutables; lo marcado era el corpus vendorizado de wordlists
+(`references/payloads/`, 114 ficheros: subset de PayloadsAllTheThings
+@ `22a2a5f0a3016efd5ecf83d77512d5db2d01ce0a`, adoptado el 2026-12-21 —SQLi,
+XSS, traversal, LFI, command injection…— con firmas `HackTool` explícitas en
+Defender y en los escáneres de descarga) y, en segundo plano, la heurística
+`Wacatac` sobre los `.ps1` sin firmar del propio sync. Falso positivo sobre
+contenido dual-use deliberado, sin malware; pero ruido recurrente en cada
+máquina nueva, justo lo contrario de la portabilidad pedida el mismo día.
+
+Se elimina `skills/hacker/` entera (router, `provenance.md`,
+`external-index.md` y payloads) y sus menciones vivas en `README.md`,
+`skills/README.md` y `knowledge/gardening.md`. El perfil `all` es derivado en
+`sync/targets.json`, así que no hay lista que tocar: el canon pasa a **13
+skills públicas / 45 en total**, `core` intacto con 5. La historia no se
+reescribe: la «Revisión hacker/trading (2026-12-21)» queda como procedencia y
+el contenido sigue en el historial git y en el upstream pineado, recuperable
+si un lab lo necesitara. Lo defensivo continúa en `security-audit` (core,
+read-only); el estudio de técnicas ofensivas queda como consulta externa
+puntual (HackTricks, SecLists), que es como la propia skill ya lo trataba.
+`trading` y los módulos `trader-*` no cambian.
 
 ## React Bits (registry vía MCP de shadcn) y su skill — adopción harness-native (2026-12-25)
 
@@ -779,6 +806,7 @@ web consolidadas».
 
 | Fecha | Skill(s) | Razón |
 |---|---|---|
+| 2026-12-25 | `hacker` (eliminada) | Decisión del operador: el hacking es solo hobby y no necesita ruta en el canon; además, sus wordlists vendorizadas (subset de PayloadsAllTheThings @ `22a2a5f0a3016efd5ecf83d77512d5db2d01ce0a`, 114 ficheros) disparaban Windows Defender y el escáner del navegador en cada descarga del zip en un PC nuevo — falso positivo verificado por inventario (sin ejecutables ni código ofuscado), pero ruido contrario a la portabilidad. Lo defensivo permanece en `security-audit` (core). Contenido recuperable del historial git y del upstream pineado. |
 | 2026-12-13 | `prisma` (eliminada) | Decisión del operador tras la revisión general del 12-13: entró en `core` el 12-12 sin fallo registrado, acoplada a un proyecto concreto; la referencia versionada de Prisma la cubre `context7` bajo demanda y lo específico de cada proyecto va en su `AGENTS.md`. Contenido en el historial (`e98985e`). |
 | 2026-12-08 | `engineering` (dormida, no borrada) | Ritual de actualización de modelo: candidata sin fallo registrado ni A/B ejecutado; su contenido es práctica general que los modelos actuales traen de serie y lo específico del harnés ya está en `global.md` y `charli-review`. Reactivable solo vía A/B. |
 | 2026-12-08 → 2026-12-25 | `git-advanced-workflows`, `github-integration` (dormidas y retiradas) | Tutorial de Git y chuleta de `gh` genéricos, sin upstream verificado ni preferencia propia; la primera remite a recursos inexistentes y enseña `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Dormidas el 2026-12-08 con borrado propuesto; eliminadas el 2026-12-25 tras la revisión 2027. Siguen en el historial git. |

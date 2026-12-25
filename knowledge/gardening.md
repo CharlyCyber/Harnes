@@ -20,8 +20,7 @@ primero un arreglo de datos o de enlaces, no una discusión de estilo.
 
 Tres chequeos baratos de las auditorías públicas de skills (Snyk/NVIDIA), para
 correrlos a mano sobre `skills/`; los hits se revisan uno a uno (son esperables BOM en ficheros
-vendorizados, hits en el corpus de `hacker/references/payloads/` y lecturas de
-variables de entorno en `media-use`):
+vendorizados y lecturas de variables de entorno en `media-use`):
 
 ```sh
 grep -rniE "curl |wget |fetch\(['\"]https?" skills --include="*.py" --include="*.sh" --include="*.js" --include="*.mjs" --include="*.ps1"
@@ -40,6 +39,17 @@ PY
 
 Un escáner externo completo (SkillSpector/mcp-scan) sigue siendo trabajo de la
 máquina del operador con Python ≥3.12 o token de Snyk; aquí no se vendoriza ninguno.
+
+> **Windows (falso positivo conocido):** al descargar/extraer el zip en un PC
+> nuevo, el escáner del navegador y Windows Defender pueden marcar los `.ps1`
+> de sync (`install.ps1`, `sync/*.ps1`, `hooks/check-secrets.ps1`) como
+> `HackTool`/`Wacatac`: son scripts sin firmar que escriben en el perfil del
+> operador, patrón que la heurística castiga sin leer su contenido (verificable:
+> no descargan nada, llaman a `sync/harnes.py`). Se confirma fichero a fichero
+> en el Historial de protección y, si procede, se excluye solo la carpeta del
+> checkout; nunca se desactiva la protección. El corpus de payloads que antes
+> era el motivo principal de la marca se retiró con la skill `hacker`
+> (2026-12-25).
 
 ## 2. Parte semántica (juicio de agente, con evidencia)
 
