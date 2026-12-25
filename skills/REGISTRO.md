@@ -2,6 +2,41 @@
 
 Estado: **14 skills públicas**; `core` activa 5, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset web de seguridad vive en `hacker/references/payloads/`. Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## Cuatro vídeos de agentes/SEO 2027 — evaluación sin adopción (2026-12-25)
+
+Evaluados por transcripción completa (sin ejecutar nada): «SEO in 2027» de Sam
+Crawford (patrocinado por Weglot), «La nueva era de Claude Code» de Benjamín Cordero
+—resumen del hilo de Boris Cherny—, el deep-dive de ECC de AI LABS y «Master AI
+Agents in 2027» de Greg Isenberg (patrocinado por Google). **No se adopta nada**: no
+traen repos ni skills nuevas salvo ECC, ya evaluado y rechazado en su conjunto en
+esta sesión (harness competidor, instaladores y hooks globales); el deep-dive lo
+confirma desde dentro —su demo consumió ~74M tokens y el propio canal lo limita a
+cuando equivocarse cuesta mucho—, sin añadir motivos para cambiar ese veredicto.
+
+Lo que proponen ya está cubierto por el canon, a veces por diseño anterior a estos
+vídeos: revisión por agente con contexto fresco (`agents/charli-review.md`), «no
+listo hasta probado, rompiéndolo» (verify/jank de `scroll-film-studio`, preflight de
+`video`), memoria como trinquete (`knowledge/failures.md`, `decisions.md` y este
+registro), reglas cortas y por principios (`AGENTS.md` raíz, 26 líneas; afín al
+estudio de ETH Zurich citado por Isenberg sobre `AGENTS.md` autogenerados), seguridad
+como código y no como prosa (hooks de secretos, launcher que bloquea subcomandos),
+gusto por rechazo (`taste-core`, `tells`, críticos PASS/FAIL de
+`video/references/style-design-loop.md`) y SEO/schema/CRO en
+`web/references/growth/` con hreflang en `international-seo`. La ejecución en nube
+con el ordenador cerrado y la orquestación por «jefe de proyecto» tampoco aportan:
+este entorno ya es nube por sesión.
+
+Notas menores registradas, **no adoptadas**: (1) evals sistemáticas con answer key
+—30 runs pass/fail, holdout fuera de la carpeta del agente, juez de modelo distinto
+y trampa de Goodhart— como candidata futura si se reactiva `engineering` vía A/B (ya
+existen `knowledge/evaluations/engineering/` y `video-evaluation.md`, sin bucle
+nocturno ni holdout); (2) dos patrones de ECC —hook que exige justificar un archivo
+antes de crearlo y métrica de adherencia a la skill («skill-comply»)— destilables
+como principios si algún día compensan; (3) el dato del estudio patrocinado por
+Weglot (~2× citas de IA si el tema se cubre en dos idiomas, ~3× en ChatGPT) y el
+diagnóstico visitas-vs-contactos, ya subsumidos por `growth/`. Sin cambios de
+comportamiento ni de perfiles.
+
 ## walk-in-skill — fusión selectiva en `scroll-film-studio` (2026-12-21)
 
 Evaluado `Motionsites-AI/walk-in-skill` @ `cdcd866c39ad67a355111676749e5c214ade4f90`
