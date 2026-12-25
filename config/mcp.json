@@ -46,6 +46,16 @@
       ],
       "optional": true,
       "purpose": "Catálogo real de Craftwork (componentes, plantillas, fuentes, iconos, ilustraciones, inspiración) para web/charli-design; puerta solo-recursos y solo free (sin descargas de pago). Refresh/doctor avisan si falta y el agente pide permiso para instalarlo pineado; nunca se auto-instala sin permiso."
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "shadcn@4.24.1",
+        "mcp"
+      ],
+      "optional": true,
+      "purpose": "MCP de registries de shadcn: buscar e instalar componentes en proyectos shadcn, incluido el registry @react-bits cuando el proyecto lo declara en su components.json (ver knowledge/mcps.md y web/references/react-bits.md)."
     }
   }
 }

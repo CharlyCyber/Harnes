@@ -238,6 +238,42 @@ solo-recursos y solo free. Reflejado en `sync/harnes.py` (texto del AVISO +
 test), `instructions/global.md`, `config/mcp.json`, `knowledge/mcps.md`,
 `skills/web/SKILL.md` y `skills/web/references/craftwork-assets.md`.
 
+## React Bits (registry vía MCP de shadcn) y su skill — adopción harness-native (2026-12-25)
+
+Fuentes revisadas en estático (sin ejecutar instaladores): docs de MCP, skill
+e instalación de reactbits.dev, el `SKILL.md` público completo, el repo
+`DavidHDev/react-bits` (55k★, API de GitHub) y su `LICENSE.md`; versión de
+shadcn en npm (`latest` 4.24.1 al revisar). Conclusiones: (1) no existe un MCP
+propio de React Bits — es el MCP de shadcn más el registry
+`@react-bits` declarado **por proyecto** en `components.json`; instalar copia
+la fuente del componente al proyecto (variantes JS/TS × CSS/TW, deps por
+ficha). (2) Licencia free: **MIT + Commons Clause** (uso comercial OK incluso
+en productos de pago; prohibido vender/sublicenciar/redistribuir los
+componentes sueltos o como librería/hosted; conservar el aviso de copyright al
+copiar). React Bits Pro es licencia comercial aparte: fuera por política
+solo-free. (3) El canon ya reimplementaba patrones suyos (Threads, Lanyard,
+FlowingMenu, Squares en `charli-design/references/brand.md`); el delta genuino
+es el acceso directo al código vía registry y dos destilados: selección por
+tarea del visitante verificando el ítem free exacto e inspeccionando
+`files[].content`/props/deps, y composición de fondos en capas con tabla
+síntoma→ajuste.
+
+Adoptado (decisión del operador: harness-native completo + permiso por
+proyecto): servidor `shadcn` pineado `shadcn@4.24.1` en `config/mcp.json`
+(nunca `@latest`, pese a que la doc upstream lo usa también en `mcp init`),
+sección en `knowledge/mcps.md`, referencia destilada
+`skills/web/references/react-bits.md` (puerta por proyecto: permiso antes de
+añadir registry/MCP o copiar código/deps; solo free verificado en
+`registry.json`; aviso de licencia conservado; sin proyecto React/shadcn no
+aplica y no se migra ninguno), fila de routing en `skills/web/SKILL.md` y nota
+en `skills/web/references/shadcn-rules.md`. Sin sensor de refresh: la
+instalación es por proyecto (detección = `components.json`/ficheros del
+proyecto), no por máquina. No adoptado: instalar la skill upstream
+`react-bits` como skill pública (su art direction solapa con
+`charli-design`/`web-animation`; se destila lo no cubierto), Pro, y cualquier
+comando `@latest`. Pendiente: verificar handshake del MCP pineado e instalación
+real en la máquina/proyecto del operador antes de marcarlo operativo.
+
 ## Cuatro vídeos de agentes/SEO 2027 — evaluación sin adopción (2026-12-25)
 
 Evaluados por transcripción completa (sin ejecutar nada): «SEO in 2027» de Sam
