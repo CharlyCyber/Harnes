@@ -219,6 +219,25 @@ el wizard, manda el router `web` y el sistema del proyecto). Pendiente, fuera
 del canon: que el operador corra el wizard en su máquina y se verifique el
 handshake antes de marcar el MCP «operativo» en `knowledge/mcps.md`.
 
+**Segunda enmienda (2026-12-25) — el agente instala tras pedir permiso.**
+El operador aclaró el objetivo: su Harnés es un kit personal y portable (otra
+PC mañana ⇒ mismo kit, fácil de instalar y usar); quiere que, al notar el
+AVISO, el agente le pida permiso para instalar el wizard **él mismo** y usar
+Craftwork de inmediato en sus diseños. Ajuste aprobado sobre la enmienda
+anterior: se sustituye «solo el operador ejecuta» por «el agente pregunta una
+vez; si aceptan, ejecuta el wizard pineado no interactivo
+(`npx -y @craftwork-design/wizard@0.1.0 add --all -g` +
+`npx -y @craftwork-design/wizard@0.1.0 mcp add -y`; flags `-y`/`--all`
+verificados en el código distribuido de la 0.1.0), verifica la detección y
+avisa de reinicios/sign-in OAuth pendientes (ese paso sigue siendo del
+operador en su cliente/navegador; nunca tokens en el chat). Si rechazan, no
+insistir hasta el próximo refresh. Intactos: pin exacto (nunca `@latest`), el
+refresh sigue sin instalar nada (el sensor avisa; la ejecución es del agente
+con permiso expreso, como el resto de instalaciones del canon), puerta
+solo-recursos y solo free. Reflejado en `sync/harnes.py` (texto del AVISO +
+test), `instructions/global.md`, `config/mcp.json`, `knowledge/mcps.md`,
+`skills/web/SKILL.md` y `skills/web/references/craftwork-assets.md`.
+
 ## Cuatro vídeos de agentes/SEO 2027 — evaluación sin adopción (2026-12-25)
 
 Evaluados por transcripción completa (sin ejecutar nada): «SEO in 2027» de Sam

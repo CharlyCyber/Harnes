@@ -364,6 +364,7 @@ class CraftworkSensorTests(unittest.TestCase):
         self.assertFalse(h.craftwork_detected(self.home))
         advice = h.craftwork_advice(self.home)
         self.assertIn('@craftwork-design/wizard@0.1.0', advice)
+        self.assertIn('permiso', advice)
         self.assertNotIn('@latest', advice.replace('nunca @latest', ''))
         self.assertFalse((self.home / '.agents').exists())
 

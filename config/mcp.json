@@ -39,13 +39,13 @@
       "status": "early alpha, no verificado; sin comando portable"
     },
     "craftwork": {
-      "install": "operador, pineado: `npx -y @craftwork-design/wizard@0.1.0 add --all -g` + `craftwork-wizard mcp add` (nunca @latest), o endpoint HTTP nativo https://craftwork.design/api/mcp según knowledge/mcps.md",
+      "install": "con permiso del operador, el agente ejecuta pineado: `npx -y @craftwork-design/wizard@0.1.0 add --all -g` y `npx -y @craftwork-design/wizard@0.1.0 mcp add -y` (nunca @latest); alternativa manual del operador: endpoint HTTP nativo https://craftwork.design/api/mcp según knowledge/mcps.md",
       "requires": [
         "Node >=18.17 solo durante el wizard del operador",
         "cuenta Craftwork con OAuth en el cliente (nunca tokens en el chat)"
       ],
       "optional": true,
-      "purpose": "Catálogo real de Craftwork (componentes, plantillas, fuentes, iconos, ilustraciones, inspiración) para web/charli-design; puerta solo-recursos y solo free (sin descargas de pago). Refresh/doctor avisan si falta; nunca se auto-instala."
+      "purpose": "Catálogo real de Craftwork (componentes, plantillas, fuentes, iconos, ilustraciones, inspiración) para web/charli-design; puerta solo-recursos y solo free (sin descargas de pago). Refresh/doctor avisan si falta y el agente pide permiso para instalarlo pineado; nunca se auto-instala sin permiso."
     }
   }
 }
