@@ -1,6 +1,51 @@
 # Registro del Catálogo
 
-Estado: **14 skills públicas**; `core` activa 5, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset web de seguridad vive en `hacker/references/payloads/`. Parte de la procedencia y licencias sigue pendiente de verificar.
+Estado: **14 skills públicas**; `core` activa 5, `all`, 14. Dormida (en el canon, sin enlazar): `engineering` (desde 2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset web de seguridad vive en `hacker/references/payloads/`. La procedencia del stack heredado quedó revisada el 2026-12-25 (ver «Revisión 2027» y «Stack base heredado»): tres upstreams públicos identificados sin pin cerrado y seis piezas sin upstream localizado, tratadas como autoría propia hasta evidencia contraria.
+
+## Revisión 2027 — benchmark externo y ajustes (2026-12-25)
+
+Revisión de cierre de año aprobada por el operador (informe + ajustes punto por
+punto; fuentes exhaustivas: docs oficiales de Anthropic/OpenAI, estudios ETH Zurich,
+Snyk y NVIDIA, foros y curadores). Resultado: el canon está alineado con la
+práctica 2026 donde más importa — carga siempre-activa mínima (`global.md` de 20
+líneas + `AGENTS.md` de 26, dentro de los límites de Anthropic/OpenAI),
+enforcement determinista (hooks, CI con `history_scan`, 79 tests), memoria-trinquete
+y sync multiplataforma (universal + 7 destinos de instrucciones + 7 clientes).
+Leyes aplicadas sin excepción: **menos es más** y sincronizable con cualquier
+agente sin instalar nada en runtime.
+
+Ajustes ejecutados tras aprobación:
+- **Gate de promoción** en `knowledge/gardening.md`: clasificar el fallo → un
+  cambio → replay + regresión → aprobación del operador separada de la activación,
+  reutilizando las evaluaciones existentes (sin infra nueva).
+- **Greps de triage** de seguridad documentados en la parte determinista del
+  gardening. El escáner externo (SkillSpector/mcp-scan) no pudo ejecutarse en el
+  sandbox de revisión (exige Python ≥3.12 con descarga de intérprete no disponible,
+  token de Snyk o acceso a `api.snyk.io`); en su lugar se corrieron los tres greps
+  sobre `skills/` el 2026-12-25: egress en scripts = 6 hits benignos (texto de una
+  regla de `nfaudit`, hint de `assets.mjs`, el `curl` documentado de descarga de
+  clips de `scroll-film-studio` y falsos positivos de `createImageBitmap` en
+  `reanimate/`); superficies de credenciales = solo lecturas legítimas de
+  `process.env.*_API_KEY` en `media-use` y reglas en `security-audit`;
+  Unicode invisible = 0 hits. Pendiente recomendado: correr SkillSpector una vez
+  en la máquina del operador (Python 3.12+) y registrar el informe.
+- **Poda**: retiradas `git-advanced-workflows` y `github-integration` (dormidas
+  desde 2026-12-08 con borrado propuesto; la primera enseñaba comandos que el
+  propio harness pone en `deny`). Quedan en el historial git. `engineering` sigue
+  dormida a la espera de su A/B.
+- **Procedencia del stack heredado**: `web-animation` y `video-use` ya tenían
+  upstream declarado (ver tabla de herramientas); `caveman`
+  (`JuliusBrussee/caveman`, Apache-2.0), `context7` (`upstash/context7`, MIT) y
+  `no-mistakes` (`kunchenguid/no-mistakes`, MIT) tienen upstream público compatible
+  identificado, **sin pin cerrado** — verificar diff contra el árbol antes de
+  cualquier actualización. `3d-web-designer`, `analizar-videos`, `mobile-design`,
+  `scroll-film-studio`, `ship` y `triage` no muestran upstream localizado en el
+  árbol: se tratan como autoría propia hasta evidencia contraria.
+- **Drift de pins anotado, sin refrescar**: `last30days` upstream en pipeline v5
+  (el pin local v4.5.0 sigue siendo la guía curada sin engine, por diseño);
+  HyperFrames upstream movido desde la verificación del 2026-11-22 (su refresh es
+  PR propio cuando interese); Impeccable upstream crecido a motor completo
+  (las piezas locales derivadas no cambian).
 
 ## recent.design/skills — índice evaluado sin adopción (2026-12-25)
 
@@ -526,11 +571,11 @@ Instaladas vía CLI de skills en su adopción histórica (`~/.agents/.skill-lock
 
 `craft-anything` (`storytold/craft-anything` @ `2e7dfa5e`): **documentada, no adoptada ni instalada**. Alternativa opt-in a REA para rebuild+check (webs/apps/juegos, ~320 tools CLI+MCP, MIT OR Apache-2.0, **early alpha**); puntero en `reverse-engineer-anything/SKILL.md`, inventario opcional en `config/mcp.json`, estado `no verificado` en `knowledge/mcps.md`. No se vendoriza; no se modifica ninguna config MCP.
 
-## Stack base heredado (13 skills + 2 guías web; cavecrew retirada; 2 dormidas)
+## Stack base heredado (11 skills + 2 guías web; cavecrew retirada; 1 dormida)
 
-Sin upstream verificado todavía; provienen del stack anterior y se conservan por uso real. **Antes de modificar una, registrar su fuente.** `git-advanced-workflows` y `github-integration` están dormidas desde 2026-12-08 (contenido genérico que el modelo ya domina; sin preferencia propia). Las entradas `3d-web-designer`, `scroll-film-studio` y `web-animation` se conservan como módulos internos de `web` (ver "Web unificada"); siguen sin upstream verificado.
+Procedencia revisada el 2026-12-25 (ver «Revisión 2027»): `web-animation` y `video-use` tienen upstream declarado en la tabla anterior; `caveman`, `context7` y `no-mistakes` tienen upstream público compatible identificado sin pin cerrado (verificar el diff antes de tocarlas); `3d-web-designer`, `analizar-videos`, `mobile-design`, `scroll-film-studio`, `ship` y `triage` no muestran upstream localizado en el árbol y se tratan como autoría propia hasta evidencia contraria. **Antes de modificar una, registrar su fuente.** `3d-web-designer` y `scroll-film-studio` se conservan como módulos internos de `web` (ver "Web unificada").
 
-`3d-web-designer`, `analizar-videos`, `caveman`, `context7`, `git-advanced-workflows`, `github-integration`, `mobile-design`, `no-mistakes`, `scroll-film-studio`, `ship`, `triage`, `video-use`, `web-animation`.
+`3d-web-designer`, `analizar-videos`, `caveman`, `context7`, `mobile-design`, `no-mistakes`, `scroll-film-studio`, `ship`, `triage`, `video-use`, `web-animation`.
 
 Las guías `advanced-scraping` y `chrome-devtools-mcp` se preservan bajo
 `web/references/`; ya no son skills independientes. Véase «Perfil mínimo y guías
@@ -542,7 +587,8 @@ web consolidadas».
 |---|---|---|
 | 2026-12-13 | `prisma` (eliminada) | Decisión del operador tras la revisión general del 12-13: entró en `core` el 12-12 sin fallo registrado, acoplada a un proyecto concreto; la referencia versionada de Prisma la cubre `context7` bajo demanda y lo específico de cada proyecto va en su `AGENTS.md`. Contenido en el historial (`e98985e`). |
 | 2026-12-08 | `engineering` (dormida, no borrada) | Ritual de actualización de modelo: candidata sin fallo registrado ni A/B ejecutado; su contenido es práctica general que los modelos actuales traen de serie y lo específico del harnés ya está en `global.md` y `charli-review`. Reactivable solo vía A/B. |
-| 2026-12-08 | `git-advanced-workflows`, `github-integration` (dormidas; borrado propuesto en el próximo ciclo de gardening) | Tutorial de Git y chuleta de `gh` genéricos, sin upstream verificado; la primera remite a recursos inexistentes y enseña `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Ninguna codifica una preferencia o límite propios. |
+| 2026-12-25 | `git-advanced-workflows`, `github-integration` (eliminadas) | Ejecutada la poda propuesta al dormirlas el 2026-12-08, tras la revisión 2027: contenido genérico sin preferencia propia; la primera enseñaba `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Siguen en el historial git. |
+| 2026-12-08 | `git-advanced-workflows`, `github-integration` (dormidas; retiradas el 2026-12-25, ver arriba) | Tutorial de Git y chuleta de `gh` genéricos, sin upstream verificado; la primera remite a recursos inexistentes y enseña `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Ninguna codifica una preferencia o límite propios. |
 | 2026-11-10 | `cavecrew` | Retirada a petición del usuario: solapa parcialmente con la compresión de `caveman`; no era idéntica, ya que se centraba en delegar a tres subagentes que faltaban. Estaba dormida. |
 | 2026-11-05 | 47 skills de `.kilocode` (30 exclusivas) | Eliminación completa de Kilocode por decisión del operador. 12 de esas 30 eran junctions colgantes a `~/.agents/skills` (ya inexistentes). Backup: `Documents\Backups\kilocode-backup-20261105.zip` (5,5 MB, 704 entradas). |
 | 2026-10-31 | `ui-ux-pro-max`, `web-design-pipeline`, `web-design-strategist`, `shadcn`, `material-3`, `ui-stack-recipes`, `headroom` | Dormidas sin uso; absorbidas por `charli-design` + docs. |

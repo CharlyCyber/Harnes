@@ -16,6 +16,22 @@ python -m unittest discover -s sync/tests -p 'test_*.py'
 `audit` no tocará el HOME y no necesita dependencias. Cualquier error es
 primero un arreglo de datos o de enlaces, no una discusión de estilo.
 
+### Greps de triage de seguridad (solo lectura, sin ejecutar nada externo)
+
+Tres chequeos baratos de las auditorías públicas de skills (Snyk/NVIDIA), para
+correrlos a mano sobre `skills/`; los hits se revisan uno a uno (son esperables en
+`security-audit`, `hacker/references/payloads/` y lecturas de variables de entorno
+en `media-use`):
+
+```sh
+grep -rniE "curl |wget |fetch\(['\"]https?" skills --include="*.py" --include="*.sh" --include="*.js" --include="*.mjs" --include="*.ps1"
+grep -rliE "API_KEY|SECRET|~/\.aws|~/\.ssh" skills --include="*.py" --include="*.sh" --include="*.js" --include="*.mjs" | cut -d/ -f1-2 | sort | uniq -c
+LC_ALL=C grep -rnPI '[\x{200B}-\x{200F}\x{2060}-\x{206F}\x{E0000}-\x{E007F}\x{FEFF}]' skills   # GNU grep; en macOS, equivalente con python3
+```
+
+Un escáner externo completo (SkillSpector/mcp-scan) sigue siendo trabajo de la
+máquina del operador con Python ≥3.12 o token de Snyk; aquí no se vendoriza ninguno.
+
 ## 2. Parte semántica (juicio de agente, con evidencia)
 
 Recorre en este orden y anota hallazgos con archivo:línea:
@@ -42,6 +58,29 @@ Recorre en este orden y anota hallazgos con archivo:línea:
 Salida esperada: un informe breve con (a) arreglos ya ejecutados vía `audit`,
 (b) propuestas de cambio con evidencia, (c) lo que decidiste no tocar y por
 qué. Sin PRs automáticos.
+
+## Gate de promoción: de fallo a cambio duradero
+
+Cuando un fallo de `knowledge/failures.md` (o de una revisión) vaya a convertirse
+en regla, skill, hook o cambio de router, pasa este gate ligero antes de ser
+duradero — la práctica que Anthropic, LangChain y el equipo de OpenAI formalizan
+como replay + regresión + aprobación separada de la activación:
+
+1. **Clasifica el fallo**: contexto que faltaba · instrucción ineficaz o
+   contradictoria · herramienta/contrato · hueco de verificación · defecto de
+   especificación · defecto del grader · varianza (no se reproduce: se registra
+   y no se toca nada).
+2. **Un cambio por hipótesis.** Si el fallo es «el modelo no atendió la regla»,
+   la salida es enforcement o borrado de la regla, no otra capa de prosa.
+3. **Replay y regresión:** repite la tarea que falló con el cambio y corre el
+   subconjunto de regresión que ya exista (suite de `sync/tests`, casos de
+   `knowledge/evaluations/` o el check de la skill afectada). El caso usado para
+   diseñar el cambio no prueba generalización: si la decisión es irreversible o
+   cara, deja un caso de reserva sin tocar durante el ajuste.
+4. **Aprobación separada:** el operador aprueba el cambio como propuesta en PR;
+   nada se activa «porque el bucle lo validó». Registra el resultado (aceptado,
+   rechazado o sin efecto) en `knowledge/failures.md` y, si cambia una decisión,
+   en `knowledge/decisions.md`.
 
 ## 3. Ritual de actualización de modelo
 
