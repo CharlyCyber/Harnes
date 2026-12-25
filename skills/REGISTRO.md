@@ -2,6 +2,39 @@
 
 Estado: **14 skills públicas**; `core` activa 5, `all`, 14. Dormidas (en el canon, sin enlazar): `engineering`, `git-advanced-workflows`, `github-integration` (2026-12-08; ver «Retiradas y dormidas»). Los módulos internos se conservan en el canon sin enlazarse como skills públicas: 16 de vídeo, 6 de web (`charli-design`, `web-animation`, `3d-web-designer`, `scroll-film-studio`, `html-demo`, `react-next`) y 9 de trading (`trader-risk`, `trader-budget`, `trader-scanner`, `trader-entry`, `trader-exit`, `trader-timemachine`, `trader-alerts`, `trader-analyst`, `trader-news`). Las guías de scraping y Chrome DevTools están integradas en `web/references/`; el subset web de seguridad vive en `hacker/references/payloads/`. Parte de la procedencia y licencias sigue pendiente de verificar.
 
+## recent.design/skills — índice evaluado sin adopción (2026-12-25)
+
+`recent.design/skills` es un índice editorial (~25 skills enlazadas a skills.sh y a
+sus repos; las cifras mostradas son estrellas del repo completo, no de cada skill).
+No publica skills propias: su valor es de descubrimiento. Analizado estáticamente,
+sin ejecutar nada. **No se adopta nada.**
+
+Ya vendorizado con pin en el canon: `pbakaus/impeccable` (critique/polish →
+`charli-design`; nota de drift: el upstream ha crecido a 5.343 archivos con motor
+propio), `vercel-labs/agent-skills` (`web-design-guidelines` →
+`web/references/interface-guidelines.md` verbatim; `vercel-react-best-practices` y
+`vercel-composition-patterns` → `react-next`), `vercel-labs/agent-browser` (cuerpo
+verbatim pineado en `web/references/agent-browser.md`, sin instalar) y
+`emilkowalski/skills/review-animations` (adaptado en
+`web/references/review-animations.md` @ `8191efe`). Con ciclo cerrado:
+`shadcn` (retirado y absorbido por `charli-design`, ver «Retiradas y dormidas») y
+`anthropics/frontend-design`/`canvas-design` (evaluadas con el repo.
+
+Notas registradas, **no adoptadas**: tres micro-huecos texto-puro en repos pequeños,
+destilables si algún día compensan — el picker visual de variantes de
+`emilkowalski/prototype` (frente al pitch en texto actual), el glosario inverso de
+`emilkowalski/animation-vocabulary` (descripción vaga → término exacto; dirección
+contraria a `motion-standards`) y las tablas operativas OKLCH de
+`jakubkrehel/oklch-skill` (conversión, APCA, gamut/P3; el canon enuncia las leyes en
+`polish.md` pero sin tablas). `arvindrk/extract-design-system` (tokens desde una web
+pública vía CLI con Playwright + dembrandt) queda como herramienta externa acotada,
+nunca vendorizada: repo pequeño y parado (v0.1.11, sep-2026), instalación en runtime
+y cautelas de derechos bajo la política de scraping. El resto es redundante con
+`charli-design`/`web` (`emil-design-eng`, `make-interfaces-feel-better`,
+`userinterface-wiki`, `ui-skills` vía CLI que descarga skills en runtime,
+`grill-me`, `wshobson/*`, `vercel-react-native-skills` frente a `mobile-design`).
+Sin cambios de comportamiento ni de perfiles.
+
 ## Cuatro vídeos de agentes/SEO 2027 — evaluación sin adopción (2026-12-25)
 
 Evaluados por transcripción completa (sin ejecutar nada): «SEO in 2027» de Sam
