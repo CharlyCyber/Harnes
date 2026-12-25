@@ -82,3 +82,11 @@ UI, runner del proyecto). Nada de migrar un proyecto a shadcn desde esta guía.
 - [ ] Formularios en Field/FieldGroup; validación con `data-invalid`/`aria-invalid`
 - [ ] Ítems en su grupo, titles en overlays, Card/Tabs compuestos completos
 - [ ] Nada instalado ni actualizado por CLI durante la tarea
+
+## Registries externos de componentes (p. ej. `@react-bits`)
+
+Un proyecto shadcn puede declarar registries ajenos en `components.json`
+(`"@react-bits": "https://reactbits.dev/r/{name}.json"`). Eso no cambia estas
+reglas: el código instalado se revisa como código del proyecto, se conserva
+su aviso de licencia y su instalación requiere permiso del operador (ver
+`react-bits.md` para el flujo completo y la política solo-free).
