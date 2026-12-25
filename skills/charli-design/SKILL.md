@@ -35,6 +35,12 @@ Skill única de diseño del canon. Nació de la fusión de dos fuentes (proceden
 | Empezar un diseño desde cero o re-dirigir uno | `references/taste-core.md` (flujo completo) |
 | Elegir paleta / tipografía / dirección visual | `library/palettes.json`, `library/type.json`, `library/directions.json`, `library/motions.json` |
 | Auditoría de pulido o refactor de UI existente | Primero `../web/references/polish-existing.md` (modo y alcance); después `references/polish.md` solo para los hallazgos pertinentes |
+| Medir y corregir el render tipográfico (escala por rol, measure, wrapping, tabular-nums, carga de fuentes) | `references/type-rules.md` (destilado better-typography); la elección de familias sigue en `references/type.md` |
+| Mecánica de layout y respuesta (agrupación, logical properties, RTL, breakpoints por contenido, pseudo-localización) | `references/layout-mechanics.md` (destilado better-layout); la composición editorial sigue en `references/layout.md` |
+| Ingeniería de color (rampas, roles/tokens, contraste medido por par renderizado) | `references/color-system.md` (destilado better-colors) |
+| Microcopy de producto (labels, errores, vacíos, i18n/plurales, tono por contexto) | `references/interface-copy.md` (destilado better-writing); el argumento comercial sigue en `references/copy.md` |
+| Pulido con valores exactos (radio concéntrico, press 0.96, exits, iconos) | `references/polish-values.md` (destilado better-ui) |
+| Set de iconos SVG propio y coherente (style spec, reglas SVG, óptica) | `references/icon-sets.md` (destilado icon-set-generator) |
 | Verificar una página ya construida | `scripts/` (inspector) + criterios de esta skill |
 | CSS base / escenas de referencia | `assets/` |
 
