@@ -352,6 +352,38 @@ class RefreshTests(unittest.TestCase):
         self.assertIn('cambios locales', stderr.getvalue())
 
 
+class CraftworkSensorTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.home = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_missing_craftwork_yields_pinned_advice_without_installing(self):
+        self.assertFalse(h.craftwork_detected(self.home))
+        advice = h.craftwork_advice(self.home)
+        self.assertIn('@craftwork-design/wizard@0.1.0', advice)
+        self.assertNotIn('@latest', advice.replace('nunca @latest', ''))
+        self.assertFalse((self.home / '.agents').exists())
+
+    def test_detected_via_mcp_endpoint_in_client_config(self):
+        cfg = self.home / '.cursor'
+        cfg.mkdir(parents=True)
+        (cfg / 'mcp.json').write_text(
+            '{"mcpServers": {"craftwork": {"url": "https://craftwork.design/api/mcp"}}}',
+            encoding='utf-8')
+        self.assertTrue(h.craftwork_detected(self.home))
+        self.assertIsNone(h.craftwork_advice(self.home))
+
+    def test_detected_via_wizard_skill_dir(self):
+        skill = self.home / '.agents/skills/craftwork-design'
+        skill.mkdir(parents=True)
+        (skill / 'SKILL.md').write_text('craftwork', encoding='utf-8')
+        self.assertTrue(h.craftwork_detected(self.home))
+        self.assertIsNone(h.craftwork_advice(self.home))
+
+
 class PersistentCheckoutTests(unittest.TestCase):
     def test_temp_checkout_is_refused_unless_overridden(self):
         temp_repo = Path(tempfile.gettempdir()) / 'harnes-temp-checkout'
