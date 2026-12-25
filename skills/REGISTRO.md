@@ -27,7 +27,7 @@ Ajustes ejecutados tras aprobación:
   clips de `scroll-film-studio` y falsos positivos de `createImageBitmap` en
   `reanimate/`); superficies de credenciales = solo lecturas legítimas de
   `process.env.*_API_KEY` en `media-use` y reglas en `security-audit`;
-  Unicode invisible = 0 hits. Pendiente recomendado: correr SkillSpector una vez
+  Unicode invisible = 4 archivos benignos (BOM en dos referencias de `charli-design` y caracteres del propio corpus de payloads en `hacker/`; el grep `-P` inicial con `LC_ALL=C` no decodificaba UTF-8 y daba un falso 0, corregido el 2026-12-25 al sustituirlo por el escaneo Python portable de `knowledge/gardening.md`). Pendiente recomendado: correr SkillSpector una vez
   en la máquina del operador (Python 3.12+) y registrar el informe.
 - **Poda**: retiradas `git-advanced-workflows` y `github-integration` (dormidas
   desde 2026-12-08 con borrado propuesto; la primera enseñaba comandos que el
@@ -587,8 +587,7 @@ web consolidadas».
 |---|---|---|
 | 2026-12-13 | `prisma` (eliminada) | Decisión del operador tras la revisión general del 12-13: entró en `core` el 12-12 sin fallo registrado, acoplada a un proyecto concreto; la referencia versionada de Prisma la cubre `context7` bajo demanda y lo específico de cada proyecto va en su `AGENTS.md`. Contenido en el historial (`e98985e`). |
 | 2026-12-08 | `engineering` (dormida, no borrada) | Ritual de actualización de modelo: candidata sin fallo registrado ni A/B ejecutado; su contenido es práctica general que los modelos actuales traen de serie y lo específico del harnés ya está en `global.md` y `charli-review`. Reactivable solo vía A/B. |
-| 2026-12-25 | `git-advanced-workflows`, `github-integration` (eliminadas) | Ejecutada la poda propuesta al dormirlas el 2026-12-08, tras la revisión 2027: contenido genérico sin preferencia propia; la primera enseñaba `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Siguen en el historial git. |
-| 2026-12-08 | `git-advanced-workflows`, `github-integration` (dormidas; retiradas el 2026-12-25, ver arriba) | Tutorial de Git y chuleta de `gh` genéricos, sin upstream verificado; la primera remite a recursos inexistentes y enseña `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Ninguna codifica una preferencia o límite propios. |
+| 2026-12-08 → 2026-12-25 | `git-advanced-workflows`, `github-integration` (dormidas y retiradas) | Tutorial de Git y chuleta de `gh` genéricos, sin upstream verificado ni preferencia propia; la primera remite a recursos inexistentes y enseña `reset --hard`, `git add .` y force-push que el harnés pone en `deny`. Dormidas el 2026-12-08 con borrado propuesto; eliminadas el 2026-12-25 tras la revisión 2027. Siguen en el historial git. |
 | 2026-11-10 | `cavecrew` | Retirada a petición del usuario: solapa parcialmente con la compresión de `caveman`; no era idéntica, ya que se centraba en delegar a tres subagentes que faltaban. Estaba dormida. |
 | 2026-11-05 | 47 skills de `.kilocode` (30 exclusivas) | Eliminación completa de Kilocode por decisión del operador. 12 de esas 30 eran junctions colgantes a `~/.agents/skills` (ya inexistentes). Backup: `Documents\Backups\kilocode-backup-20261105.zip` (5,5 MB, 704 entradas). |
 | 2026-10-31 | `ui-ux-pro-max`, `web-design-pipeline`, `web-design-strategist`, `shadcn`, `material-3`, `ui-stack-recipes`, `headroom` | Dormidas sin uso; absorbidas por `charli-design` + docs. |

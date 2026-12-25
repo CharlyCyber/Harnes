@@ -19,14 +19,23 @@ primero un arreglo de datos o de enlaces, no una discusión de estilo.
 ### Greps de triage de seguridad (solo lectura, sin ejecutar nada externo)
 
 Tres chequeos baratos de las auditorías públicas de skills (Snyk/NVIDIA), para
-correrlos a mano sobre `skills/`; los hits se revisan uno a uno (son esperables en
-`security-audit`, `hacker/references/payloads/` y lecturas de variables de entorno
-en `media-use`):
+correrlos a mano sobre `skills/`; los hits se revisan uno a uno (son esperables BOM en ficheros
+vendorizados, hits en el corpus de `hacker/references/payloads/` y lecturas de
+variables de entorno en `media-use`):
 
 ```sh
 grep -rniE "curl |wget |fetch\(['\"]https?" skills --include="*.py" --include="*.sh" --include="*.js" --include="*.mjs" --include="*.ps1"
 grep -rliE "API_KEY|SECRET|~/\.aws|~/\.ssh" skills --include="*.py" --include="*.sh" --include="*.js" --include="*.mjs" | cut -d/ -f1-2 | sort | uniq -c
-LC_ALL=C grep -rnPI '[\x{200B}-\x{200F}\x{2060}-\x{206F}\x{E0000}-\x{E007F}\x{FEFF}]' skills   # GNU grep; en macOS, equivalente con python3
+python3 - <<'PY'   # Unicode invisible, portable (grep -P no existe en macOS y con LC_ALL=C no decodifica UTF-8)
+import pathlib
+bad = set(range(0x200B,0x2010)) | set(range(0x2060,0x2070)) | set(range(0xE0000,0xE0080)) | {0xFEFF}
+exts = {'.md','.txt','.py','.sh','.js','.mjs','.json','.toml','.yaml','.yml','.ps1','.html','.css'}
+for p in pathlib.Path('skills').rglob('*'):
+    if not p.is_file() or p.suffix.lower() not in exts: continue
+    try: txt = p.read_text(encoding='utf-8')
+    except (UnicodeDecodeError, OSError): continue
+    if any(ord(c) in bad for c in txt): print(p)
+PY
 ```
 
 Un escáner externo completo (SkillSpector/mcp-scan) sigue siendo trabajo de la
