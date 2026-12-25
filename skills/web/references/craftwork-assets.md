@@ -10,12 +10,25 @@ sistema de diseño.
 
 ## Puerta solo-recursos (obligatoria cuando se invoca Craftwork)
 
-- Sin MCP conectado no se usan assets de Craftwork. Si falta, se para y se avisa
-  al operador con el comando **pineado** de `knowledge/mcps.md`
-  (`npx -y @craftwork-design/wizard@0.1.0 add --all -g` +
-  `craftwork-wizard mcp add`, ejecutado por el operador). Nunca `@latest`,
-  nunca lo ejecuta el agente por su cuenta, y el `refresh` del Harnés tampoco:
-  solo imprime el AVISO (sensor de `sync/harnes.py`).
+- Sin MCP conectado no se usan assets de Craftwork. Si falta, el agente pide
+  permiso **una vez** para instalarlo (al ver el AVISO del `refresh` o al
+  necesitar el catálogo en una tarea). Si el operador acepta, el agente ejecuta
+  el wizard **pineado** y no interactivo —verificado en el código de la 0.1.0:
+  `--all` implica `-y`, y `mcp add -y` instala en todos los clientes detectados—:
+
+  ```bash
+  npx -y @craftwork-design/wizard@0.1.0 add --all -g
+  npx -y @craftwork-design/wizard@0.1.0 mcp add -y
+  ```
+
+  Después verifica la detección (sensor de `sync/harnes.py`/`doctor`) y avisa
+  qué clientes necesitan reinicio y dónde falta el sign-in OAuth —ese paso lo
+  completa el operador en su cliente, con el navegador; el agente nunca pide
+  tokens por el chat—. Si el operador rechaza, no se insiste hasta el próximo
+  refresh. Nunca `@latest`, nunca auto-instalación sin permiso, y el `refresh`
+  del Harnés tampoco instala nada: solo imprime el AVISO (sensor). Requiere
+  Node ≥18.17 y red en la máquina; en una PC nueva este flujo es el bootstrap
+  completo del kit.
 - **Solo free.** Buscar e inspeccionar es gratuito; las descargas de pago (plan
   Pro) **no se hacen**: si el asset elegido es de pago, se elige alternativa
   gratuita o se deja el hueco vacío/tipográfico y se informa. Sin reintentos

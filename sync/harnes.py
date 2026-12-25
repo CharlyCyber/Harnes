@@ -412,11 +412,11 @@ def craftwork_advice(home):
     """Operator-facing aviso when Craftwork is missing; None when detected."""
     if craftwork_detected(home):
         return None
-    return ('AVISO Craftwork: MCP/assets no detectados en esta máquina. Para usar los recursos '
-            'de Craftwork (puerta solo-recursos, solo free) el operador ejecuta el wizard pineado '
-            '—nunca @latest—: `npx -y @craftwork-design/wizard@0.1.0 add --all -g` y '
-            '`craftwork-wizard mcp add`, o registra el endpoint https://craftwork.design/api/mcp '
-            'en su cliente (ver knowledge/mcps.md). Refresh no lo instala solo.')
+    return ('AVISO Craftwork: MCP/assets no detectados en esta máquina. Pide permiso al operador '
+            'para instalarlo y, si acepta, ejecuta el wizard pineado —nunca @latest—: '
+            '`npx -y @craftwork-design/wizard@0.1.0 add --all -g` y '
+            '`npx -y @craftwork-design/wizard@0.1.0 mcp add -y`. Si no acepta, no insistas hasta '
+            'el próximo refresh. Refresh no lo instala solo (ver knowledge/mcps.md).')
 
 
 def refresh(repo, home, branch='main', profile=None):
