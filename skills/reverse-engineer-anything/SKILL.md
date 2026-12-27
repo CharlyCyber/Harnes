@@ -665,6 +665,8 @@ as complete while required questions remain open.
   [references/environments.md](references/environments.md#tasks-for-a-desktop-application-environment)
 - A desktop app environment from a request, built and witnessed on build
   computers: [references/desktop-build.md](references/desktop-build.md)
+- Clean-room rebuild of behaviour, or a build checked against the original
+  (local Harnés addition): [references/clean-room-rebuild.md](references/clean-room-rebuild.md)
 
 ## Finish the task
 
@@ -676,3 +678,14 @@ history remain in memory on the same MCP connection. End the investigation with
 `reset_investigation`; supply `save_path` to checkpoint the complete bundle before
 clearing. Import the saved bundle to restore original references and Unknown
 history in a new process. Retention is bounded and is not automatic persistence.
+
+## Local addition (Harnes, not upstream v63)
+
+Craft Anything (`storytold/craft-anything`, early alpha) is a documented
+**opt-in alternative engine** for rebuild+check work — not installed,
+registered or verified by this skill. Its clean-room protocol and
+rebuild→check loop are distilled in
+[references/clean-room-rebuild.md](references/clean-room-rebuild.md); the
+engine inventory and conditions live in `knowledge/mcps.md`. Re-add this
+note and that guide entry after every upstream sync of this skill (see
+`provenance.md`).

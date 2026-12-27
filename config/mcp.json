@@ -30,7 +30,7 @@
       "purpose": "Actores de scraping bajo demanda (login, paginación pesada, redes)."
     },
     "craft-anything": {
-      "install": "github release o `cargo install --path apps/craft-anything-cli` (Rust 1.97+), v0.6.1",
+      "install": "github release o `cargo install --path apps/craft-anything-cli` (Rust 1.97+), v0.7.0 (2026-12-08)",
       "requires": [
         "app o CLI instalada",
         "agente de código con sesión (Claude Code primero)"

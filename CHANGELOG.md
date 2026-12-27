@@ -2,6 +2,16 @@
 
 ## Sin publicar
 
+- **REA gana modo clean-room y bucle rebuild→check (2026-12-27), sin instalar
+  el motor craft-anything.** Nueva referencia local destilada en
+  `reverse-engineer-anything/references/clean-room-rebuild.md` (protocolo de
+  roles observador/constructor, baseline→build→check por rondas, permisos
+  del constructor por tipo de acción) desde `storytold/craft-anything`
+  @ `fa670de…` (`v0.7.0`, MIT OR Apache-2.0); puntero local restaurado en el
+  `SKILL.md` de REA (se había perdido al sincronizar desde upstream) con
+  nota en su `provenance.md` para re-añadirlo tras cada sync. El inventario
+  MCP pasa a `v0.7.0` y sigue «early alpha, no verificado»: nada instalado
+  ni registrado. Procedencia: `skills/REGISTRO.md`.
 - **Menos skills públicas; web consolidada (2026-12-14).** `core` baja de 10
   a 5 (`context7`, `mobile-design`, `security-audit`, `video`, `web`) y `all` de
   14 a 12. `advanced-scraping` y `chrome-devtools-mcp` se trasladan como guías
