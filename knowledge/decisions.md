@@ -1,5 +1,35 @@
 # Registro de Decisiones
 
+## 2026-12-28 — Peso de `video` y `web`: medición y poda de las tablas de enrutamiento
+
+- **Percepción del operador:** las skills de vídeo y web consumen muchos tokens.
+  Medido el canon (`python sync/harnes.py audit`, verde): **el catálogo
+  siempre-activo no es el problema** — `core` carga 2 356 caracteres de nombres y
+  descripciones (~590 tok), `video`+`web` son 1 117 de ellos, y el `audit` solo
+  avisa a partir de 8 000 por perfil; `instructions/global.md` añade 5 514
+  (~1,4 K tok) siempre activos. `[Certain]`
+- **Dónde está el peso:** el cuerpo del router (antes: `web` 12 790 y `video`
+  10 426 caracteres) y, sobre todo, la superficie bajo demanda — `web/references`
+  281 K, `video/references` 72 K y módulos enrutados de hasta 855 K
+  (`hyperframes-animation`), 397 K (`3d-web-designer`) y 371 K (`charli-design`).
+  Barrido por pares de ficheros sin duplicación de líneas entre módulos (≥8
+  líneas comunes y >25 % de cobertura: 0 pares): la profundidad es contenido
+  real, no redundancia. `[Certain]`
+- **Acción (rama `arena/f4173123-harnes`, pendiente de aprobación del operador):**
+  poda de las tablas de enrutamiento de `web/SKILL.md` y `video/SKILL.md`.
+  Conserva **todas las rutas** (verificación automática: 0 perdidas) y todas las
+  reglas operativas (nativa primero, R3F solo en React, auditoría de motion
+  read-only, puertas de permiso de Craftwork y shadcn, etc.); elimina la prosa
+  que describía el contenido de la referencia destino y las atribuciones que ya
+  viven en la referencia y en `provenance.md`. Resultado: `web` 10 403 y `video`
+  9 497 caracteres de cuerpo (−3 316; ~0,8 K tok por invocación completa de
+  ambos routers). `audit` verde y 82 pruebas, OK (2 omitidas por entorno).
+- **Fuera de alcance:** las descripciones (dentro del límite del `audit` y son la
+  vía de enrutado por descripción de los clientes) y las referencias gigantes;
+  para estas haría falta el A/B con sesiones reales de
+  `knowledge/video-evaluation.md`, que requiere cliente autenticado, FFmpeg y
+  activos autorizados. `[Likely]`
+
 ## 2026-12-14 — revisión de seis repos; fusiones sin skills nuevas
 
 - **Three.js:** `CloudAI-X/threejs-skills` coincide con la referencia MIT ya
