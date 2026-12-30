@@ -2,6 +2,16 @@
 
 ## Sin publicar
 
+- **Corrección del adelgazado de `web`/`video` (2026-12-30).** La poda retiró del
+  router cuatro reglas comportamentales que no estaban duplicadas en ningún
+  módulo (no imponer stack/color/tipografía/marca; no imponer prohibiciones
+  universales a recursos de marca; no confundir promo con cambios al sitio; no
+  imponer tres propuestas/audio/subtítulos/marca de agua/aprobación), dejó
+  `scroll-worlds/` solo en la fila scroll-film y diluyó el calificador read-only
+  de la revisión de interfaz. Se restauran las cuatro reglas, el puntero a
+  `3d-web-designer/references/scroll-worlds/` en la fila 3D y el calificador
+  «`archivo:línea`, read-only». 0 rutas perdidas; `audit`, `doctor --skip-sync`
+  y 82 pruebas en verde.
 - **`web` y `video` adelgazan (2026-12-30): el router se carga por tarea y las
   reglas viven en el módulo.** Los cuerpos de `skills/web/SKILL.md` y
   `skills/video/SKILL.md` pasan de 10.442/9.497 a 6.241/5.461 caracteres

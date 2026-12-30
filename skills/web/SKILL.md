@@ -19,7 +19,7 @@ Usa esta skill para cualquier tarea de diseño o desarrollo web, aunque sea un r
 
 `WEB_DIR` es la ruta real (resuelta con `realpath` o equivalente) de esta skill y `CANON` su padre; los enlaces de sync apuntan al checkout, así que no derives `CANON` del padre textual de `~/.agents/skills/web` (en Python: `Path(r'<ruta de este SKILL.md>').resolve().parent.parent`). Los módulos son `CANON/<nombre>/SKILL.md` y sus rutas relativas; lee el archivo directamente y no dependas de `/nombre`. Si falta uno, informa y sigue con las referencias disponibles; nunca te descargues una copia.
 
-Conserva el stack, la identidad y las convenciones del proyecto: no migres framework, gestor de paquetes, CSS ni librerías sin permiso. En creaciones nuevas identifica objetivo, audiencia, material, stack y entrega; deduce lo razonable y pregunta solo lo que impida trabajar.
+Conserva el stack, la identidad y las convenciones del proyecto: no migres framework, gestor de paquetes, CSS ni librerías sin permiso. En creaciones nuevas identifica objetivo, audiencia, material, stack y entrega; deduce lo razonable y pregunta solo lo que impida trabajar. No impongas cambios de stack, color, tipografía ni decisiones de marca cuando no lo soliciten.
 
 ## 2. Ruta por entregable
 
@@ -30,14 +30,14 @@ Conserva el stack, la identidad y las convenciones del proyecto: no migres frame
 | Demo de producto o portafolio integrada en una web (UI simulada, ventana animada, tour) | `html-demo/SKILL.md` |
 | Animación web: Framer Motion, GSAP, scroll-driven, View Transitions, parallax, stagger | `web-animation/SKILL.md`; GSAP a fondo → `web-animation/references/gsap/`; nativa → `web-animation/references/platform/` |
 | Revisar o auditar motion existente (craft, easing, duración, rendimiento, a11y) | `references/review-animations.md` + `references/motion-standards.md`; fluidez → `web-animation/references/fluid-motion.md`; jank → `web-animation/references/animation-performance.md` |
-| Web 3D / WebGL / Three.js / React Three Fiber / Spline | `3d-web-designer/SKILL.md`; API de Three.js/R3F (no Spline) → `3d-web-designer/references/threejs/` |
+| Web 3D / WebGL / Three.js / React Three Fiber / Spline | `3d-web-designer/SKILL.md`; API de Three.js/R3F (no Spline) → `3d-web-designer/references/threejs/`; escena 3D conducida por scroll → `3d-web-designer/references/scroll-worlds/` |
 | Sitio cinematográfico con una toma continua por scroll (scroll-film) | `scroll-film-studio/SKILL.md` (ignora su lista de «siblings» retirados); si la toma es un mundo Three.js en vivo, añade `3d-web-designer/references/scroll-worlds/` |
 | Componente, página o UI en un proyecto existente | Conserva framework y librerías; `charli-design` para dirección, `web-animation` si hay motion, `engineering/references/incremental.md` si es comportamiento; verifica en navegador (`references/agent-browser.md` o `references/chrome-devtools-mcp.md`) |
 | Recursos de catálogo (componentes, plantillas, fuentes, iconos, ilustraciones) | `references/craftwork-assets.md` |
 | Componente animado de catálogo en un proyecto React | `references/react-bits.md` |
 | Rendimiento, re-renders, bundle, data fetching o arquitectura React/Next | `react-next/SKILL.md` |
 | Modernizar patrones web legacy (escaneo amplio) | Modern Web Guidance (externa, Apache-2.0): `legacy-scan` vía `npx`, solo con autorización |
-| Revisar UI/UX, accesibilidad o corrección de interfaz antes de publicar | `references/accessibility-review.md` + `references/interface-guidelines.md` |
+| Revisar UI/UX, accesibilidad o corrección de interfaz antes de publicar | `references/accessibility-review.md` + `references/interface-guidelines.md` (salida `archivo:línea`, read-only; edita solo si lo piden) |
 | SEO, JSON-LD, CRO y analítica (GA4/GTM/PostHog) | `references/growth/README.md` + solo el módulo que toque (`seo-audit`, `schema`, `cro`, `analytics`) |
 | Romper una pieza con datos peores realistas | `references/break-ui.md` |
 | Proyecto existente con shadcn/ui y/o Tailwind v4 | `references/shadcn-rules.md` + `references/tailwind-v4.md` (solo si el stack ya está) |
@@ -45,7 +45,7 @@ Conserva el stack, la identidad y las convenciones del proyecto: no migres frame
 
 Material que **no** entra aquí: backend, APIs, base de datos, infra/CI/Docker, móvil nativo (`mobile-design`), vídeo (`video`), git y reverse engineering de binarios. Para esos casos, di que están fuera y sugiere la herramienta adecuada. La extracción de páginas web sí entra aquí y se limita por `references/scraping.md`.
 
-En un proyecto existente, el modo y los límites de `references/polish-existing.md` prevalecen sobre sugerencias estéticas: una auditoría no autoriza editar y un retoque no autoriza rediseñar. Sin defectos demostrables, conserva la pantalla.
+En un proyecto existente, el modo y los límites de `references/polish-existing.md` prevalecen sobre sugerencias estéticas: una auditoría no autoriza editar y un retoque no autoriza rediseñar. Sin defectos demostrables, conserva la pantalla. No impongas prohibiciones universales a recursos justificados por la marca.
 
 ## 3. Test previo
 
