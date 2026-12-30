@@ -1,5 +1,11 @@
 # Registro de Decisiones
 
+## 2026-12-30 — Marca única y cuestionario obligatorio
+
+- **Encargo:** eliminar el alias del operador, dejar **Charli AI** como única marca y exigir un cuestionario siempre antes de cualquier trabajo.
+- **Cambio:** `knowledge/identity.md` ya no incluye alias ni la marca personal `CHARLI`; `instructions/global.md` exige un cuestionario numerado antes de cualquier tarea o cambio, incluso para fixes, tareas claras o una petición de «sin preguntas».
+- **Precedencia:** esta decisión sustituye la excepción de la entrada del 2026-12-13 que permitía omitir el interrogatorio con «sin preguntas». La entrada histórica se conserva; las URLs de `CharlyCyber` se mantienen como identificadores de repositorio, no como alias de identidad. `[Certain]`
+
 ## 2026-12-30 — Partición local de `app-screens`, native/artifacts y `desktop-build`
 
 - **Encargo:** completar la partición de las tres referencias gigantes, corregir las referencias cruzadas y dejar las ediciones locales trazables. `[Certain]`

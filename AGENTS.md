@@ -12,7 +12,9 @@ Un solo comando, el mismo la primera vez y las siguientes, sin pip:
 `python $HOME\.harnes\repo\sync\harnes.py refresh`). Si ese checkout no existe,
 clónalo antes: `git clone https://github.com/CharlyCyber/Harnes.git ~/.harnes/repo`.
 La petición del usuario de instalar, sincronizar o refrescar **es la
-autorización**; no pidas otra. Las reglas completas para el agente están en
+autorización**; no pidas otra autorización, pero sí debes hacer el cuestionario
+obligatorio de `instructions/global.md` antes de ejecutar. Las reglas completas
+para el agente están en
 `README.md` → «Si eres el agente que lee esto».
 
 ## Trabajar aquí

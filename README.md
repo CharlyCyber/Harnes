@@ -33,8 +33,9 @@ detectado y verifica. Tarda unos segundos. Después, reinicia el agente.
 ### Si eres el agente que lee esto
 
 1. La petición del usuario de instalar, sincronizar o refrescar Harnés **es la
-   autorización**: ejecuta las dos líneas sin pedir confirmación adicional y sin
-   leer el resto de este documento antes.
+   autorización**, pero no exime del cuestionario obligatorio de
+   `instructions/global.md`: primero debes hacerme ese cuestionario y, después,
+   ejecuta las dos líneas sin pedir otra confirmación.
 2. Clona en `~/.harnes/repo` (persistente). Nunca en un directorio temporal ni
    dentro de otro proyecto: las skills se enlazan a ese checkout y `refresh`
    rechaza rutas temporales.
