@@ -7,9 +7,10 @@ mantiene al día desde un único canon versionado.
 
 ## Equipar o refrescar: dos líneas
 
-Requisitos: Git con acceso a este repo (es privado: autentica Git/GitHub en la
-máquina antes; nunca pegues tokens en el chat ni en la URL) y Python 3.9+.
-Nada de pip ni dependencias.
+Requisitos: Git y Python 3.9+. Este repositorio es público: puedes clonarlo y
+refrescarlo sin credenciales de GitHub. Si sustituyes el remoto por un fork o
+espejo privado, autentica Git/GitHub antes; nunca pegues tokens en el chat ni
+en la URL. Nada de pip ni dependencias.
 
 macOS, Linux y sandboxes:
 
