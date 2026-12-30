@@ -14,6 +14,8 @@ Seguimiento ejecutado el 2026-12-30: `no-mistakes` quedó **fijada** a
 (requiere cliente autenticado y modelo; el propio protocolo lo prohíbe desde esta
 sesión) y el escáner externo de skills (requiere `SNYK_TOKEN`; se intentó, abajo).
 
+**Seguimiento de partición local (2026-12-30):** `app-screens.md` quedó como índice de **7 partes**, `native-and-artifacts.md` de **9** y `desktop-build.md` de **6**, con routers, assets, scripts y referencias cruzadas actualizados. Las cifras de H1 y de la tabla de medición siguientes corresponden a la reestructuración inicial; el cuerpo actual de REA mide **18.429 chars (~4.607 tokens por chars/4)**, dentro del cupo según esa estimación. Se conservaron las reglas, opciones y enlaces; las ediciones locales y su re-aplicación tras sync están en los `provenance.md` correspondientes. No se ejecutó A/B.
+
 ## TL;DR
 
 El harnés está **por encima de lo que foros y estudios miden como práctica media**:

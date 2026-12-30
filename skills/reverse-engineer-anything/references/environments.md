@@ -296,7 +296,7 @@ it: a prompt for a computer-use agent and checks that grade what the agent
 left in the app's files. You write the prompt and the checks; REA validates
 the task against the capture and exports it. These commands are CLI only. To
 build the environment and its task from a request instead, follow
-[desktop builds](desktop-build.md).
+[desktop build index](desktop-build.md) (read start first).
 
 ### Describe the change
 
@@ -370,7 +370,7 @@ save, so its first text node holds only part of it; use `text_contains` for a
 value within a sentence, such as a time. A binary document, such as GIMP's
 `.xcf`, has no view: give the task a `readers` entry, the app's own headless
 command printing `REA ` lines, and a check naming it in `reader`, as
-[desktop builds](desktop-build.md#read-a-binary-file-with-a-reader) shows. The
+[desktop build task guide](desktop-build-task.md#read-a-binary-file-with-a-reader) shows. The
 [desktop application tasks](https://github.com/morluto/rea/blob/main/docs/desktop-application-tasks.md)
 guide has the exact rules.
 

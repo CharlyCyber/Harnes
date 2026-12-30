@@ -35,10 +35,10 @@ Decide first which of two kinds of work this is.
   event, a restaurant, a one-pager. It follows **the run** below.
 - **An app screen** is worked in: a dashboard, an admin or analytics view, settings, billing, an inbox
   or queue to work through, a wallet, a list with filters, an editor or builder. It follows
-  **`references/app-screens.md`**: its own run, its own draw (`draw.mjs --app`), its own house rules
+  **`references/app-screens.md`** (index): its own run, its own draw (`draw.mjs --app`), its own house rules
   (quiet borders, small labels and repeated panels are normal there; gradients, glows, icons in tinted
-  squares, rainbow charts and invented vanity numbers are not) and `inspect.mjs --app`. Read that file
-  whole before you start; the page run below does not apply.
+  squares, rainbow charts and invented vanity numbers are not) and `inspect.mjs --app`. Read the
+  **overview** and **run** first, then only the part matching the screen; the page run below does not apply.
 
 A product site that shows its app is a page; the interface fragments on it follow the app-screen
 rules for their insides. Deal the product's app style once, in its own folder, with the page's colours
@@ -507,7 +507,7 @@ open collections could not be searched.
 
 | File | Read it when |
 | --- | --- |
-| `references/app-screens.md` | Any dashboard, admin, settings or other app screen: its own run, rules, tokens and checks. |
+| `references/app-screens.md` | Index for any app screen. Read overview + run first; then shell/canvas, KPIs/charts, tables/forms, style/states, or mobile/final rules according to the work. |
 | `references/copy.md` | Writing the argument and the copy deck (steps 2 and 5). The two-line arithmetic. |
 | `references/type.md` | Setting type: scales, tracking, measure, loading fonts, pairing. |
 | `references/colour.md` | Applying the palette: roles, proportions, tone steps, dark pages, contrast. |

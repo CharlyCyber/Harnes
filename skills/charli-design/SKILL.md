@@ -33,6 +33,7 @@ Skill única de diseño del canon. Nació de la fusión de dos fuentes (proceden
 | Necesidad | Lee |
 |---|---|
 | Empezar un diseño desde cero o re-dirigir uno | `references/taste-core.md` (flujo completo) |
+| Pantallas de app/dashboard/admin/settings | `references/app-screens.md` (índice): leer overview + run primero y después solo la parte correspondiente |
 | Elegir paleta / tipografía / dirección visual | `library/palettes.json`, `library/type.json`, `library/directions.json`, `library/motions.json` |
 | Auditoría de pulido o refactor de UI existente | Primero `../web/references/polish-existing.md` (modo y alcance); después `references/polish.md` solo para los hallazgos pertinentes |
 | Medir y corregir el render tipográfico (escala por rol, measure, wrapping, tabular-nums, carga de fuentes) | `references/type-rules.md` (destilado better-typography); la elección de familias sigue en `references/type.md` |

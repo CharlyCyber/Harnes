@@ -7,7 +7,7 @@
 // input) into desktop-film-NN.jpg, so a scroll scene is judged by its in-between states. A direction
 // that dealt scroll scenes switches it on by itself.
 //
-// --app judges an app screen (dashboard, admin, settings) by the rules in references/app-screens.md; a
+// --app judges an app screen (dashboard, admin, settings) by the rules in references/app-screens.md (index; read overview + run first, then the relevant parts); a
 // direction dealt with draw.mjs --app switches it on by itself.
 //
 // Exit code 0 = no FAIL findings. Exit code 1 = at least one FAIL (the page is not done).

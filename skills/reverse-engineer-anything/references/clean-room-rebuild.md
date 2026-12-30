@@ -16,7 +16,7 @@ version like X”). It does not replace the evidence routes:
 - Explain, compare or decompile a target → the normal REA guides.
 - An **AgentEnv bundle** (an environment that answers like the app for
   other agents) → [environments.md](environments.md) /
-  [desktop-build.md](desktop-build.md). That is a different deliverable
+  [desktop build index](desktop-build.md) (read start first). That is a different deliverable
   from a rebuilt product.
 - A **web animation** to clone frame by frame → the video module’s
   capture/compare tooling (`skills/video/scripts/reanimate/compare.ts` in

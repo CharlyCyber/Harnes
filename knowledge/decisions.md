@@ -1,5 +1,13 @@
 # Registro de Decisiones
 
+## 2026-12-30 — Partición local de `app-screens`, native/artifacts y `desktop-build`
+
+- **Encargo:** completar la partición de las tres referencias gigantes, corregir las referencias cruzadas y dejar las ediciones locales trazables. `[Certain]`
+- **Acción:** `charli-design/references/app-screens.md` queda como índice de **7 partes**; `reverse-engineer-anything/references/native-and-artifacts.md`, de **9**; y `desktop-build.md`, de **6**. Se actualizan routers, assets, scripts, prompts y enlaces a la parte correspondiente. `[Certain]`
+- **Conservación:** se conservan las reglas, medidas, opciones, límites, proveedores y enlaces del origen; los cambios de cuerpo se limitan a cabeceras/índices y correcciones de referencia. No se perdió ningún objetivo ni herramienta de REA. `[Certain]`
+- **Medición:** el cuerpo actual de `reverse-engineer-anything/SKILL.md` es **18.429 chars (~4.607 tokens por chars/4)**, dentro del cupo de ~5.000 tokens según esa estimación. Las cifras de H1 (17.230 chars) son la medición de la reestructuración inicial, no el tamaño actual. `[Certain]`
+- **Procedencia y límites:** son ediciones locales sobre las fuentes vendorizadas; deben re-aplicarse tras cada sync upstream y están registradas en los `provenance.md` correspondientes. No se ejecutó A/B con modelos. `[Certain]`
+
 ## 2026-12-30 — Seguimiento: `no-mistakes` fijada a su base upstream y reestructurada
 
 - **Encargo:** «si recomiendas ejecutar lo pendiente hazlo». Se ejecuta lo que es

@@ -5,6 +5,9 @@ tabla y remite aquí: lee este fichero cuando la tabla no baste o el objetivo
 tenga condiciones propias (opciones exactas de `detail`, `format`, `hash`,
 paginación, límites, proveedores y recuperación).
 
+Para los flujos detallados de artefactos, usa el [índice native/artifacts](native-and-artifacts.md)
+y lee únicamente la parte que corresponda al objetivo.
+
 ## Route the target first
 
 Choose the first tool from the target the user supplied. Use `open_binary` for
@@ -51,9 +54,9 @@ explicit path or endpoint and do not need it.
   Binwalk or Unblob. Extraction needs a caller-selected new absolute output
   directory. See the [firmware guide](https://github.com/morluto/rea/blob/main/docs/guides/firmware/firmware-analysis.md).
 - ESP32-family app or bootloader image (`0xE9` magic): `inspect_artifact`
-  without a provider; see the ESP section of `native-and-artifacts.md`.
+  without a provider; see the ESP section of `native-offline-formats.md`.
 - .NET NativeAOT PE/ELF: native Ghidra analysis. Native code can yield pseudocode;
-  consult the NativeAOT workflow in `native-and-artifacts.md` for
+  consult the NativeAOT workflow in `managed-cli.md` for
   optional metadata recovery and its supported host/layout boundary.
 - Native program behavior, live calls, instrumentation, or command-run effects:
   choose the matching [native runtime workflow](runtime-observation.md#native-runtime-questions).
@@ -83,8 +86,10 @@ explicit path or endpoint and do not need it.
   [desktop application tasks](environments.md#tasks-for-a-desktop-application-environment).
 - Environment of a Linux desktop app with a task, from a request such as
   "build me an Inkscape environment where the agent changes a poster's
-  headline": read [desktop builds](desktop-build.md). You drive the
-  app on a build computer from `start_build_computer`, then export and witness.
+  headline": read the [desktop build index](desktop-build.md), starting with
+  [start](desktop-build-start.md), then the relevant install, drive, seed, task,
+  and export stages. You drive the app on a build computer from
+  `start_build_computer`, then export and witness.
 - Fiddler Everywhere traffic or a native `.saz` capture: read the
   [Fiddler workflow](runtime-observation.md#fiddler-everywhere-traffic-debugging).
   Inspect saved SAZ with `inspect_web_network_capture` and `format: "saz"`;
@@ -459,11 +464,11 @@ current route and `analysis_provider_binding` names the selected provider. Do
 not treat those scopes as interchangeable.
 
 For editable Ghidra analysis that must survive a later agent process, select
-the [owned Program checkpoint workflow](native-and-artifacts.md#continue-editable-ghidra-analysis-across-processes)
+the [owned Program checkpoint workflow](native-targets.md#continue-editable-ghidra-analysis-across-processes)
 before making metadata edits. It is separate from Evidence/Unknown persistence.
 
 For a Ghidra startup timeout on a large native target, follow
-[deadline recovery](native-and-artifacts.md#ghidra-startup-deadline-recovery)
+[deadline recovery](native-targets.md#ghidra-startup-deadline-recovery)
 before abandoning deep analysis or repeating the same cold import. The default
 330 seconds can be changed for new startup attempts through
 `update_analysis_settings` using `ghidra.startup_timeout_ms`. Changing the
