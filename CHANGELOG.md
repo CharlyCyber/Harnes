@@ -2,6 +2,17 @@
 
 ## Sin publicar
 
+- **Revisión de calidad general (2026-12-30).** Análisis estático del canon
+  contra la spec de Agent Skills, la documentación de Claude Code y la
+  literatura (AGENTbench, Snyk, SkillReducer, OWASP). `reverse-engineer-anything`
+  pasa de 48.499 a 17.230 caracteres de cuerpo (12.124 → ~4.307 tokens): el
+  catálogo de objetivos (~35 K, ~57 entradas) se mueve verbatim a
+  `references/target-routing.md` y el router conserva una tabla de enrutado,
+  porque Claude Code solo re-ancha los primeros ~5.000 tokens tras una
+  compactación. `mobile-design` pierde `allowed-tools` (pre-aprobaba `Bash`),
+  `trader-risk` queda en 1.017 caracteres de descripción (spec: ≤1.024) y dos
+  documentos corrigen el conteo de 79 a 82 tests. Informe:
+  `knowledge/review-2026-12-30-calidad-general.md`. Sin A/B ejecutado.
 - **Corrección del adelgazado de `web`/`video` (2026-12-30).** La poda retiró del
   router cuatro reglas comportamentales que no estaban duplicadas en ningún
   módulo (no imponer stack/color/tipografía/marca; no imponer prohibiciones

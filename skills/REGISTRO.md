@@ -9,7 +9,7 @@ punto; fuentes exhaustivas: docs oficiales de Anthropic/OpenAI, estudios ETH Zur
 Snyk y NVIDIA, foros y curadores). Resultado: el canon está alineado con la
 práctica 2026 donde más importa — carga siempre-activa mínima (`global.md` de 20
 líneas + `AGENTS.md` de 26, dentro de los límites de Anthropic/OpenAI),
-enforcement determinista (hooks, CI con `history_scan`, 79 tests), memoria-trinquete
+enforcement determinista (hooks, CI con `history_scan`, 82 tests), memoria-trinquete
 y sync multiplataforma (universal + 7 destinos de instrucciones + 7 clientes).
 Leyes aplicadas sin excepción: **menos es más** y sincronizable con cualquier
 agente sin instalar nada en runtime.
@@ -784,7 +784,7 @@ Instaladas vía CLI de skills en su adopción histórica (`~/.agents/.skill-lock
 | `web-animation` (`references/platform/`) | GoogleChrome/modern-web-guidance @ `64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65` (v1.0.1; antes `4dd968349e54ca45a05dd5c818fb035c9054b022`, v1.0.0) | Apache-2.0 (`web-animation/references/platform/LICENSE-modern-web-guidance.txt`); selección fija de 16 guías; dos guías sustituidas verbatim el 2026-11-22; solo motion/scroll/transitions |
 | `brag` | latent-spaces/brag @ `06379432a9243c951dfcc051153be18d2d261044` (HEAD observado 2026-11-22; actualización selectiva desde base declarada `fd7de7e418334876b3ea4e9258231a66a2c2a38d`) | MIT para código (`LICENSE.upstream`); música Sascha Ende CC BY 4.0, atribución “Music: Sascha Ende, ende.app (CC BY 4.0)” según upstream README. Cambios funcionales seleccionados portados sin sobrescribir adaptación Harnés. |
 | `last30days` | mvanhorn/last30days-skill @ `e63f8e8732f1b934449b363f211b3654531b8ef2` (v4.5.0, HEAD 2026-11-21) | MIT (`skills/last30days/LICENSE-upstream`) | Guía Harnes compacta y segura; el motor upstream no se vendoriza y no se afirma que sus capacidades estén disponibles. Hash del material histórico previo no verificado. |
-| `reverse-engineer-anything` | morluto/rea @ `e726f89bcb5d07af5699301856454aff9416d482` (HEAD 2026-11-22) | MIT (`skills/reverse-engineer-anything/LICENSE-upstream`) | Skills y referencias sincronizados al upstream actual; usar solo herramientas anunciadas por la conexión. |
+| `reverse-engineer-anything` | morluto/rea @ `e726f89bcb5d07af5699301856454aff9416d482` (HEAD 2026-11-22) | MIT (`skills/reverse-engineer-anything/LICENSE-upstream`) | Skills y referencias sincronizados al upstream actual; usar solo herramientas anunciadas por la conexión. **Reestructuración local (2026-12-30):** el catálogo «Route the target first» (~35 K, ~57 objetivos) se movió verbatim a `references/target-routing.md` y el router deja una tabla de enrutado; el cuerpo baja de 48.499 a 16.542 caracteres para entrar en el cupo de compactación (~5.000 tokens). Edición local sobre el sync verbatim: **re-aplicar tras cada sync** (ver `provenance.md`). |
 | `video-use` | `browser-use/video-use` @ `43cfc566833548093455c9d4a46bd69913b7e552` (HEAD 2026-10-08) | MIT (`skills/video-use/LICENSE-upstream`); scripts locales adicionales no verificados | Se portaron reglas de privacidad y seguridad del upstream. El árbol local y sus scripts no coinciden con el checkout actual; no se reemplazaron. |
 | `security-audit` | Fusión 2026-11-05: checklist de 19 puntos propio + motor `nfaudit` de notfound404es/notfound-security-audit @ `c5d7c0e` | MIT (`LICENSE-upstream`) |
 
