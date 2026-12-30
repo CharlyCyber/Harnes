@@ -1,11 +1,18 @@
 # Revisión 2026-12-30 — calidad general del harnés frente a la práctica 2026
 
-Estado: **cerrada con arreglos ejecutados** (operador, 2026-12-30: «ok» a la
-propuesta de PR con H1+H3+H5 más este informe). Análisis **estático**: repositorio
-entero medido en el checkout + contraste con spec oficial, documentación de Claude
-Code, estudios y foros. **No se ejecutó ningún A/B con modelos** y ninguna cifra de
-agente proviene de una sesión real; lo que sigue es estructura, medición de texto y
-literatura.
+Estado: **cerrada con arreglos ejecutados y seguimiento aplicado**
+(operador, 2026-12-30: «ok» a la propuesta de PR con H1+H3+H5 más este informe;
+después «si recomiendas ejecutar lo pendiente hazlo»). Análisis **estático**:
+repositorio entero medido en el checkout + contraste con spec oficial,
+documentación de Claude Code, estudios y foros. **No se ejecutó ningún A/B con
+modelos** y ninguna cifra de agente proviene de una sesión real; lo que sigue es
+estructura, medición de texto y literatura.
+
+Seguimiento ejecutado el 2026-12-30: `no-mistakes` quedó **fijada** a
+`kunchenguid/no-mistakes` @ `6b4a55b9dc95…` (2026-09-23, MIT) y reestructurada
+(27.759 → 17.784 chars). Lo que **no** se pudo ejecutar: el A/B de `engineering`
+(requiere cliente autenticado y modelo; el propio protocolo lo prohíbe desde esta
+sesión) y el escáner externo de skills (requiere `SNYK_TOKEN`; se intentó, abajo).
 
 ## TL;DR
 
@@ -25,10 +32,15 @@ La deuda es concreta y acotada:
    campo experimental que la spec y GitHub desaconsejan para shell.
 3. **Arreglado:** `trader-risk` tenía una descripción de 1.039 caracteres
    (> 1.024 de la spec) y dos documentos declaraban 79 tests cuando hay 82.
-4. **Pendiente (recomendado, no ejecutado):** `no-mistakes` (6.939 tokens) sigue
-   por encima del cupo; es upstream sin pin y el REGISTRO manda «verificar el diff
-   antes de tocarla», así que no se tocó.
-5. **Pendiente (la deuda real):** ningún A/B se ha ejecutado jamás. `engineering`
+4. **Arreglado en el seguimiento:** `no-mistakes` (6.939 tokens) se fijó a
+   `kunchenguid/no-mistakes` @ `6b4a55b9dc95…` (2026-09-23, MIT) tras verificar el
+   diff contra upstream y se reestructuró a **17.784 chars (~4.446 tokens)**; su
+   deriva con HEAD (`e3df839…`, 2026-12-29) queda registrada y no adoptada.
+5. **Pendiente (no ejecutado aquí):** el A/B de `engineering` (requiere cliente
+   autenticado y modelo) y el escáner externo de skills. Intentado el
+   2026-12-30: `mcp-scan` es hoy `snyk-agent-scan` (`>=3.10`) pero **exige
+   `SNYK_TOKEN`** (exit 100 sin token); SkillSpector exige `>=3.12`.
+6. **Pendiente (la deuda real):** ningún A/B se ha ejecutado jamás. `engineering`
    sigue dormida desde el 2026-12-08 y `video-evaluation.md` no tiene resultados.
    La poda del 2026-12-30 está razonada y medida en tokens, pero **no medida en
    agentes**.
@@ -57,7 +69,7 @@ La deuda es concreta y acotada:
 | Cuerpo `web` | 6.550 chars | 1.637 | router; reglas clave primero |
 | Cuerpo `video` | 5.630 chars | 1.407 | router |
 | Cuerpo `reverse-engineer-anything` | **17.230 chars** | **4.307** | antes 48.499 / 12.124 |
-| Cuerpo `no-mistakes` | 27.759 chars | **6.939** | pendiente (upstream sin pin) |
+| Cuerpo `no-mistakes` | **17.784 chars** | **4.446** | antes 27.759 / 6.939; fijada y reestructurada |
 | Cuerpo `security-audit` | 14.050 chars | 3.512 | dentro del cupo |
 | Cuerpo `mobile-design` | 9.412 chars | 2.353 | dentro del cupo |
 
@@ -85,11 +97,19 @@ hasta el final, incluida la sección local de Harnés.
   (v63, MIT). La reestructuración es una edición local y **debe re-aplicarse tras
   cada sync upstream**; queda anotado en `SKILL.md` («Local restructure») y en su
   `provenance.md`, igual que la adición previa de craft-anything.
-- **`no-mistakes` (6.939 tokens) no se tocó:** el REGISTRO lo marca como upstream
-  (`kunchenguid/no-mistakes`, MIT) **sin pin cerrado** y manda «verificar el diff
-  antes de tocarla». Su cola (`Escalate ask-user findings`, `Inspecting state`,
-  `Reading the output`) es lo que hoy se perdería tras compactar. Recomendación:
-  fijar commit, verificar el diff y aplicar el mismo patrón (resumen + referencia).
+- **`no-mistakes` fijada y reestructurada (seguimiento 2026-12-30).** El REGISTRO
+  la marcaba como upstream **sin pin cerrado** y mandaba «verificar el diff antes
+  de tocarla». Verificado: la copia canónica es
+  `kunchenguid/no-mistakes` @ `6b4a55b9dc95…` (2026-09-23, MIT,
+  `LICENSE-upstream`) **menos la línea `user-invocable: true`**, eliminada a
+  propósito. Se fijó esa base en `skills/no-mistakes/provenance.md` y se movieron
+  a `references/ask-user-and-state.md` las tres secciones finales más los bloques
+  de custodia/`branch_sync` y del monitor de CI. Cuerpo: **27.759 → 17.784 chars
+  (~4.446 tokens)**. Ninguna regla se perdió.
+- **Deriva de upstream registrada y no adoptada:** HEAD `e3df839…` (2026-12-29,
+  39.523 bytes frente a 28.153 de la base) aporta regla del oráculo independiente,
+  `--intent` enriquecido y `user-invocable`. Es un cambio de contenido que merece
+  su propia revisión, no un efecto colateral de esta reestructuración.
 
 ### H2 — Ningún A/B ejecutado (pendiente; la deuda real)
 
@@ -121,11 +141,16 @@ tiene upstream localizado (autoría propia), así que no hay divergencia de vend
 
 ### H4 — Escáner externo pendiente y `main` sin verificar (pendiente, operador)
 
-`REGISTRO.md` deja pendiente correr SkillSpector/mcp-scan (exige Python ≥3.12 o
-token de Snyk). Snyk halló un 13,4 % de skills públicas con problemas críticos y
-1.467 payloads maliciosos; el harness instala skills de terceros por diseño
-(`find-skills`). `SECURITY.md` admite que la protección de `main` devolvió 403 y no
-está verificada. Ambos son trabajo de la máquina del operador, no del canon.
+`REGISTRO.md` dejaba pendiente correr SkillSpector/mcp-scan. Verificado el
+2026-12-30: el paquete `mcp-scan` en PyPI es hoy una redirección a
+**`snyk-agent-scan`** (`requires-python >=3.10`) y **requiere `SNYK_TOKEN`**
+(exit 100 sin token); **SkillSpector** (`skillspector`) exige `>=3.12,<3.16`.
+Este sandbox tiene Python 3.11 y ningún token, así que **no se pudo ejecutar**;
+la nota del canon quedó corregida. Snyk halló un 13,4 % de skills públicas con
+problemas críticos y 1.467 payloads maliciosos; el harness instala skills de
+terceros por diseño (`find-skills`). `SECURITY.md` admite que la protección de
+`main` devolvió 403 y no está verificada. Todo ello es trabajo de la máquina del
+operador, no del canon.
 
 ### H5 — Conformidad y deriva menor (arreglado)
 
@@ -142,7 +167,7 @@ está verificada. Ambos son trabajo de la máquina del operador, no del canon.
   A/B que lo respalde.
 - **`knowledge/compatibility.md`:** sus conteos viejos («core son 10», «13/17») están
   marcados como históricos; reescribirla es trabajo de fondo sin impacto en tokens.
-- **La estructura de `no-mistakes`:** por la regla de procedencia (H1).
+- **El contenido nuevo de `no-mistakes` en HEAD:** se registró la deriva, pero adoptarlo es una revisión de contenido aparte (H1).
 
 ## Fuentes externas consultadas
 

@@ -38,7 +38,11 @@ PY
 ```
 
 Un escáner externo completo (SkillSpector/mcp-scan) sigue siendo trabajo de la
-máquina del operador con Python ≥3.12 o token de Snyk; aquí no se vendoriza ninguno.
+máquina del operador; aquí no se vendoriza ninguno. Verificado el 2026-12-30:
+`mcp-scan` en PyPI es hoy un paquete redirección a **`snyk-agent-scan`**
+(`requires-python >=3.10`) y **exige `SNYK_TOKEN`** (sin token, exit 100);
+**SkillSpector** (`skillspector`) exige `>=3.12,<3.16`. Este sandbox tiene Python
+3.11 y ningún token, así que sigue pendiente de la máquina del operador.
 
 > **Windows (falso positivo conocido):** al descargar/extraer el zip en un PC
 > nuevo, el escáner del navegador y Windows Defender pueden marcar los `.ps1`

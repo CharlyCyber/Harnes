@@ -27,8 +27,11 @@ Ajustes ejecutados tras aprobación:
   clips de `scroll-film-studio` y falsos positivos de `createImageBitmap` en
   `reanimate/`); superficies de credenciales = solo lecturas legítimas de
   `process.env.*_API_KEY` en `media-use` y reglas en `security-audit`;
-  Unicode invisible = 4 archivos benignos (BOM en dos referencias de `charli-design` y caracteres del propio corpus de payloads en `hacker/`; el grep `-P` inicial con `LC_ALL=C` no decodificaba UTF-8 y daba un falso 0, corregido el 2026-12-25 al sustituirlo por el escaneo Python portable de `knowledge/gardening.md`). Pendiente recomendado: correr SkillSpector una vez
-  en la máquina del operador (Python 3.12+) y registrar el informe.
+  Unicode invisible = 4 archivos benignos (BOM en dos referencias de `charli-design` y caracteres del propio corpus de payloads en `hacker/`; el grep `-P` inicial con `LC_ALL=C` no decodificaba UTF-8 y daba un falso 0, corregido el 2026-12-25 al sustituirlo por el escaneo Python portable de `knowledge/gardening.md`). Pendiente recomendado: correr el escáner una vez en la máquina del operador y
+  registrar el informe. Verificado el 2026-12-30 desde el sandbox: `mcp-scan` es
+  hoy `snyk-agent-scan` (`requires-python >=3.10`) y **requiere `SNYK_TOKEN`**
+  (exit 100 sin token); SkillSpector exige `>=3.12,<3.16`. El sandbox tiene
+  Python 3.11 y ningún token, así que no se pudo ejecutar aquí.
 - **Poda**: retiradas `git-advanced-workflows` y `github-integration` (dormidas
   desde 2026-12-08 con borrado propuesto; la primera enseñaba comandos que el
   propio harness pone en `deny`). Quedan en el historial git. `engineering` sigue
@@ -794,7 +797,9 @@ Instaladas vía CLI de skills en su adopción histórica (`~/.agents/.skill-lock
 
 ## Stack base heredado (11 skills + 2 guías web; cavecrew retirada; 1 dormida)
 
-Procedencia revisada el 2026-12-25 (ver «Revisión 2027»): `web-animation` y `video-use` tienen upstream declarado en la tabla anterior; `caveman`, `context7` y `no-mistakes` tienen upstream público compatible identificado sin pin cerrado (verificar el diff antes de tocarlas); `3d-web-designer`, `analizar-videos`, `mobile-design`, `scroll-film-studio`, `ship` y `triage` no muestran upstream localizado en el árbol y se tratan como autoría propia hasta evidencia contraria. **Antes de modificar una, registrar su fuente.** `3d-web-designer` y `scroll-film-studio` se conservan como módulos internos de `web` (ver "Web unificada").
+Procedencia revisada el 2026-12-25 (ver «Revisión 2027»): `web-animation` y `video-use` tienen upstream declarado en la tabla anterior; `caveman` y `context7` tienen upstream público compatible identificado sin pin cerrado (verificar el diff antes de tocarlas); `3d-web-designer`, `analizar-videos`, `mobile-design`, `scroll-film-studio`, `ship` y `triage` no muestran upstream localizado en el árbol y se tratan como autoría propia hasta evidencia contraria. **Antes de modificar una, registrar su fuente.** `3d-web-designer` y `scroll-film-studio` se conservan como módulos internos de `web` (ver "Web unificada").
+
+**`no-mistakes` fijada el 2026-12-30:** base `kunchenguid/no-mistakes` @ `6b4a55b9dc9552589243f8129202b9ec220047f0` (2026-09-23, MIT, `LICENSE-upstream`), con `user-invocable: true` eliminado a propósito y reestructuración local a `references/ask-user-and-state.md` (cuerpo 27.759 → 17.784 chars). Ver `skills/no-mistakes/provenance.md`. Deriva de upstream registrada: HEAD `e3df839…` (2026-12-29) con contenido nuevo **no adoptado** (regla del oráculo independiente, `--intent` enriquecido, `user-invocable`).
 
 `3d-web-designer`, `analizar-videos`, `caveman`, `context7`, `mobile-design`, `no-mistakes`, `scroll-film-studio`, `ship`, `triage`, `video-use`, `web-animation`.
 
