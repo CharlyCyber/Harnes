@@ -1,5 +1,19 @@
 # Registro de Decisiones
 
+## 2026-12-30 — Dos correcciones: Spline no carga la API de Three.js/R3F y el aviso de 8 000 lo emite `doctor`
+
+- **Spline no usa las referencias de Three.js/R3F.** La poda de las tablas de
+  enrutamiento (`f3ad0eb`, 2026-12-28) eliminó de la fila 3D de `web/SKILL.md`
+  el «(no Spline)» que `33082a1` había añadido: la fila lista Spline y enviaba
+  a la referencia de API de three.js/R3F. Se restaura el alcance: la referencia
+  es para código Three.js o R3F; una escena Spline se usa con su propia API
+  (`@splinetool/react-spline`/runtime). `[Certain]`
+- **El aviso de 8 000 caracteres por perfil lo emite `doctor`, no `audit`.**
+  La entrada del 2026-12-28 lo atribuye al `audit`; el umbral está en `doctor`
+  (`sync/harnes.py`: `AVISO: perfil … caracteres…`), que además valida con
+  `skills-ref`. `audit` es validación estructural y no emite ese aviso.
+  `[Certain]`
+
 ## 2026-12-28 — Peso de `video` y `web`: medición y poda de las tablas de enrutamiento
 
 - **Percepción del operador:** las skills de vídeo y web consumen muchos tokens.
