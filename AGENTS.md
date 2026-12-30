@@ -25,4 +25,4 @@ para el agente están en
 - Validación completa del canon: `python -m pip install -r sync/requirements.txt` y `python sync/harnes.py doctor --skip-sync`.
 - Pruebas aisladas: `python -m unittest discover -s sync/tests -p 'test_*.py'`.
 - `sync` y `refresh` escriben en el HOME del usuario: ejecútalos solo cuando lo pida (esa petición basta). Nunca borres trabajo o secretos ajenos, ni hagas push sin permiso.
-- Un repo privado requiere acceso autenticado y no todos los agentes admiten configuración local; la evidencia por cliente está en `knowledge/compatibility.md`.
+- Si un agente necesita clonar o actualizar otro repositorio privado, requiere acceso autenticado; no todos los agentes admiten configuración local. La evidencia por cliente está en `knowledge/compatibility.md`.
