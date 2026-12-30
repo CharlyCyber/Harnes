@@ -1,5 +1,29 @@
 # Registro de Decisiones
 
+## 2026-12-30 — Seguimiento: `no-mistakes` fijada a su base upstream y reestructurada
+
+- **Encargo:** «si recomiendas ejecutar lo pendiente hazlo». Se ejecuta lo que es
+  posible en este sandbox; se deja constancia de lo que no. `[Certain]`
+- **Verificación previa (la regla del REGISTRO):** la copia canónica de
+  `no-mistakes` es `kunchenguid/no-mistakes` @ **`6b4a55b9dc9552589243f8129202b9ec220047f0`**
+  (2026-09-23, `SKILL.md` de 28.153 bytes) **menos la línea `user-invocable:
+  true`**, eliminada a propósito. Antes estaba «sin pin cerrado». `[Certain]`
+- **Reestructuración:** el cuerpo (27.759 chars, ~6.939 tokens) superaba el cupo de
+  compactación (~5.000 tokens). Se movieron a
+  `skills/no-mistakes/references/ask-user-and-state.md` las secciones «Escalate
+  `ask-user` findings», «Inspecting state», «Reading the output» y los bloques de
+  custodia/`branch_sync` y del monitor de CI. `SKILL.md` conserva un resumen y un
+  puntero. Cuerpo: **17.784 chars (~4.446 tokens)**. Ninguna regla perdida. `[Certain]`
+- **Procedencia:** nuevo `skills/no-mistakes/provenance.md` y `LICENSE-upstream`
+  (MIT). `REGISTRO.md` pasa de «sin pin» a la base fijada. `[Certain]`
+- **Deriva registrada y no adoptada:** HEAD `e3df839d43b04122fcdddf32748158ec818e5e3c`
+  (2026-12-29, 39.523 bytes) aporta regla del oráculo independiente, `--intent`
+  enriquecido y `user-invocable`. Cambio de contenido que merece su propia
+  revisión, no un efecto colateral de la reestructuración. `[Certain]`
+- **No ejecutado:** el A/B de `engineering` (requiere cliente autenticado y modelo;
+  el protocolo lo prohíbe desde esta sesión) y el escáner externo de skills
+  (requiere Python ≥3.12; el sandbox tiene 3.11). `[Certain]`
+
 ## 2026-12-30 — Revisión de calidad general: el catálogo de REA sale del router y `allowed-tools` deja de pre-aprobar `Bash`
 
 - **Encargo:** analizar el harnés entero y validarlo contra foros, noticias y

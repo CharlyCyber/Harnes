@@ -2,6 +2,15 @@
 
 ## Sin publicar
 
+- **Seguimiento de la revisión (2026-12-30).** `no-mistakes` se fija a su base
+  upstream verificada (`kunchenguid/no-mistakes` @ `6b4a55b9dc95…`, 2026-09-23,
+  MIT; la copia canónica omite `user-invocable: true` a propósito) y se
+  reestructura: las tres secciones finales y los bloques de custodia/`branch_sync`
+  y del monitor de CI pasan a `references/ask-user-and-state.md`, con resumen y
+  puntero en `SKILL.md`. Cuerpo: 27.759 → 17.784 chars (~6.939 → ~4.446 tokens),
+  dentro del cupo de compactación. Nuevo `provenance.md` y `LICENSE-upstream`.
+  Deriva de upstream registrada y no adoptada (HEAD `e3df839…` con contenido
+  nuevo que requiere su propia revisión).
 - **Revisión de calidad general (2026-12-30).** Análisis estático del canon
   contra la spec de Agent Skills, la documentación de Claude Code y la
   literatura (AGENTbench, Snyk, SkillReducer, OWASP). `reverse-engineer-anything`
