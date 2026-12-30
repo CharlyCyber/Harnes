@@ -17,7 +17,7 @@ Usa esta skill para cualquier tarea de vídeo, incluso edición de metraje, reel
 
 `VIDEO_DIR` es la ruta real (resuelta con `realpath` o equivalente) de esta skill y `CANON` su padre; los enlaces de sync apuntan al checkout, así que no derives `CANON` del padre textual de `~/.agents/skills/video` (en Python: `Path(r'<ruta de este SKILL.md>').resolve().parent.parent`). Los módulos son `CANON/<nombre>/SKILL.md` y sus rutas relativas; lee el archivo directamente y no dependas de `/nombre`. Si falta uno, informa y sigue con las referencias disponibles; nunca te descargues una copia.
 
-Conserva el proyecto existente y haz cambios mínimos en encargos puntuales. Reconoce la intención antes de elegir herramienta (crear, editar metraje, analizar, replicar una animación, transferir un estilo, promo, animar la web o redactar un prompt) y el entregable (vídeo, código web, análisis o prompt). En creaciones nuevas identifica objetivo, audiencia, material, duración, orientación, marca y entrega; deduce lo razonable y pregunta solo lo que impida trabajar o que cambie el entregable.
+Conserva el proyecto existente y haz cambios mínimos en encargos puntuales. Reconoce la intención antes de elegir herramienta (crear, editar metraje, analizar, replicar una animación, transferir un estilo, promo, animar la web o redactar un prompt) y el entregable (vídeo, código web, análisis o prompt). En creaciones nuevas identifica objetivo, audiencia, material, duración, orientación, marca y entrega; deduce lo razonable y pregunta solo lo que impida trabajar o que cambie el entregable. No confundas una promo de un sitio con cambios al sitio. No impongas tres propuestas, audio, subtítulos, marca de agua ni una fase de aprobación cuando no lo soliciten.
 
 ## 2. Ruta por entregable
 

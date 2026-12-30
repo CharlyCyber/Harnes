@@ -1,5 +1,25 @@
 # Registro de Decisiones
 
+## 2026-12-30 — Corrección del adelgazado: vuelven al router cuatro reglas comportamentales y el puntero de scroll 3D
+
+- **Hallazgo:** la poda de `web`/`video` (PR #44) retiró reglas que no estaban
+  duplicadas en ningún módulo: «no impongas cambios de stack, color, tipografía
+  ni decisiones de marca» y «no impongas prohibiciones universales a recursos
+  justificados por la marca» (`web`), y «no confundas una promo de un sitio con
+  cambios al sitio» y «no impongas tres propuestas, audio, subtítulos, marca de
+  agua ni una fase de aprobación» (`video`). Además `scroll-worlds/` quedó solo
+  en la fila scroll-film y el calificador read-only de la revisión de interfaz
+  se diluyó. `[Certain]`
+- **Acción:** se restauran las cuatro reglas, el puntero a
+  `3d-web-designer/references/scroll-worlds/` en la fila 3D y el calificador
+  «salida `archivo:línea`, read-only; edita solo si lo piden». Coste real:
+  +309 caracteres en `web` y +169 en `video` (~77 y ~42 tokens por invocación),
+  frente a los ~1.000 tokens por tarea ahorrados. `[Certain]`
+- **Verificado:** 0 rutas perdidas (17 filas en `web`, 15 en `video`); las
+  referencias `web` §4 y §4-5 de las referencias de 3D siguen resolviendo y
+  `skills/REGISTRO.md` queda exacto. `audit`, `doctor --skip-sync` y 82 pruebas
+  en verde. `[Certain]`
+
 ## 2026-12-30 — `web` y `video` adelgazan: el router se carga por tarea y las reglas viven en el módulo
 
 - **Percepción del operador:** `web` y `video` son demasiado grandes y el agente
