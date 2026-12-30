@@ -1,5 +1,35 @@
 # Registro de Decisiones
 
+## 2026-12-30 — Revisión de calidad general: el catálogo de REA sale del router y `allowed-tools` deja de pre-aprobar `Bash`
+
+- **Encargo:** analizar el harnés entero y validarlo contra foros, noticias y
+  spec. Informe en `knowledge/review-2026-12-30-calidad-general.md`. Análisis
+  estático; **ningún A/B ejecutado**. `[Certain]`
+- **H1 — `reverse-engineer-anything` reestructurada.** El cuerpo era 48.499 chars
+  (12.124 tokens, 691 líneas): superaba 2,4× el cupo de compactación de Claude
+  Code (~5.000 tokens por skill) y la spec (<5.000 tokens, <500 líneas). El
+  catálogo «Route the target first» (~34.940 chars, ~57 objetivos con opciones
+  de `detail`/`format`/`hash`, paginación, límites y proveedores) era material
+  de referencia, no procedimiento. Se movió verbatim a
+  `references/target-routing.md`; el router se queda con una tabla de 28 filas y
+  un puntero. Cuerpo: **17.230 chars (~4.307 tokens)**. Ningún objetivo ni
+  herramienta perdida. `[Certain]`
+- **Riesgo asumido:** la skill es un sync verbatim de `morluto/rea` @ `e726f89…`
+  (v63, MIT); la reestructuración es local y **debe re-aplicarse tras cada sync
+  upstream**, anotado en `SKILL.md` («Local restructure») y en `provenance.md`.
+  Es la misma pauta que ya seguía la adición de craft-anything. `[Certain]`
+- **`no-mistakes` no se tocó:** 6.939 tokens, pero el REGISTRO lo marca como
+  upstream sin pin y manda «verificar el diff antes de tocarla». Recomendación:
+  fijar commit, verificar diff y aplicar el mismo patrón. `[Certain]`
+- **H3 — `mobile-design` sin `allowed-tools`.** Pre-aprobaba `Read, Glob, Grep,
+  Bash`; el campo es experimental, difiere por producto y GitHub desaconseja
+  pre-aprobar shell. Se elimina la línea. `[Certain]`
+- **H5 — conformidad y deriva.** `trader-risk` pasa de 1.039 a 1.017 caracteres
+  de descripción (spec: ≤1.024); `decisions.md` y `REGISTRO.md` corrigen el
+  conteo de 79 a 82 tests. `[Certain]`
+- **No tocado:** descripciones del catálogo (índice `core` en 594 tokens),
+  referencias gigantes, `compatibility.md`, estructura de `no-mistakes`. `[Certain]`
+
 ## 2026-12-30 — Corrección del adelgazado: vuelven al router cuatro reglas comportamentales y el puntero de scroll 3D
 
 - **Hallazgo:** la poda de `web`/`video` (PR #44) retiró reglas que no estaban
@@ -213,7 +243,7 @@
   `main`) la skill `prisma` en `core`, `react-next` como módulo interno de
   `web` y las referencias de motion review de Emil Kowalski, y pidió una
   revisión general del harnés.
-- **Verificado:** `audit`, `doctor --skip-sync`, 79 tests y la CI en tres
+- **Verificado:** `audit`, `doctor --skip-sync`, 82 tests y la CI en tres
   sistemas en verde; 98 archivos con LF y sin BOM; presupuesto de `core` en
   4.364 caracteres (aviso a 8.000). Las 78 reglas de `react-next` son idénticas
   byte a byte a `vercel-labs/agent-skills @ 18e8440` (ninguna sin copiar); las
