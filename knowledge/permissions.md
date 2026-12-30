@@ -10,6 +10,7 @@ Una regla solo en instrucciones es una petición, no una garantía.
 |---|---|---|---|
 | Verdad útil, evidencia, incertidumbres | advisory | — (estilo) | Sin enforcement por diseño |
 | Identidad de cliente vs marca (`web`) | advisory | — (routing) | — |
+| Cuestionario obligatorio antes de cualquier trabajo | advisory | — (interacción con el operador) | No hay enforcement automático; el agente debe esperar las respuestas del operador |
 | Sin credenciales en ficheros versionados | enforcement | `hooks/check_secrets.py` en pre-commit y CI; MCP con `${VAR}`/`{env:VAR}` | Los patrones de lectura no bloquean `cat` vía Bash; el sandbox del cliente manda |
 | No destruir trabajo ajeno ni irreversible sin autorización | enforcement + advisory | Sync conservado (`conservado`, `--adopt` con respaldo); `ask`/`deny` en settings | Acciones fuera del alcance de permisos quedan en advisory |
 | Terminado = comprobado (comando + salida; lo no ejecutado es pendiente) y hallazgos de revisión con evidencia del diff real | advisory | Subagente `charli-review` (sin Write/Edit) estructura la revisión con contexto fresco | Candidato futuro: Stop hook; no instalado. Regla fusionada el 2026-12-08 a partir de las dos anteriores (verificación y revisión); `engineering/references/verification.md` queda dormida con su skill |

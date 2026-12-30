@@ -1,15 +1,13 @@
 # Identidad del Operador
 
 - **Nombre:** Charli Rodríguez
-- **Alias:** CharlyCyber
 - **Rol:** AI Creative Technologist
 - **Ubicación:** Mayabeque, Cuba
 - **Idioma:** Español (obligatorio)
 
-## Marcas
+## Marca
 
-- **CHARLI** — identidad personal.
-- **CHARLI AI** — estudio profesional ("Tecnólogo Creativo en IA").
+- **Charli AI** — estudio profesional ("Tecnólogo Creativo en IA").
 
 ## Cómo trabaja el operador
 
