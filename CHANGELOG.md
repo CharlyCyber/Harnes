@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+- **`web` y `video` adelgazan (2026-12-30): el router se carga por tarea y las
+  reglas viven en el módulo.** Los cuerpos de `skills/web/SKILL.md` y
+  `skills/video/SKILL.md` pasan de 10.442/9.497 a 6.241/5.461 caracteres
+  (−41 %/−43 %; ~1,56 K/~1,36 K tokens por invocación). Se conservan todas las
+  filas de enrutado (17 y 15); el test previo queda como puntero a
+  `references/preflight-test.md` y las reglas que ya vivían en el módulo de
+  destino se retiran del router (verificado una a una). `audit`, `doctor
+  --skip-sync` y 82 pruebas en verde.
 - **REA gana modo clean-room y bucle rebuild→check (2026-12-27), sin instalar
   el motor craft-anything.** Nueva referencia local destilada en
   `reverse-engineer-anything/references/clean-room-rebuild.md` (protocolo de

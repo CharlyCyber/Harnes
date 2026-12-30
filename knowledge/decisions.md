@@ -1,5 +1,25 @@
 # Registro de Decisiones
 
+## 2026-12-30 — `web` y `video` adelgazan: el router se carga por tarea y las reglas viven en el módulo
+
+- **Percepción del operador:** `web` y `video` son demasiado grandes y el agente
+  los procesa en cada tarea. Medido: el cuerpo del router (lo que se carga al
+  invocar la skill) era `web` 10.442 y `video` 9.497 caracteres (~2,6 K y ~2,4 K
+  tokens por invocación); el catálogo siempre activo (nombre + descripción) son
+  595 y 518 caracteres. `[Certain]`
+- **Dónde estaba el peso:** la tabla por entregable (`web` 5.484, `video` 4.031)
+  y las secciones de límites y calidad, con reglas que ya vivían en el módulo
+  de destino o en sus referencias. `[Certain]`
+- **Acción:** routers reescritos a `web` 6.241 y `video` 5.461 caracteres
+  (−41 % y −43 %; ~1,56 K y ~1,36 K tokens por invocación). Se conservan las 17
+  filas de `web` y las 15 de `video`; §3 queda como puntero a
+  `references/preflight-test.md`; las reglas que ya estaban en el módulo se
+  retiraron del router (verificado una a una) y los límites transversales se
+  comprimieron. `[Certain]`
+- **Fuera de alcance:** las descripciones (vía de enrutado por descripción de
+  los clientes) y las referencias gigantes; para estas seguiría haciendo falta
+  el A/B con sesiones reales de `knowledge/video-evaluation.md`. `[Likely]`
+
 ## 2026-12-30 — Dos correcciones: Spline no carga la API de Three.js/R3F y el aviso de 8 000 lo emite `doctor`
 
 - **Spline no usa las referencias de Three.js/R3F.** La poda de las tablas de
