@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- **Partición local de referencias gigantes (2026-12-30).** `charli-design/references/app-screens.md` pasa a índice de 7 partes; `reverse-engineer-anything/references/native-and-artifacts.md`, a 9, y `desktop-build.md`, a 6. Se conservan reglas, opciones y enlaces, y se corrigen routers, assets, scripts y referencias cruzadas. El cuerpo actual de REA mide 18.429 chars (~4.607 tokens por chars/4, estimación dependiente del cliente), dentro del cupo de compactación; las cifras anteriores de H1 quedan como medición inicial. Las ediciones locales y su re-aplicación tras sync quedan en los `provenance.md` de ambas skills. No se ejecutó A/B.
 - **Seguimiento de la revisión (2026-12-30).** `no-mistakes` se fija a su base
   upstream verificada (`kunchenguid/no-mistakes` @ `6b4a55b9dc95…`, 2026-09-23,
   MIT; la copia canónica omite `user-invocable: true` a propósito) y se

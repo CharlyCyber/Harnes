@@ -86,15 +86,18 @@ explicit path or endpoint and do not need it.
 | Objetivo | Primer tool / referencia |
 |---|---|
 | ASAR o árbol JS/Electron extraído | `analyze_javascript_application` |
-| Bun `--compile` o Deno `deno compile` | `open_binary` + `inspect_artifact` |
-| Archivo/paquete (ZIP/APK/IPA/MSIX/AppX, DMG, PyInstaller) | `open_binary` + `inspect_artifact` |
-| plist, Interface Builder, asset catalog, keyed archive | `open_bundle_resources` |
+| Bun `--compile` o Deno `deno compile` | `open_binary` + `inspect_artifact`; `references/native-offline-formats.md` |
+| Archivo/paquete (ZIP/APK/IPA/MSIX/AppX, DMG, PyInstaller) | `open_binary` + `inspect_artifact`; `references/packages-extraction.md` |
+| plist, Interface Builder, asset catalog, keyed archive | `open_bundle_resources`; `references/native-apple.md` |
 | APK Android (código, clases, referencias) | `inspect_android_package` |
-| Firma de APK Android | `inspect_apk_signature` |
-| PE/CLI administrado | `inspect_managed_artifact` |
-| Binario nativo, librería o base de análisis | `open_binary` + `binary_overview` |
+| Firma de APK Android | `inspect_apk_signature`; `references/native-offline-formats.md` |
+| PE/CLI administrado | `inspect_managed_artifact`; `references/managed-cli.md` |
+| Binario nativo, librería o base de análisis | `open_binary` + `binary_overview`; `references/native-targets.md` |
 | IDA o Kuna como proveedor | `open_binary` con `provider_id` |
-| .NET NativeAOT, Ghidra, firmware UEFI/NVAR, ESP32 | `references/native-and-artifacts.md` |
+| .NET NativeAOT | `references/managed-cli.md` (sección .NET NativeAOT) |
+| Ghidra / análisis nativo | `references/native-targets.md` |
+| UEFI/NVAR o firmware | `references/target-routing.md`; `references/packages-extraction.md` para extracción |
+| ESP32 (app o bootloader) | `references/native-offline-formats.md` |
 | Comportamiento nativo en vivo, instrumentación | `references/runtime-observation.md#native-runtime-questions` |
 | Página del usuario ya abierta | `list_browser_targets` |
 | Captura pasiva de tráfico SPA | `allowed_origins` (orígenes de página y API) |
@@ -102,14 +105,16 @@ explicit path or endpoint and do not need it.
 | Runtime Electron ya abierto | `list_electron_targets` |
 | AgentEnv de una web | `references/environments.md` |
 | Tarea de escritorio desde entorno exportado | `references/environments.md#tasks-for-a-desktop-application-environment` |
-| Entorno de app Linux a partir de una petición | `references/desktop-build.md` |
+| Entorno de app Linux a partir de una petición | `references/desktop-build-start.md`; índice: `references/desktop-build.md` |
 | HAR/SAZ/mitmproxy/qlog retenido | `inspect_web_network_capture` |
 | Fiddler Everywhere o `.saz` | `references/runtime-observation.md#fiddler-everywhere-traffic-debugging` |
 | Capturas de paquetes | `inspect_packet_capture` / `inspect_pcap_capture` |
 | Trazas lógicas o de señal | `inspect_signal_decoders` / `decode_signal_recording` |
-| GGUF/safetensors, WASM, EVM, IL2CPP, Go, Rust, CUDA/HIP | `inspect_model_artifact`, `inspect_wasm_artifact`, `inspect_evm_interface`, `inspect_il2cpp_metadata`, `inspect_go_binary`, `inspect_rust_binary`, `inspect_gpu_code_objects` |
-| SQLite, `.pyc`, BEAM, NuGet, POM/Gradle | `inspect_sqlite_database`, `inspect_python_pyc`, `inspect_erlang_beam`, `inspect_nuget_nupkg`, `inspect_maven_gradle_metadata` |
-| Exposición de release de una app | `audit_release_exposure` |
+| GGUF/safetensors, IL2CPP, Go, Rust | `inspect_model_artifact`, `inspect_il2cpp_metadata`, `inspect_go_binary`, `inspect_rust_binary`; `references/native-formats.md` |
+| WASM | `inspect_wasm_artifact`; `references/native-offline-formats.md` |
+| EVM, CUDA/HIP | `inspect_evm_interface`, `inspect_gpu_code_objects` |
+| SQLite, `.pyc`, BEAM, NuGet, POM/Gradle | `inspect_sqlite_database`, `inspect_python_pyc`, `inspect_erlang_beam`, `inspect_nuget_nupkg`, `inspect_maven_gradle_metadata`; `references/native-formats.md` |
+| Exposición de release de una app | `audit_release_exposure`; `references/native-targets.md` |
 | «Mi app» sin nombre ni ruta | pregunta antes de buscar artefactos |
 
 El catálogo completo —cada objetivo con sus opciones exactas de `detail`,
@@ -225,8 +230,17 @@ as complete while required questions remain open.
 
 - Routing por objetivo (catálogo completo de herramientas):
   [references/target-routing.md](references/target-routing.md)
-- Native binaries, managed assemblies, archives, and extraction:
-  [references/native-and-artifacts.md](references/native-and-artifacts.md)
+- Native/artifacts por familia (índice:
+  [references/native-and-artifacts.md](references/native-and-artifacts.md)):
+  [Apple y IPS](references/native-apple.md),
+  [PE y Windows](references/native-pe.md),
+  [ELF](references/native-elf.md),
+  [formatos embebidos](references/native-formats.md),
+  [formatos offline](references/native-offline-formats.md),
+  [kernel y crashes](references/native-kernel-crashes.md),
+  [targets y Ghidra](references/native-targets.md),
+  [PE/CLI administrado](references/managed-cli.md) y
+  [paquetes y extracción](references/packages-extraction.md)
 - ASARs, extracted JavaScript, feature tracing, and version comparison:
   [references/javascript-applications.md](references/javascript-applications.md)
 - Android APK declarations, classes, methods, and static references:
@@ -242,7 +256,8 @@ as complete while required questions remain open.
 - Tasks for a desktop application's exported environment:
   [references/environments.md](references/environments.md#tasks-for-a-desktop-application-environment)
 - A desktop app environment from a request, built and witnessed on build
-  computers: [references/desktop-build.md](references/desktop-build.md)
+  computers: [references/desktop-build.md](references/desktop-build.md) (índice; empezar por
+  [start](references/desktop-build-start.md))
 - Clean-room rebuild of behaviour, or a build checked against the original
   (local Harnés addition): [references/clean-room-rebuild.md](references/clean-room-rebuild.md)
 
@@ -276,6 +291,7 @@ per-tool options) was moved verbatim to
 a routing table plus a pointer. Reason: Claude Code re-attaches only the first
 ~5 000 tokens of an invoked skill after a compaction, so the upstream body
 (~12 100 tokens) lost "Work summary-first", "Finish the task" and this local
-section. The router now loads ~4 100 tokens. No objective or tool was dropped;
-the reference keeps every option, limit and provider note. **Re-apply this split
+section. The router remains below that budget; exact token counts depend on the
+client. No objective or tool was dropped; the reference keeps every option,
+limit and provider note. **Re-apply this split and the reference partitions
 after every upstream sync** (see `provenance.md`).

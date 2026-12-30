@@ -12,3 +12,8 @@ no se añadió ninguna dependencia.
 
 La licencia MIT de ese commit se verificó en su archivo `LICENSE`. Se registra la
 procedencia de la idea; no se incorporó material sujeto a esa licencia.
+
+## Local reference partition (Harnes, 2026-12-30)
+
+- `references/app-screens.md` remains the index for the app-screen guide and is split into seven parts: overview, run, shell/canvas, KPIs/charts, tables/forms, style/states, and mobile/final rules. The original 1,199-line guide supplied the section bodies; no new external source was incorporated.
+- The original rules, measurements, options, and links are retained in the parts. Local changes are limited to the index and part headers, routing text, and cross-reference corrections in the guide, routers, assets, and scripts. This is a local edit on top of the vendored material; re-apply it after any upstream sync rather than regenerating over later local edits.
