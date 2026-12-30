@@ -163,3 +163,12 @@ comportamiento de cada agente.
 subagentes versionados · `skills/`: capacidades · `knowledge/`: decisiones y
 fallos · `sync/`: motor y tests · `hooks/`: comprobaciones opcionales ·
 `config/`: inventario MCP y ejemplos, no configuración aplicada.
+
+
+## Licencias
+
+- **Software y código original** (instalador, sincronización, hooks y scripts propios): [PolyForm Noncommercial 1.0.0](LICENSE). El uso comercial requiere una licencia escrita independiente.
+- **Documentación y texto original de skills/instrucciones** de Charli: [CC BY-NC 4.0](LICENSE-DOCUMENTATION.md), con atribución y únicamente para usos no comerciales.
+- **Materiales de terceros o vendorizados**: no quedan relicenciados por estos archivos. Conservan sus licencias y avisos locales, incluidos los contenidos upstream, fuentes, música, efectos y bibliotecas.
+
+Harnes ofrece código y documentación consultables, pero no se distribuye bajo una licencia Open Source aprobada por OSI porque estas licencias excluyen el uso comercial.
